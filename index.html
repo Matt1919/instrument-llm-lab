@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>仪器手册推理实验 · Instrument LLM Lab</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div><span class="brand-mark" aria-hidden="true">∿</span> Instrument LLM Lab</div><a href="https://github.com/Matt1919/instrument-llm-lab">GitHub ↗</a></header>
+<main><h1>仪器手册推理实验</h1><p class="intro">在 RTX 5070 上比较权重量化与推测解码。选择手册问题，查看实际回答、原始证据与等待时间。</p>
+<section aria-labelledby="metrics"><div class="section-head"><h2 id="metrics">四组实测</h2><select id="scope" aria-label="测试范围"><option value="test">冻结测试 · 24 题</option><option value="unseen_vendor">陌生厂商 · R&S</option><option value="test_short">冻结测试 · 简短回答</option><option value="test_edit">冻结测试 · 记录修订</option><option value="dev">开发集 · 12 题</option></select></div>
+<div class="scroll"><table><thead><tr><th>主模型 / 解码</th><th>整题通过</th><th>中位耗时</th><th>峰值显存¹</th><th>输出 token/s²</th><th>草稿接受率</th></tr></thead><tbody id="metrics-body"></tbody></table></div><p class="caption">¹ PyTorch 峰值已分配显存，含模型和 KV 缓存。² 最终输出 token 数除以总请求时间，包含预填充。</p></section>
+<section aria-labelledby="cases"><div class="section-head"><h2 id="cases">查看一次回答</h2><span id="case-label"></span></div>
+<div class="controls"><label>手册问题<select id="case"></select></label><label>运行配置<select id="mode"></select></label></div>
+<article><div class="section-head"><h3 id="question"></h3><span id="pass" class="status"></span></div><p id="source-title"></p><blockquote id="evidence"></blockquote><a id="source" target="_blank" rel="noreferrer">打开厂商原始页 ↗</a><h4>模型原始回答</h4><pre id="answer"></pre><p class="caption" id="timing"></p>
+<details><summary>核对标准答案与评分</summary><pre id="gold"></pre><p class="caption">整题要求字段、数据类型和键名正确。修订题另要求有中文说明，文字内容需对照证据人工复核。</p></details></article></section>
+<section aria-labelledby="live-title"><h2 id="live-title">用自己的问题运行</h2><p id="live-help">本页展示已测输出。开启本机推理后，可以编辑资料、提问并生成新答案。</p>
+<div id="live" hidden><label>资料片段<textarea id="custom-evidence" maxlength="4000" rows="4"></textarea></label><label>你的问题<textarea id="custom-question" maxlength="500" rows="2"></textarea></label><button id="ask">在本机生成</button><pre id="live-answer" aria-live="polite"></pre></div>
+<details><summary>本机启动命令</summary><pre>python prepare_models.py models
+python serve.py --models models --precision fp16</pre><a href="https://github.com/Matt1919/instrument-llm-lab#reproduce">安装与复现 ↗</a></details></section><p id="error" role="alert"></p></main>
+<script src="demo.js" defer></script></body></html>

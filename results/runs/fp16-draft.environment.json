@@ -1,0 +1,39 @@
+{
+  "models": {
+    "target": [
+      "Qwen/Qwen2.5-1.5B-Instruct",
+      "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+    ],
+    "draft": [
+      "Qwen/Qwen2.5-0.5B-Instruct",
+      "7ae557604adf67be50417f59c2c2f167def9a775"
+    ]
+  },
+  "python": "3.11.15",
+  "os": "Windows-10-10.0.26300-SP0",
+  "packages": {
+    "torch": "2.11.0+cu128",
+    "transformers": "4.55.4",
+    "accelerate": "1.10.1",
+    "bitsandbytes": "0.49.2",
+    "tokenizers": "0.21.4"
+  },
+  "cuda": "12.8",
+  "gpu": "NVIDIA GeForce RTX 5070",
+  "driver": "621.24",
+  "precision": "fp16",
+  "draft_precision": "fp16",
+  "window": 4,
+  "limit": 128,
+  "repeats": 2,
+  "split": "all",
+  "batch": 1,
+  "attention": "sdpa",
+  "quantized_layers": 0,
+  "source_sha256": {
+    "engine.py": "48775fb60eae5c0e92193761bb124319c2012bf54be040c1101e02d0593e63a9",
+    "tasks.py": "fdc913b8f49190239ee33f5cc3c875d99a213c5b92a99f706b78838e2711ca8e",
+    "benchmark.py": "89e03ea084b3d9f12f98dbbb23ab3f77faff265736975c56f6a1f9a161609b5f",
+    "data/cases.jsonl": "b107a20ab77144326e5596701013ef4163b3826e49dc09698f84c75f32607a66"
+  }
+}

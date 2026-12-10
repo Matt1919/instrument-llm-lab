@@ -1,0 +1,125 @@
+{
+  "source": "K_MAN",
+  "pages_1_based": [
+    503,
+    534
+  ],
+  "source_sha256": "837f727ea1be86ee84910e462904957cc55d80fde7cf27b106b0eeacd645bcca",
+  "calibration_tokens": 3072,
+  "dev_tokens": 3095,
+  "weights_scope": "first 64 output rows of Q projection in three target layers",
+  "baseline": "0.0",
+  "results": [
+    {
+      "layer": 0,
+      "output_rows": 64,
+      "weights": 98304,
+      "packed_bytes": 49152,
+      "scale_bytes": 6144,
+      "matching_code_bytes_pct": 100.0,
+      "max_decode_difference": 6.0811638832092285e-05,
+      "selected_alpha": 0.25,
+      "trials": [
+        {
+          "alpha": 0.0,
+          "cal_relative_mse": 0.007320072501897812,
+          "dev_relative_mse": 0.0064816283993422985
+        },
+        {
+          "alpha": 0.25,
+          "cal_relative_mse": 0.005562612321227789,
+          "dev_relative_mse": 0.004875793121755123
+        },
+        {
+          "alpha": 0.5,
+          "cal_relative_mse": 0.005795033648610115,
+          "dev_relative_mse": 0.0050486489199101925
+        },
+        {
+          "alpha": 0.75,
+          "cal_relative_mse": 0.006763167213648558,
+          "dev_relative_mse": 0.006062809377908707
+        },
+        {
+          "alpha": 1.0,
+          "cal_relative_mse": 0.01258029043674469,
+          "dev_relative_mse": 0.011073396541178226
+        }
+      ]
+    },
+    {
+      "layer": 14,
+      "output_rows": 64,
+      "weights": 98304,
+      "packed_bytes": 49152,
+      "scale_bytes": 6144,
+      "matching_code_bytes_pct": 100.0,
+      "max_decode_difference": 3.3468008041381836e-05,
+      "selected_alpha": 0.5,
+      "trials": [
+        {
+          "alpha": 0.0,
+          "cal_relative_mse": 0.006903768051415682,
+          "dev_relative_mse": 0.007615154143422842
+        },
+        {
+          "alpha": 0.25,
+          "cal_relative_mse": 0.004870544653385878,
+          "dev_relative_mse": 0.005031246691942215
+        },
+        {
+          "alpha": 0.5,
+          "cal_relative_mse": 0.004830182529985905,
+          "dev_relative_mse": 0.005442274268716574
+        },
+        {
+          "alpha": 0.75,
+          "cal_relative_mse": 0.007338385097682476,
+          "dev_relative_mse": 0.007515538949519396
+        },
+        {
+          "alpha": 1.0,
+          "cal_relative_mse": 0.013429840095341206,
+          "dev_relative_mse": 0.015535245649516582
+        }
+      ]
+    },
+    {
+      "layer": 27,
+      "output_rows": 64,
+      "weights": 98304,
+      "packed_bytes": 49152,
+      "scale_bytes": 6144,
+      "matching_code_bytes_pct": 100.0,
+      "max_decode_difference": 3.0249357223510742e-05,
+      "selected_alpha": 0.25,
+      "trials": [
+        {
+          "alpha": 0.0,
+          "cal_relative_mse": 0.008517229929566383,
+          "dev_relative_mse": 0.008326790295541286
+        },
+        {
+          "alpha": 0.25,
+          "cal_relative_mse": 0.0059111579321324825,
+          "dev_relative_mse": 0.006791388150304556
+        },
+        {
+          "alpha": 0.5,
+          "cal_relative_mse": 0.006022695917636156,
+          "dev_relative_mse": 0.0063824220560491085
+        },
+        {
+          "alpha": 0.75,
+          "cal_relative_mse": 0.009099230170249939,
+          "dev_relative_mse": 0.009581400081515312
+        },
+        {
+          "alpha": 1.0,
+          "cal_relative_mse": 0.01693500578403473,
+          "dev_relative_mse": 0.018468378111720085
+        }
+      ]
+    }
+  ]
+}

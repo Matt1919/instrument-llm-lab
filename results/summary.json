@@ -1,0 +1,306 @@
+{
+  "groups": {
+    "dev": {
+      "fp16-solo": {
+        "n_cases": 12,
+        "measured_requests": 24,
+        "exact": 6,
+        "fields_correct": 15,
+        "fields_total": 24,
+        "median_ms": 954.3,
+        "p95_ms": 2116.2,
+        "median_first_ms": 47.6,
+        "output_tokens_per_s": 24.0,
+        "peak_MiB": 2983.4,
+        "draft_accept_pct": null,
+        "length_stops": 0
+      },
+      "fp16-draft": {
+        "n_cases": 12,
+        "measured_requests": 24,
+        "exact": 6,
+        "fields_correct": 15,
+        "fields_total": 24,
+        "median_ms": 1288.1,
+        "p95_ms": 3430.0,
+        "median_first_ms": 251.9,
+        "output_tokens_per_s": 17.6,
+        "peak_MiB": 3935.4,
+        "draft_accept_pct": 71.2,
+        "length_stops": 0
+      },
+      "nf4-solo": {
+        "n_cases": 12,
+        "measured_requests": 24,
+        "exact": 6,
+        "fields_correct": 17,
+        "fields_total": 24,
+        "median_ms": 1463.9,
+        "p95_ms": 3119.3,
+        "median_first_ms": 74.8,
+        "output_tokens_per_s": 16.6,
+        "peak_MiB": 1216.6,
+        "draft_accept_pct": null,
+        "length_stops": 0
+      },
+      "nf4-draft": {
+        "n_cases": 12,
+        "measured_requests": 24,
+        "exact": 6,
+        "fields_correct": 17,
+        "fields_total": 24,
+        "median_ms": 1226.2,
+        "p95_ms": 3564.0,
+        "median_first_ms": 282.7,
+        "output_tokens_per_s": 15.5,
+        "peak_MiB": 2165.6,
+        "draft_accept_pct": 71.3,
+        "length_stops": 0
+      }
+    },
+    "test": {
+      "fp16-solo": {
+        "n_cases": 24,
+        "measured_requests": 48,
+        "exact": 22,
+        "fields_correct": 52,
+        "fields_total": 56,
+        "median_ms": 1255.6,
+        "p95_ms": 2287.6,
+        "median_first_ms": 49.1,
+        "output_tokens_per_s": 23.5,
+        "peak_MiB": 2981.7,
+        "draft_accept_pct": null,
+        "length_stops": 0
+      },
+      "fp16-draft": {
+        "n_cases": 24,
+        "measured_requests": 48,
+        "exact": 22,
+        "fields_correct": 52,
+        "fields_total": 56,
+        "median_ms": 1252.7,
+        "p95_ms": 3355.1,
+        "median_first_ms": 230.2,
+        "output_tokens_per_s": 18.5,
+        "peak_MiB": 3933.8,
+        "draft_accept_pct": 72.6,
+        "length_stops": 0
+      },
+      "nf4-solo": {
+        "n_cases": 24,
+        "measured_requests": 48,
+        "exact": 19,
+        "fields_correct": 46,
+        "fields_total": 56,
+        "median_ms": 1424.4,
+        "p95_ms": 4145.5,
+        "median_first_ms": 77.4,
+        "output_tokens_per_s": 17.1,
+        "peak_MiB": 1215.9,
+        "draft_accept_pct": null,
+        "length_stops": 0
+      },
+      "nf4-draft": {
+        "n_cases": 24,
+        "measured_requests": 48,
+        "exact": 19,
+        "fields_correct": 46,
+        "fields_total": 56,
+        "median_ms": 1490.6,
+        "p95_ms": 4733.2,
+        "median_first_ms": 280.3,
+        "output_tokens_per_s": 15.8,
+        "peak_MiB": 2164.6,
+        "draft_accept_pct": 71.0,
+        "length_stops": 0
+      }
+    },
+    "unseen_vendor": {
+      "fp16-solo": {
+        "n_cases": 12,
+        "measured_requests": 24,
+        "exact": 11,
+        "fields_correct": 24,
+        "fields_total": 26,
+        "median_ms": 960.0,
+        "p95_ms": 2139.0,
+        "median_first_ms": 48.8,
+        "output_tokens_per_s": 24.0,
+        "peak_MiB": 2981.4,
+        "draft_accept_pct": null,
+        "length_stops": 0
+      },
+      "fp16-draft": {
+        "n_cases": 12,
+        "measured_requests": 24,
+        "exact": 11,
+        "fields_correct": 24,
+        "fields_total": 26,
+        "median_ms": 1181.3,
+        "p95_ms": 3812.6,
+        "median_first_ms": 226.9,
+        "output_tokens_per_s": 18.0,
+        "peak_MiB": 3933.3,
+        "draft_accept_pct": 68.6,
+        "length_stops": 0
+      },
+      "nf4-solo": {
+        "n_cases": 12,
+        "measured_requests": 24,
+        "exact": 9,
+        "fields_correct": 19,
+        "fields_total": 26,
+        "median_ms": 1220.9,
+        "p95_ms": 3838.7,
+        "median_first_ms": 76.2,
+        "output_tokens_per_s": 16.9,
+        "peak_MiB": 1215.6,
+        "draft_accept_pct": null,
+        "length_stops": 0
+      },
+      "nf4-draft": {
+        "n_cases": 12,
+        "measured_requests": 24,
+        "exact": 9,
+        "fields_correct": 19,
+        "fields_total": 26,
+        "median_ms": 1274.6,
+        "p95_ms": 4224.8,
+        "median_first_ms": 274.0,
+        "output_tokens_per_s": 15.6,
+        "peak_MiB": 2164.3,
+        "draft_accept_pct": 68.3,
+        "length_stops": 0
+      }
+    },
+    "test_short": {
+      "fp16-solo": {
+        "n_cases": 14,
+        "measured_requests": 28,
+        "exact": 13,
+        "fields_correct": 26,
+        "fields_total": 28,
+        "median_ms": 758.8,
+        "p95_ms": 1275.0,
+        "median_first_ms": 47.3,
+        "output_tokens_per_s": 22.7,
+        "peak_MiB": 2981.1,
+        "draft_accept_pct": null,
+        "length_stops": 0
+      },
+      "fp16-draft": {
+        "n_cases": 14,
+        "measured_requests": 28,
+        "exact": 13,
+        "fields_correct": 26,
+        "fields_total": 28,
+        "median_ms": 843.6,
+        "p95_ms": 1314.0,
+        "median_first_ms": 217.3,
+        "output_tokens_per_s": 19.7,
+        "peak_MiB": 3932.7,
+        "draft_accept_pct": 86.6,
+        "length_stops": 0
+      },
+      "nf4-solo": {
+        "n_cases": 14,
+        "measured_requests": 28,
+        "exact": 12,
+        "fields_correct": 24,
+        "fields_total": 28,
+        "median_ms": 1070.1,
+        "p95_ms": 1811.6,
+        "median_first_ms": 77.4,
+        "output_tokens_per_s": 16.3,
+        "peak_MiB": 1215.4,
+        "draft_accept_pct": null,
+        "length_stops": 0
+      },
+      "nf4-draft": {
+        "n_cases": 14,
+        "measured_requests": 28,
+        "exact": 12,
+        "fields_correct": 24,
+        "fields_total": 28,
+        "median_ms": 1046.4,
+        "p95_ms": 1713.3,
+        "median_first_ms": 283.0,
+        "output_tokens_per_s": 16.1,
+        "peak_MiB": 2164.0,
+        "draft_accept_pct": 87.8,
+        "length_stops": 0
+      }
+    },
+    "test_edit": {
+      "fp16-solo": {
+        "n_cases": 10,
+        "measured_requests": 20,
+        "exact": 9,
+        "fields_correct": 26,
+        "fields_total": 28,
+        "median_ms": 1939.6,
+        "p95_ms": 2408.1,
+        "median_first_ms": 50.1,
+        "output_tokens_per_s": 23.9,
+        "peak_MiB": 2981.7,
+        "draft_accept_pct": null,
+        "length_stops": 0
+      },
+      "fp16-draft": {
+        "n_cases": 10,
+        "measured_requests": 20,
+        "exact": 9,
+        "fields_correct": 26,
+        "fields_total": 28,
+        "median_ms": 2590.0,
+        "p95_ms": 3944.6,
+        "median_first_ms": 257.8,
+        "output_tokens_per_s": 17.9,
+        "peak_MiB": 3933.8,
+        "draft_accept_pct": 66.5,
+        "length_stops": 0
+      },
+      "nf4-solo": {
+        "n_cases": 10,
+        "measured_requests": 20,
+        "exact": 7,
+        "fields_correct": 22,
+        "fields_total": 28,
+        "median_ms": 2925.9,
+        "p95_ms": 5262.8,
+        "median_first_ms": 77.3,
+        "output_tokens_per_s": 17.4,
+        "peak_MiB": 1215.9,
+        "draft_accept_pct": null,
+        "length_stops": 0
+      },
+      "nf4-draft": {
+        "n_cases": 10,
+        "measured_requests": 20,
+        "exact": 7,
+        "fields_correct": 22,
+        "fields_total": 28,
+        "median_ms": 3455.9,
+        "p95_ms": 5564.0,
+        "median_first_ms": 274.3,
+        "output_tokens_per_s": 15.7,
+        "peak_MiB": 2164.6,
+        "draft_accept_pct": 65.0,
+        "length_stops": 0
+      }
+    }
+  },
+  "parity": {
+    "fp16": {
+      "total_pairs": 72,
+      "different": [],
+      "test_identical": 24
+    },
+    "nf4": {
+      "total_pairs": 72,
+      "different": [],
+      "test_identical": 24
+    }
+  }
+}

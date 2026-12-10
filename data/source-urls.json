@@ -1,0 +1,9 @@
+{
+  "K_FACT": "https://www.keysight.com/content/dam/keysight/en/doc/ungate/product-fact-sheets/5991-2110.pdf",
+  "K_DATA": "https://www.keysight.com/content/dam/keysight/en/doc/ungate/data-sheets/5991-1983.pdf",
+  "K_MAN": "https://www.keysight.com/ao/en/assets/9018-03876/service-manuals/9018-03876.pdf",
+  "H_CAT": "https://www.hioki.com/sites/default/files/2021-03/client_upload_13_1448397750852.pdf",
+  "H_MAN": "https://www.hioki.com/download/30661",
+  "R_DATA": "https://scdn.rohde-schwarz.com/ur/pws/dl_downloads/dl_common_library/dl_brochures_and_datasheets/pdf_1/HAMEG_DB_EN_HMC8012.pdf",
+  "R_MAN": "https://scdn.rohde-schwarz.com/ur/pws/dl_downloads/pdm/cl_manuals/user_manual/5800_4505_01/HMC8012_UserManual_de_en_06.pdf"
+}
