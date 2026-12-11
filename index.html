@@ -8,7 +8,8 @@
 <section aria-labelledby="cases"><div class="section-head"><h2 id="cases">查看一次回答</h2><span id="case-label"></span></div>
 <div class="controls"><label>手册问题<select id="case"></select></label><label>运行配置<select id="mode"></select></label></div>
 <article><div class="section-head"><h3 id="question"></h3><span id="pass" class="status"></span></div><p id="source-title"></p><blockquote id="evidence"></blockquote><a id="source" target="_blank" rel="noreferrer">打开厂商原始页 ↗</a><h4>模型原始回答</h4><pre id="answer"></pre><p class="caption" id="timing"></p>
-<details><summary>核对标准答案与评分</summary><pre id="gold"></pre><p class="caption">整题要求字段、数据类型和键名正确。修订题另要求有中文说明，文字内容需对照证据人工复核。</p></details></article></section>
+<div id="note-review" hidden><h4 id="note-rating"></h4><p id="note-reason"></p><a href="https://github.com/Matt1919/instrument-llm-lab/blob/main/results/note-review.md">文字复核标准 ↗</a></div>
+<details><summary>核对标准答案与评分</summary><pre id="gold"></pre><p class="caption">结构评分检查字段、数值和类型。记录修订题还要求有中文说明。冻结集的 10 道修订题另有文字复核。</p></details></article></section>
 <section aria-labelledby="live-title"><h2 id="live-title">用自己的问题运行</h2><p id="live-help">本页展示已测输出。开启本机推理后，可以编辑资料、提问并生成新答案。</p>
 <div id="live" hidden><label>资料片段<textarea id="custom-evidence" maxlength="4000" rows="4"></textarea></label><label>你的问题<textarea id="custom-question" maxlength="500" rows="2"></textarea></label><button id="ask">在本机生成</button><pre id="live-answer" aria-live="polite"></pre></div>
 <details><summary>本机启动命令</summary><pre>python prepare_models.py models

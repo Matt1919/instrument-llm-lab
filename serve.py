@@ -10,7 +10,8 @@ from tasks import CASES, ROOT, messages, source
 
 FILES={"/":("index.html","text/html"), "/index.html":("index.html","text/html"),
        "/style.css":("style.css","text/css"),"/demo.js":("demo.js","text/javascript"),
-       "/results/demo.json":("results/demo.json","application/json")}
+       "/results/demo.json":("results/demo.json","application/json"),
+       "/results/note-review.json":("results/note-review.json","application/json")}
 by_id={c["id"]:c for c in CASES}
 
 

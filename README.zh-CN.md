@@ -1,54 +1,30 @@
 # 精密仪器手册上的小模型推理
 
-在一张 RTX 5070 上，同一台数字万用表的问题分别用 FP16 和 4-bit NF4 作答，并各跑一次普通贪心解码和小模型辅助推测解码。36 道中文问题覆盖规格查表、仪器命令、记录修订，以及原文证据不足的情况。每题均附英文证据、标准字段和厂商 PDF 页码。
+在一张 RTX 5070 上查仪器手册，让小模型先起草，能省多少时间？FP16 主模型接受了 72.6% 的草稿 token，但完整请求的输出速度从每秒 23.5 个降到了 18.5 个。因此本机演示默认使用 FP16 普通解码。
 
-[打开互动演示](https://matt1919.github.io/instrument-llm-lab/) · [English README](README.md) · [题库与资料](data/README.md)
+[打开互动演示](https://matt1919.github.io/instrument-llm-lab/) · [English README](README.md)
 
-![四种配置实测的请求耗时、显存与整题通过数](figures/benchmark.png)
+![四种配置的实测耗时、显存及结构评分](figures/benchmark.png)
 
-## 实测
+冻结测试有 24 道题，每题提供是德、日置或罗德与施瓦茨手册中的相关资料片段。FP16 有 **22 道**通过结构评分。4-bit NF4 把普通解码的峰值显存从 **2.91 GiB 降到 1.19 GiB**，通过 **19 道**。其中一题要求查 HMC8012 的 2 A 档，FP16 读对了频率上限 **5 kHz**，NF4 却取了相邻档的 **10 kHz**。[查看这道错题](https://matt1919.github.io/instrument-llm-lab/?case=R11&mode=nf4-solo)
 
-| 主模型与解码 | 整题正确 / 24 | 字段正确 / 56 | 中位耗时 | 输出 token/s | 峰值显存 |
-|---|---:|---:|---:|---:|---:|
-| FP16 普通 | 22 | 52 | 1.256 秒 | 23.5 | 2.91 GiB |
-| FP16 推测 | 22 | 52 | 1.253 秒 | 18.5 | 3.84 GiB |
-| 4-bit NF4 普通 | 19 | 46 | 1.424 秒 | 17.1 | 1.19 GiB |
-| 4-bit NF4 推测 | 19 | 46 | 1.491 秒 | 15.8 | 2.11 GiB |
+还有一种错误，光看数字字段会漏掉。运行时长那道题里，NF4 填对了四个数字，却在中文说明里把“天、时、分、秒”写成了“时、分、秒、毫秒”。演示里可以分别查看字段得分和 10 道记录修订题的文字复核。[查看原始回答与复核](https://matt1919.github.io/instrument-llm-lab/?case=T03&mode=nf4-solo)
 
-**默认用 FP16 普通解码。** 普通解码下，4-bit 节省了 59.2% 的峰值显存。只看整家厂商留出的 R&S 题，FP16 通过 11/12，4-bit 通过 9/12。其中一题要求查 2 A 档，4-bit 却给出了另一电流档的频率上限。[错例和原始回答](results/error-notes.md)
+## 本机运行
 
-两种精度各有 72 对普通/推测请求，输出 token 和停止状态全部一致。冻结题的草稿接受率分别为 72.6% 和 71.0%。FP16 的中位耗时只变了 3 毫秒，较慢请求的第 95 百分位却从 2.29 秒升到 3.36 秒。四组结果均保留。
-
-另外，自写的 4-bit 打包器在抽查的三组权重上与库实现逐字节一致。用 32 个手册片段做校准后，三个抽样投影在开发输入上的相对均方误差降低约 18%–29%。该实验只验证局部层输出，上表来自标准 NF4 整模推理。[逐层实验记录](results/quant-audit.json)
-
-**在线使用。** 选择题目和配置即可看到真实回答。展开标准答案可以逐字段核对，也能点击查看手册原页。在线页面回放已完成的实验。
-
-**本机提问。** 下载权重后访问本机界面，可直接修改问题和证据片段，模型会现场生成答案。选题时用的是德和日置做开发，将 R&S HMC8012 整体留到测试。仪器没有接入计算机。给出某条命令与在设备上执行该命令是两种不同的验证。
-
-## 本机启动
-
-使用 Python 3.11 和 CUDA 版 PyTorch。以下版本用于本次实验。
+在线演示可以切换题目和配置，回放显卡实测的原始回答。要粘贴自己的资料、现场提问，可在配有 CUDA 显卡的机器上启动。实测使用 Python 3.11。
 
 ```bash
 python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
 python -m pip install -r requirements.txt
 python prepare_models.py models
-python serve.py --models models --precision fp16
+python serve.py --models models --precision fp16 --open
 ```
 
-浏览器打开 **http://127.0.0.1:8765**。两个权重文件合计约 4.1 GB。若只看已有输出，直接运行 `python serve.py`。添加 `--draft` 可在本地启用推测解码。自定义文本最多 4000 个字符，不上传服务器。
+两个权重文件合计约 4.1 GB。需要省显存时可改用 `--precision nf4`。加上 `--draft` 可启用推测解码。仅复核已有成绩可直接运行 `python verify_archive.py`，无需加载模型。
 
-## 如何复核
+[推测解码器](engine.py) 实现了逐块验证和缓存回退。两种精度合计 144 对请求，普通与推测解码的输出 token 和停止状态全部一致。部署使用 bitsandbytes 的 NF4 实现，另写的[参考打包器](quant_audit.py)在三个抽查的权重切片上与其逐字节一致。
 
-```bash
-python -m unittest -v test_lab
-python run_suite.py --models models --output work/runs
-python report.py --raw work/runs --out work/report
-```
+[资料出处与评分规则](data/README.md) · [完整实验方法](EXPERIMENTS.md) · [原始运行记录](results/runs/)
 
-- **权重量化。** 主模型 Qwen2.5-1.5B 的线性层使用真实打包的 NF4 权重，计算使用 FP16。另有自行实现的打包和反量化参考，能核对每两个 4-bit 编码合成的字节。对三个注意力层做了独立的通道缩放实验。[量化程序](quant_audit.py)
-- **推测解码。** 0.5B 草稿模型一次最多猜四个 token，1.5B 主模型并行检查。首次拒绝时截断候选，回退缓存，采用主模型选择。这一段可读的实现、确定性程序测试和真实 GPU 逐 token 对照分别保留。[解码器](engine.py) · [测试](test_lab.py)
-- **计分。** 开发题 12 道，冻结测试 24 道，其中 12 道为 R&S。每组用相同题目跑两轮，正确数只计第一轮。整题通关包括字段值、单位对应的键名、类型和必要字段。中文修订说明只检查是否存在，具体文字可在演示中核对。缺少证据时标准答案为 null。[原始输出](results/runs/) · [汇总](results/summary.json)
-- **性能。** 单用户、热启动、每题重置缓存。耗时包含分词、预填充和生成。显存为 PyTorch 已分配显存的峰值，包含本次模型和缓存。每秒输出 token 数按最终返回的 token 和完整请求耗时计算。结果适用于本题库、设备和已记录的软件环境。
-
-厂商原手册和模型权重均由各自发布者提供。GitHub 保存原创数据卡、评分、程序和实测输出。[数据来源](data/source-urls.json) · [项目许可](LICENSE)
+项目使用 Codex 辅助实现、调试和整理文档。

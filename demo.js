@@ -1,6 +1,7 @@
 const el = id => document.getElementById(id);
 const names = {"fp16-solo":"FP16 · 普通","fp16-draft":"FP16 · 推测","nf4-solo":"4-bit NF4 · 普通","nf4-draft":"4-bit NF4 · 推测"};
 let dataset;
+let noteReview;
 function option(select,value,label) {
   const o = document.createElement("option"); o.value=value; o.textContent=label; select.append(o);
 }
@@ -23,14 +24,27 @@ function show(resetInput=true) {
   el("answer").textContent=r.answer || "（无文本输出）"; el("pass").textContent=r.exact?"结构评分通过":"结构评分未通过"; el("pass").className=r.exact?"status pass":"status";
   el("timing").textContent=(r.latency_ms/1000).toFixed(2)+" s（"+r.repeats+" 次运行中位数） · 首轮输出 "+r.output_tokens+" 个 token";
   el("gold").textContent=JSON.stringify(c.gold,null,2)+"\n\n"+Object.entries(r.fields).map(([k,v])=>(v?"✓ ":"× ")+k).join("\n");
+  const precision = el("mode").value.split("-")[0];
+  const review = noteReview.cases[c.id]?.[precision];
+  const panel = el("note-review");
+  panel.hidden = !review;
+  if (review) {
+    el("note-rating").textContent = "修订说明 · " + noteReview.labels[review.rating];
+    el("note-reason").textContent = review.reason;
+  }
   if(resetInput){el("custom-evidence").value=c.evidence;el("custom-question").value=c.question;el("live-answer").textContent="";}
 }
 async function main(){
-  const data=await fetch("results/demo.json"); if(!data.ok)throw Error("无法读取已归档的实验结果");
-  dataset=await data.json(); const cases=el("case");
+  const responses=await Promise.all([fetch("results/demo.json"),fetch("results/note-review.json")]);
+  if(responses.some(response=>!response.ok))throw Error("无法读取实验结果或文字复核");
+  [dataset,noteReview]=await Promise.all(responses.map(response=>response.json()));
+  const cases=el("case");
   for(const c of dataset.cases)option(cases,c.id,c.id+" · "+c.question);
   for(const [key,title] of Object.entries(names))option(el("mode"),key,title);
-  cases.value="R06"; el("scope").onchange=stats;cases.onchange=()=>show();el("mode").onchange=()=>show(false);stats();show();
+  const query = new URLSearchParams(location.search);
+  cases.value = dataset.cases.some(c => c.id === query.get("case")) ? query.get("case") : "R06";
+  if (Object.hasOwn(names, query.get("mode"))) el("mode").value = query.get("mode");
+  el("scope").onchange=stats;cases.onchange=()=>show();el("mode").onchange=()=>show(false);stats();show();
   if(["localhost","127.0.0.1"].includes(location.hostname)){
     try {
       const response=await fetch("api/status");
