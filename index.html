@@ -1,17 +1,139 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>仪器手册推理实验 · Instrument LLM Lab</title><link rel="stylesheet" href="style.css"></head>
-<body><header><div><span class="brand-mark" aria-hidden="true">∿</span> Instrument LLM Lab</div><a href="https://github.com/Matt1919/instrument-llm-lab">GitHub ↗</a></header>
-<main><h1>仪器手册推理实验</h1><p class="intro">在 RTX 5070 上比较权重量化与推测解码。选择手册问题，查看实际回答、原始证据与等待时间。</p>
-<section aria-labelledby="metrics"><div class="section-head"><h2 id="metrics">四组实测</h2><select id="scope" aria-label="测试范围"><option value="test">冻结测试 · 24 题</option><option value="unseen_vendor">陌生厂商 · R&S</option><option value="test_short">冻结测试 · 简短回答</option><option value="test_edit">冻结测试 · 记录修订</option><option value="dev">开发集 · 12 题</option></select></div>
-<div class="scroll"><table><thead><tr><th>主模型 / 解码</th><th>整题通过</th><th>中位耗时</th><th>峰值显存¹</th><th>输出 token/s²</th><th>草稿接受率</th></tr></thead><tbody id="metrics-body"></tbody></table></div><p class="caption">¹ PyTorch 峰值已分配显存，含模型和 KV 缓存。² 最终输出 token 数除以总请求时间，包含预填充。</p></section>
-<section aria-labelledby="cases"><div class="section-head"><h2 id="cases">查看一次回答</h2><span id="case-label"></span></div>
-<div class="controls"><label>手册问题<select id="case"></select></label><label>运行配置<select id="mode"></select></label></div>
-<article><div class="section-head"><h3 id="question"></h3><span id="pass" class="status"></span></div><p id="source-title"></p><blockquote id="evidence"></blockquote><a id="source" target="_blank" rel="noreferrer">打开厂商原始页 ↗</a><h4>模型原始回答</h4><pre id="answer"></pre><p class="caption" id="timing"></p>
-<div id="note-review" hidden><h4 id="note-rating"></h4><p id="note-reason"></p><a href="https://github.com/Matt1919/instrument-llm-lab/blob/main/results/note-review.md">文字复核标准 ↗</a></div>
-<details><summary>核对标准答案与评分</summary><pre id="gold"></pre><p class="caption">结构评分检查字段、数值和类型。记录修订题还要求有中文说明。冻结集的 10 道修订题另有文字复核。</p></details></article></section>
-<section aria-labelledby="live-title"><h2 id="live-title">用自己的问题运行</h2><p id="live-help">本页展示已测输出。开启本机推理后，可以编辑资料、提问并生成新答案。</p>
-<div id="live" hidden><label>资料片段<textarea id="custom-evidence" maxlength="4000" rows="4"></textarea></label><label>你的问题<textarea id="custom-question" maxlength="500" rows="2"></textarea></label><button id="ask">在本机生成</button><pre id="live-answer" aria-live="polite"></pre></div>
-<details><summary>本机启动命令</summary><pre>python prepare_models.py models
-python serve.py --models models --precision fp16</pre><a href="https://github.com/Matt1919/instrument-llm-lab#reproduce">安装与复现 ↗</a></details></section><p id="error" role="alert"></p></main>
-<script src="demo.js" defer></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Instrument LLM Lab · Inference on an RTX 5070</title>
+  <meta name="description" content="Explore measured Qwen responses to instrument manual questions. Compare speculative decoding, CUDA Graphs and 4-bit quantization on a desktop RTX 5070.">
+  <meta name="theme-color" content="#102e39">
+  <meta property="og:title" content="Instrument LLM Lab · Inference on an RTX 5070">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://matt1919.github.io/instrument-llm-lab/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:description" content="One GPU, eight decoding configurations and a question you can check against the manual.">
+  <meta property="og:image" content="https://matt1919.github.io/instrument-llm-lab/figures/demo.png">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=7.1">
+  <script src="demo.js?v=7.1" defer></script>
+</head>
+<body>
+<a href="#content" class="skip" data-zh="跳到正文">Skip to content</a>
+<header><div class="wrap nav">
+  <a href="#" class="brand"><img src="mark.svg" width="34" height="34" alt="">Instrument LLM Lab</a>
+  <nav><a href="#results" data-zh="实测结果">Benchmarks</a><a href="#cases" data-zh="回答回放">Answers</a><a href="#method" data-zh="方法">Method</a><a href="#run" data-zh="本地运行">Run locally</a></nav>
+  <div class="actions">
+    <div class="switch" role="group" aria-label="Language / 语言"><button type="button" id="en" lang="en" aria-pressed="true">EN</button><button type="button" id="zh" lang="zh-CN" aria-pressed="false">中文</button></div>
+    <a class="github" href="https://github.com/Matt1919/instrument-llm-lab">GitHub <span aria-hidden="true">↗</span></a>
+  </div>
+</div></header>
+
+<main id="content">
+<noscript><p class="wrap">The answer explorer needs JavaScript. <a href="https://github.com/Matt1919/instrument-llm-lab">Read the results on GitHub</a>.</p></noscript>
+<div class="hero"><div class="wrap hero-grid">
+  <div>
+    <div class="kicker"><span class="led"></span><span data-zh="单卡推理实验　/　RTX 5070">INFERENCE STUDY　/　RTX 5070</span></div>
+    <h1 data-zh="用语言模型阅读仪器手册">Reading instrument manuals with an LLM</h1>
+    <p class="lead" data-zh="在一张桌面显卡上，把英文手册中的规格转成可核对的 JSON 记录。量化能省多少显存？先让小模型起草，真的能更快吗？">How quickly can a desktop GPU turn a manual excerpt into a reliable JSON record? I tested how much memory 4-bit weights save and when a smaller model helps generate answers faster.</p>
+    <div class="buttons"><a href="#cases" class="primary"><span data-zh="查看实测回答">Explore the answers</span><span aria-hidden="true">↓</span></a><a href="#run" class="text-link" data-zh="本地运行 →">Run locally →</a></div>
+  </div>
+  <figure class="screen">
+    <figcaption><span data-zh="单请求吞吐量">Single-request throughput</span><span class="unit">TOKENS / S</span></figcaption>
+    <div class="plot">
+      <div class="bar"><div><span data-zh="普通解码">Standard decoding</span> <b>34.71</b></div><div class="track"><span style="width:34.27%"></span></div></div>
+      <div class="bar"><div><span data-zh="普通解码 + CUDA Graphs">Standard + CUDA Graphs</span> <b>98.97</b></div><div class="track"><span style="width:97.71%"></span></div></div>
+      <div class="bar"><div><span data-zh="推测解码 + CUDA Graphs">Speculative + CUDA Graphs</span> <b>101.29</b></div><div class="track"><span style="width:100%"></span></div></div>
+    </div>
+    <div class="scope-foot"><span data-zh="低负载启动 · 24 题 × 2 轮">Low-load start · 24 questions × 2 passes</span><span>BATCH 1</span></div>
+  </figure>
+</div></div>
+
+<div id="error" role="alert" hidden class="wrap"></div>
+<section class="wrap section" id="results">
+  <div class="eyebrow" data-zh="01　/　实测结果">01　/　BENCHMARKS</div>
+  <h2 data-zh="提速来自哪里？">Where did the speedup come from?</h2>
+  <p class="summary" data-zh="固定缓存不变时，开启 CUDA Graphs 后推测解码吞吐量达到原来的 2.78 倍。两边都开启图回放后，增加草稿模型只带来 2.35% 的提升，尚不足以确认稳定领先。">With the same fixed cache, replaying CUDA Graphs brought speculative throughput to 2.78× its previous rate. With graphs on both sides, the draft added 2.35% on 24 questions. The 95% interval includes zero.</p>
+  <div class="panel">
+    <div class="tools">
+      <div class="tabs" role="group" aria-label="Experiment / 实验"><button id="speed-tab" aria-pressed="true" data-zh="解码速度">Decoding speed</button><button id="quant-tab" aria-pressed="false" data-zh="4-bit 量化">4-bit weights</button></div>
+      <div class="filters" id="speed-controls">
+        <label><span data-zh="运行环境">Run</span><select id="run-select"><option value="retest" data-zh="低负载启动 · 2%">Low-load start · 2%</option><option value="paired" data-zh="高负载启动 · 88%">Busy start · 88%</option></select></label>
+        <label><span data-zh="问题组">Questions</span><select id="set"><option value="test" data-zh="原测试 · 24 题">Original 24</option><option value="fresh" data-zh="补充 · 8 题">Additional 8</option></select></label>
+      </div>
+      <label id="quant-controls" hidden><span data-zh="问题组">Questions</span><select id="scope"><option value="test" data-zh="原测试 · 24 题">Original 24</option><option value="unseen_vendor" data-zh="留出厂商 · R&amp;S">Held-out vendor · R&amp;S</option><option value="test_short" data-zh="简短回答">Short answers</option><option value="test_edit" data-zh="记录修订">Record edits</option><option value="dev" data-zh="开发题 · 12 题">Development 12</option></select></label>
+    </div>
+    <div class="scroll" tabindex="0" role="region" aria-label="Measurements / 实测数据"><table><thead id="metrics-head"></thead><tbody id="metrics-body"></tbody></table></div>
+    <div class="finding" aria-live="polite"><strong id="change"></strong><p id="reading"></p></div>
+  </div>
+  <p class="fine" id="metrics-caption"></p>
+  <details class="help"><summary data-zh="如何理解这些指标和对照组？">How to read the metrics and controls</summary>
+    <p data-zh="吞吐量用有效输出 token 总数除以请求总时间，包括分词、预填充、解码和最后同步。P95 是第 95 百分位延迟。首写是程序写下首个 token 的时间中位数，不等同于浏览器首字。接受率按送验草稿中连续被接受的 token 计算。">Throughput divides all emitted tokens by total request time, including tokenization, prefill, decoding and final synchronization. P95 is the 95th percentile of request time. First write is the median time to append the first token in memory. Acceptance counts draft tokens that match the target up to the first disagreement in each block.</p>
+    <p data-zh="V2 每次猜 1 个 token。V4 在连续两次全部猜对后最多猜 2 个。V5 仅量化草稿，V6 将草稿从 24 层裁至 16 层。固定缓存对照与 V7 的区别只有是否回放计算图。4-bit 实验单独量化主模型，使用原 K=4 配置。">V2 drafts one token at a time. V4 allows two after two fully accepted blocks. V5 quantizes only the draft, and V6 cuts it from 24 to 16 layers without retraining. The fixed-cache control runs V7 with replay disabled. The separate 4-bit experiment quantizes the target and uses K=4 for its speculative runs.</p>
+    <p data-zh="负载是模型加载前的显卡利用率快照。比较提速时请使用同一批次的数据。95% 区间按题进行 3,000 次配对重采样，同题两轮始终一起抽取。">The load percentage is a GPU snapshot before loading weights. Compare configurations within a run. The 95% interval resamples whole questions 3,000 times, keeping both passes together.</p>
+  </details>
+</section>
+
+<div class="tint"><section id="cases" class="wrap section">
+  <div class="eyebrow" data-zh="02　/　回答回放">02　/　ANSWER EXPLORER</div>
+  <h2 data-zh="对照手册检查一次回答">Check an answer against the manual</h2>
+  <p class="summary" data-zh="这里回放已存档的模型输出。选择题目和配置，检查证据、答案与字段评分。原始提问使用中文，证据卡使用英文。">These are recorded outputs. Pick a question and configuration to inspect the evidence, answer and grade. The English questions are translations. The measured prompts and model notes were in Chinese.</p>
+  <div class="preset"><button data-example="R11:nf4-solo" data-zh="量程选错">Wrong range</button><button data-example="T03:nf4-solo" data-zh="字段对，说明错">Right fields, wrong note</button><button data-example="F06:v7" data-zh="快速与中速混淆">Fast vs. medium</button><button data-example="T06:v7" data-zh="资料不足">Missing evidence</button></div>
+  <div class="panel explorer">
+    <div class="selectors">
+      <label><span data-zh="手册问题">Manual question</span><select id="case"></select></label>
+      <label><span data-zh="运行配置">Configuration</span><select id="mode"></select></label>
+      <label id="case-batch"><span data-zh="运行批次">Run</span><select id="recording"><option value="retest" data-zh="低负载启动">Low-load start</option><option value="paired" data-zh="高负载启动">Busy start</option></select></label>
+    </div>
+    <div class="columns">
+      <article><div class="row"><span id="case-label" class="mono"></span><button id="share" class="link" data-zh="复制链接">Copy link</button></div>
+        <h3 id="question"></h3><details id="original"><summary>Original Chinese prompt</summary><p lang="zh-CN" id="original-text"></p></details>
+        <h4 data-zh="证据卡 · 英文">Evidence card</h4><blockquote id="evidence" lang="en"></blockquote>
+        <p id="source-title" class="fine"></p><a id="source" class="link" target="_blank" rel="noreferrer" data-zh="打开厂商 PDF ↗">Open manufacturer PDF ↗</a>
+      </article>
+      <article><div class="row"><h4 data-zh="原始回答">Recorded answer</h4><span id="pass" class="status"></span></div>
+        <pre id="answer"></pre><p class="fine" id="timing"></p>
+        <div id="note-review" hidden><strong id="note-rating"></strong><p id="note-reason"></p><a class="link" href="https://github.com/Matt1919/instrument-llm-lab/blob/main/results/note-review.md" data-zh="文字复核标准 ↗">Read the review rubric ↗</a></div>
+        <details id="grading"><summary data-zh="查看期望值和逐字段评分">Expected values and field checks</summary><div id="gold"></div>
+        <p class="fine" data-zh="评分检查字段名、类型、数值及多余字段。修订题另须包含中文说明，说明的事实准确性单独复核。">The grader checks keys, types, values and unexpected fields. Edits require a Chinese note. Prose accuracy is reviewed separately for the original ten edits.</p></details>
+      </article>
+    </div>
+  </div>
+  <p class="fine" data-zh="包含 12 道开发题、24 道原测试题和 8 道补充题。按原问题顺序匹配的两批 512 条输出均一致。">12 development questions, 24 original test questions and 8 additional questions. All 512 matched outputs agreed between the two speed runs.</p>
+</section></div>
+
+<section id="method" class="wrap section">
+  <div class="eyebrow" data-zh="03　/　实验方法">03　/　METHOD</div>
+  <h2 data-zh="从手册摘录到可核对的记录">From a manual excerpt to a checked record</h2>
+  <div class="method-grid">
+    <article><h3 data-zh="给出证据和字段">Supply the evidence</h3>
+    <p data-zh="Qwen2.5-1.5B-Instruct 读取一张依据 Keysight、HIOKI 或 Rohde &amp; Schwarz 手册整理的英文证据卡。模型按指定 JSON 字段回答，资料不足时应填写 null。实验测量阅读和提取能力，不涉及 PDF 检索或仪器控制。">Each question includes a short English evidence card based on a Keysight, HIOKI or Rohde &amp; Schwarz manual. Qwen2.5-1.5B-Instruct fills named JSON fields and should return null for missing information. The test covers extraction from supplied text. PDF retrieval and instrument control are outside its scope.</p></article>
+    <article><h3 data-zh="逐块验证草稿">Verify the draft</h3>
+    <p data-zh="Qwen2.5-0.5B-Instruct 草稿模型先猜下一个 token。1.5B 主模型用贪心解码核对，保留一致的前缀，遇到分歧就给出修正并回退缓存。连续全部猜对时，主模型还可多给一个 token。">Qwen2.5-0.5B-Instruct proposes tokens. The 1.5B target checks a block in one pass, keeps the matching prefix and corrects the first mismatch. Both caches rewind to the usable prefix. When all guesses match, the target can contribute a bonus token.</p></article>
+    <article><h3 data-zh="逐段测量瓶颈">Time each stage</h3>
+    <p id="profile-text"></p></article>
+    <article><h3 data-zh="保持相同的工作量">Match the workload</h3>
+    <p data-zh="每题 8 种配置各跑两次，次轮反序。V7 只回放解码阶段，另测相同缓存下关闭回放的版本。本次初始化与建图合计约 12.15 秒，未计入请求吞吐。输出逐 token 和结束状态均单独检查。">Each question runs under eight configurations twice, with the order reversed on the second pass. V7 replays only decoding. Its control uses the same buffers with replay off. Setup and capture took 12.15 seconds in the low-load run, excluded from request time. Token IDs and stop conditions are checked separately.</p></article>
+  </div>
+  <aside class="caution"><h3 data-zh="输出一致，仍可能答错">Identical answers can still be wrong</h3>
+    <p data-zh="所有速度配置都通过原题 22/24 和补充题 4/8 的严格评分。补充题有两道把数字写成了字符串，另两道选错数值。补充题复用了证据卡，样本量小，不代表其他仪器或任务。">Every speed configuration passed 22 of 24 original questions and 4 of 8 additional questions. Two of the extra failures used strings where numbers were required. Two chose the wrong values. The additional questions reuse evidence cards, so these small sets tell us little about other manuals or workloads.</p>
+  </aside>
+  <div class="resources"><a href="https://github.com/Matt1919/instrument-llm-lab/blob/main/EXPERIMENTS.md" data-zh="实验记录 ↗">Experiment log ↗</a><a href="https://github.com/Matt1919/instrument-llm-lab/tree/main/experiments/runs" data-zh="逐条原始记录 ↗">Raw measurements ↗</a><a href="https://github.com/Matt1919/instrument-llm-lab/tree/main/data" data-zh="手册与题库 ↗">Manuals &amp; dataset ↗</a><a href="results/paired.json" download data-zh="下载网页数据 ↓">Download replay data ↓</a></div>
+</section>
+
+<div class="dark"><section id="run" class="wrap section">
+  <div class="eyebrow" data-zh="04　/　本地使用">04　/　RUN LOCALLY</div>
+  <h2 data-zh="用自己的资料提问">Try your own excerpt</h2>
+  <div class="run-grid"><div><p id="live-help" data-zh="GitHub Pages 回放已测结果。要生成新回答，请在装有 CUDA 版 PyTorch 的电脑上运行本地服务。权重约 4.1 GB，下载后可离线使用。">GitHub Pages serves saved runs. To generate a new answer, start the local server with a CUDA build of PyTorch. The two weight files total about 4.1 GB. After download, inference works offline.</p>
+    <p><span data-zh="无需 GPU 即可核对结果。在仓库根目录运行 ">Check the data without a GPU. From the repository root run </span><code>python verify_archive.py</code> <span data-zh="和">and</span> <code>python experiments/export.py</code><span data-zh="。">.</span></p>
+    <p><span data-zh="添加 ">Add </span><code>--graphs</code><span data-zh=" 开启普通解码图回放，添加 "> for standard graph replay or </span><code>--graphs --draft</code><span data-zh=" 启用 V7。两者最多缓存 512 个位置。"> for V7. Both paths allow 512 cached positions.</span></p>
+    <a class="link" id="guide" href="https://github.com/Matt1919/instrument-llm-lab#reproduce" data-zh="完整安装说明 ↗">Full setup instructions ↗</a></div>
+    <div class="terminal"><div class="row"><span data-zh="在仓库根目录运行">From the repository root</span><button class="link" id="copy" data-zh="复制">Copy</button></div>
+<pre id="commands">python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+python -m pip install -r requirements.txt
+python prepare_models.py models
+python serve.py --models models --precision fp16 --open</pre></div>
+  </div>
+  <form id="live" hidden><label><span data-zh="资料片段">Evidence</span><textarea id="custom-evidence" maxlength="4000" rows="4" required></textarea></label><label><span data-zh="你的问题">Your question</span><textarea id="custom-question" maxlength="500" rows="2" required></textarea></label><button class="primary" id="ask" data-zh="在本机生成">Generate locally</button><pre id="live-answer" aria-live="polite"></pre></form>
+</section></div>
+</main>
+<footer><div class="wrap row"><span>Andy Wang · Instrument LLM Lab</span><a href="https://github.com/Matt1919/instrument-llm-lab/blob/main/LICENSE">MIT License ↗</a></div></footer>
+</body></html>

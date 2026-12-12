@@ -1,2 +1,5 @@
 * text=auto eol=lf
 *.png binary
+# Preserve byte-level checksums of the frozen experiments, including Windows line endings.
+experiments/** -text whitespace=cr-at-eol
+*.svg text eol=lf

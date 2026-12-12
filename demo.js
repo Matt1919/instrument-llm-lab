@@ -1,67 +1,288 @@
-const el = id => document.getElementById(id);
-const names = {"fp16-solo":"FP16 · 普通","fp16-draft":"FP16 · 推测","nf4-solo":"4-bit NF4 · 普通","nf4-draft":"4-bit NF4 · 推测"};
-let dataset;
-let noteReview;
-function option(select,value,label) {
-  const o = document.createElement("option"); o.value=value; o.textContent=label; select.append(o);
+"use strict";
+const $ = id => document.getElementById(id);
+const url = new URL(location.href);
+const params = url.searchParams;
+let zh = params.get("lang") === "zh" || params.get("lang") === "zh-CN";
+let quant = params.get("view") === "quant";
+let archive, review, translations, paired, current, liveMode;
+const txt = (en, cn) => zh ? cn : en;
+const modes = {
+  solo: ["Standard FP16", "普通 FP16"],
+  v2: ["V2 · Fixed K=1", "V2 · 固定 K=1"],
+  v4: ["V4 · Adaptive K", "V4 · 动态 K"],
+  v5: ["V5 · NF4 draft", "V5 · 草稿 NF4"],
+  v6: ["V6 · 16-layer draft", "V6 · 16 层草稿"],
+  fixed: ["Fixed cache · No replay", "固定缓存 · 不回放"],
+  v7: ["V7 · Draft + graphs", "V7 · 推测 + 图回放"],
+  solo_graph: ["Standard + graphs", "普通解码 + 图回放"]
+};
+const original = {
+  "fp16-solo":["FP16 · Standard","FP16 · 普通"],
+  "fp16-draft":["FP16 · Draft K=4","FP16 · 推测 K=4"],
+  "nf4-solo":["NF4 · Standard","NF4 · 普通"],
+  "nf4-draft":["NF4 · Draft K=4","NF4 · 推测 K=4"]
+};
+const nameOf = key => txt(...(modes[key] || original[key]));
+const fixed = value => value.toFixed(2);
+const pct = n => (n > 0 ? "+" : "") + fixed(n) + "%";
+const translated = c => zh ? c.question : translations.questions[c.id];
+const allCases = () => archive.cases.concat(paired.extra);
+const setText = (id,value) => { $(id).textContent = value; };
+const setPressed = (id,value) => $(id).setAttribute("aria-pressed",String(value));
+const select = (id,key) => {
+  if (key && Array.from($(id).options).some(o=>o.value === key)) $(id).value = key;
+};
+const staticLabels = Array.from(document.querySelectorAll("[data-zh]"),node=>[node,node.textContent]);
+function language() {
+  document.documentElement.lang = zh ? "zh-CN" : "en";
+  document.title = txt("Instrument LLM Lab · Inference on an RTX 5070","仪器手册推理实验 · Instrument LLM Lab");
+  staticLabels.forEach(([node,en]) => {node.textContent = txt(en,node.dataset.zh);});
+  setPressed("en",!zh);
+  setPressed("zh",zh);
+  $("guide").href = "https://github.com/Matt1919/instrument-llm-lab" + txt("#reproduce","/blob/main/README.zh-CN.md");
+  if (liveMode) setText("live-help",txt("Local model ready. Edit the passage and question below. ","本地模型已就绪，可编辑下方资料和问题。") + nameOf(liveMode) + (["v7","solo_graph"].includes(liveMode)?txt(" · 512 cached positions"," · 最多 512 个缓存位置"):""));
 }
-function stats() {
-  const body=el("metrics-body"); body.replaceChildren();
-  for (const [mode,r] of Object.entries(dataset.summary[el("scope").value])) {
-    const tr=document.createElement("tr");
-    for (const x of [names[mode],r.exact+"/"+r.n_cases,(r.median_ms/1000).toFixed(2)+" s",(r.peak_MiB/1024).toFixed(2)+" GiB",r.output_tokens_per_s,r.draft_accept_pct===null?"—":r.draft_accept_pct+"%"]) {
-      const td=document.createElement("td"); td.textContent=x; tr.append(td);
-    }
+function save() {
+  for (const [k,v,def] of [
+    ["lang",zh?"zh":"en","en"],["case",$("case").value,"R11"],["mode",$("mode").value,$("case").value==="R11"?"nf4-solo":""],
+    ["load",$("run-select").value,"retest"],["set",$("set").value,"test"],
+    ["scope",$("scope").value,"test"],["view",quant?"quant":"speed","speed"]]) {
+    if (v===def) params.delete(k);
+    else params.set(k,v);
+  }
+  url.hash = location.hash;
+  history.replaceState(null,"",url);
+}
+function make(tag,text) {
+  const n=document.createElement(tag);
+  if (text!==undefined) n.textContent=text;
+  return n;
+}
+function table(labels,rows,highlight,speedIndex) {
+  const head=make("tr"),body=$("metrics-body");
+  for (const label of labels) {
+    const th=make("th",label);
+    th.scope="col";
+    head.append(th);
+  }
+  $("metrics-head").replaceChildren(head);
+  body.replaceChildren();
+  const max=Math.max(...rows.map(r=>Number(r[speedIndex])));
+  for (const row of rows) {
+    const tr=make("tr");
+    if(row[0]===highlight) tr.className="selected";
+    row.forEach((s,i)=>{
+      const td=make("td",s);
+      if(i===speedIndex) {
+        td.className="tps";
+        const meter=make("div"),track=make("i"),bar=make("span");
+        meter.className="meter";
+        bar.style.width=100*Number(s)/max+"%";
+        track.append(bar);
+        meter.append(track,make("b",s));
+        td.replaceChildren(meter);
+      }
+      tr.append(td);
+    });
     body.append(tr);
   }
 }
-function show(resetInput=true) {
-  const c=dataset.cases.find(c=>c.id===el("case").value);
-  const r=c.runs[el("mode").value];
-  el("question").textContent=c.question; el("case-label").textContent=c.id+" · "+(c.split==="test"?"冻结测试":"开发集");
-  el("source-title").textContent=c.vendor+" / "+c.section+" / PDF p."+c.page;
-  el("evidence").textContent=c.evidence; el("source").href=c.source;
-  el("answer").textContent=r.answer || "（无文本输出）"; el("pass").textContent=r.exact?"结构评分通过":"结构评分未通过"; el("pass").className=r.exact?"status pass":"status";
-  el("timing").textContent=(r.latency_ms/1000).toFixed(2)+" s（"+r.repeats+" 次运行中位数） · 首轮输出 "+r.output_tokens+" 个 token";
-  el("gold").textContent=JSON.stringify(c.gold,null,2)+"\n\n"+Object.entries(r.fields).map(([k,v])=>(v?"✓ ":"× ")+k).join("\n");
-  const precision = el("mode").value.split("-")[0];
-  const review = noteReview.cases[c.id]?.[precision];
-  const panel = el("note-review");
-  panel.hidden = !review;
-  if (review) {
-    el("note-rating").textContent = "修订说明 · " + noteReview.labels[review.rating];
-    el("note-reason").textContent = review.reason;
+function stats() {
+  setPressed("speed-tab",!quant);
+  setPressed("quant-tab",quant);
+  $("speed-controls").hidden=quant;
+  $("quant-controls").hidden=!quant;
+  if(quant) {
+    const group=archive.summary[$("scope").value];
+    const f=group["fp16-solo"],q=group["nf4-solo"];
+    table(txt(["Target & decoding","Passed","Median","Peak GPU","Tokens/s","Accepted"],
+              ["主模型与解码","通过","耗时中位数","峰值显存","Token/s","接受率"]),
+      Object.entries(group).map(([k,r])=>[nameOf(k),r.exact+"/"+r.n_cases,fixed(r.median_ms/1000)+" s",
+        fixed(r.peak_MiB/1024)+" GiB",r.output_tokens_per_s.toFixed(1),r.draft_accept_pct===null?"—":r.draft_accept_pct+"%"]),
+      nameOf("nf4-solo"),4);
+    setText("change","−"+(100*(1-q.peak_MiB/f.peak_MiB)).toFixed(1)+"%");
+    setText("reading",txt("Peak allocated memory with the NF4 target and standard decoding. Passed "+q.exact+"/"+q.n_cases+" questions, compared with "+f.exact+"/"+f.n_cases+" at FP16.",
+      "普通解码下，主模型 NF4 量化后的峰值显存变化。NF4 通过 "+q.exact+"/"+q.n_cases+" 题，FP16 通过 "+f.exact+"/"+f.n_cases+" 题。"));
+    setText("metrics-caption",txt("Separate experiment. Each configuration ran in its own process. Peak memory includes model weights and caches. Accuracy uses pass one, timing uses both passes.",
+      "这是独立的早期量化实验。每个配置独立启动进程，峰值为 PyTorch 已分配显存，包含模型和缓存。评分取首轮，计时用两轮。"));
+    return;
   }
-  if(resetInput){el("custom-evidence").value=c.evidence;el("custom-question").value=c.question;el("live-answer").textContent="";}
+  const data=paired.groups[$("run-select").value][$("set").value];
+  const pair=data.pairs.v7_vs_solo_graph;
+  table(txt(["Configuration","Tokens/s","P95","First write","Accepted","Passed"],
+            ["运行配置","Token/s","P95","首次写入","接受率","通过"]),
+    Object.keys(modes).map(k=>{
+      const r=data.metrics[k];
+      return [nameOf(k),fixed(r.tps),fixed(r.p95_ms/1000)+" s",Math.round(r.median_first_ms)+" ms",
+        r.acceptance===null?"—":fixed(100*r.acceptance)+"%",r.exact/2+"/"+r.requests/2];
+    }),nameOf("v7"),1);
+  setText("change",pct(pair.gain_pct));
+  const ci=pair.ci95_pct.map(pct).join(txt(" to "," 至 "));
+  const wins=pair.faster_requests+"/"+data.metrics.v7.requests;
+  setText("reading",txt("V7 vs. standard decoding with graph replay on both sides. V7 finished sooner on "+wins+" requests. Paired 95% interval from "+ci+".",
+    "两边都开启图回放，V7 相对普通解码的吞吐变化。V7 在 "+wins+" 次请求中更快，配对 95% 区间为 "+ci+"。"));
+  setText("metrics-caption",txt("One RTX 5070, FP16 target, two passes. The table reports questions passed per pass. Both passes produced the same answers. Scroll sideways on small screens.",
+    "单张 RTX 5070，主模型为 FP16。表中通过数按单轮计，两轮输出一致。小屏可横向滚动。"));
+}
+function questions(id) {
+  const menu=$("case");
+  menu.replaceChildren();
+  for(const [split,label] of [["test",txt("Original test","原测试题")],["fresh",txt("Additional","补充题")],["dev",txt("Development","开发题")]]) {
+    const opt=make("optgroup"); opt.label=label;
+    for(const c of allCases().filter(x=>x.split===split)) opt.append(new Option(c.id+" · "+translated(c),c.id));
+    menu.append(opt);
+  }
+  menu.value="R11";
+  select("case",id);
+}
+function choose(id,key,reset=true) {
+  select("case",id);
+  current=allCases().find(x=>x.id===$("case").value);
+  const menu=$("mode");
+  menu.replaceChildren();
+  for(const [options,title] of [
+    [paired.cases[current.id]?Object.keys(modes):[],txt("Speed study","速度实验")],
+    [Object.keys(current.runs),txt("Target quantization","主模型量化实验")]]) {
+    if (!options.length) continue;
+    const group=make("optgroup"); group.label=title;
+    for (const k of options) group.append(new Option(nameOf(k),k));
+    menu.append(group);
+  }
+  select("mode",current.split==="dev"?"fp16-solo":"v7");
+  select("mode",key);
+  show(reset);
+}
+function show(resetInput=false) {
+  const c=current,k=$("mode").value;
+  const old=Object.hasOwn(original,k);
+  const r=old?c.runs[k]:paired.cases[c.id];
+  const data=old?null:r[$("run-select").value][k];
+  $("case-batch").hidden=old;
+  $("recording").value=$("run-select").value;
+  setText("case-label",c.id+" · "+c.vendor);
+  setText("question",translated(c));
+  setText("original-text",c.question);
+  $("original").hidden=zh;
+  setText("evidence",c.evidence);
+  setText("source-title",c.section+" · PDF p. "+c.page);
+  $("source").href=c.source;
+  setText("pass",r.exact?txt("Fields passed","字段通过"):txt("Check failed","未通过"));
+  $("pass").className="status"+(r.exact?" pass":"");
+  setText("answer",r.answer||txt("(empty output)","（无输出）"));
+  let timing=old?txt("Median of two requests","两次请求中位数")+" "+fixed(r.latency_ms/1000)+" s · "+r.output_tokens+" tokens":
+    txt("Pass 1 / 2","两轮耗时")+" "+data.ms.map(x=>Math.round(x)).join(" / ")+" ms · "+r.tokens+" tokens";
+  if(data?.proposed) timing+=" · "+data.accepted+"/"+data.proposed+txt(" accepted"," 已接受");
+  setText("timing",timing);
+  const precision=k.startsWith("nf4-")?"nf4":"fp16";
+  const entry=review.cases[c.id]?.[precision];
+  $("note-review").hidden=!entry;
+  if(entry) {
+    setText("note-rating",txt("Prose review · ","说明复核 · ")+txt(translations.ratings[entry.rating],review.labels[entry.rating]));
+    setText("note-reason",txt(translations.reviews[c.id][precision],entry.reason));
+  }
+  $("gold").replaceChildren();
+  for(const [field,value] of Object.entries(c.gold)) {
+    const ok=r.fields[field];
+    const line=make("div",(ok?"✓ ":"✗ ")+field+" = "+JSON.stringify(value));
+    if(!ok) line.className="miss";
+    $("gold").append(line);
+  }
+  document.querySelectorAll("[data-example]").forEach(btn=>btn.setAttribute("aria-pressed",String(btn.dataset.example===c.id+":"+k)));
+  if(resetInput) {
+    $("custom-evidence").value=c.evidence;
+    $("custom-question").value=translated(c);
+    setText("live-answer","");
+  }
+}
+function switchLanguage(value) {
+  const untouched=$("custom-question").value===translated(current);
+  const id=current.id,k=$("mode").value;
+  zh=value;
+  language();
+  questions(id);
+  choose(id,k,false);
+  if(untouched) $("custom-question").value=translated(current);
+  stats(); profile(); save();
+}
+function profile() {
+  const p=paired.profile;
+  const draft=fixed(p.draft_ms/1000),share=(p.draft_ms*100/p.total_ms).toFixed(1);
+  const saved=fixed((p.solo_steps_ms-p.verify_ms)/1000);
+  setText("profile-text",txt("On 12 development questions, checking four-token blocks saved "+saved+" seconds of target work. The draft took "+draft+" seconds ("+share+"% of total time). That led me to test shorter windows and then replay GPU work with CUDA Graphs.",
+    "在 12 道开发题上，每轮最多猜 4 个 token 时，主模型校验节省 "+saved+" 秒，草稿却用了 "+draft+" 秒，占总时间的 "+share+"%。因此后续实验分别测试缩短窗口和使用 CUDA Graphs 回放。"));
+}
+async function copy(id,value) {
+  const btn=$(id),old=btn.textContent;
+  try {
+    await navigator.clipboard.writeText(value);
+    btn.textContent=txt("Copied","已复制");
+    setTimeout(()=>{btn.textContent=old;},1400);
+  } catch { window.prompt(txt("Copy this text","复制内容"),value); }
+}
+async function local() {
+  if(!["127.0.0.1","localhost"].includes(location.hostname)) return;
+  try {
+    const reply=await fetch("api/status");
+    if(!reply.ok) return;
+    const data=await reply.json();
+    if(!data.live) return;
+    liveMode=data.mode;
+    $("live").hidden=false;
+    language();
+  } catch { return; }
+}
+async function ask(event) {
+  event.preventDefault();
+  const id=current.id;
+  $("ask").disabled=true;
+  setText("live-answer",txt("Generating…","正在生成…"));
+  try {
+    const response=await fetch("api/ask",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({id,evidence:$("custom-evidence").value,question:$("custom-question").value,language:zh?"zh":"en"})});
+    const result=await response.json();
+    if(!response.ok) throw Error(result.error);
+    if(current.id===id) setText("live-answer",result.answer+"\n\n"+fixed(result.latency_ms/1000)+" s · "+result.tokens+" tokens");
+  } catch(e) {if(current.id===id) setText("live-answer",e.message);}
+  finally {$("ask").disabled=false;}
 }
 async function main(){
-  const responses=await Promise.all([fetch("results/demo.json"),fetch("results/note-review.json")]);
-  if(responses.some(response=>!response.ok))throw Error("无法读取实验结果或文字复核");
-  [dataset,noteReview]=await Promise.all(responses.map(response=>response.json()));
-  const cases=el("case");
-  for(const c of dataset.cases)option(cases,c.id,c.id+" · "+c.question);
-  for(const [key,title] of Object.entries(names))option(el("mode"),key,title);
-  const query = new URLSearchParams(location.search);
-  cases.value = dataset.cases.some(c => c.id === query.get("case")) ? query.get("case") : "R06";
-  if (Object.hasOwn(names, query.get("mode"))) el("mode").value = query.get("mode");
-  el("scope").onchange=stats;cases.onchange=()=>show();el("mode").onchange=()=>show(false);stats();show();
-  if(["localhost","127.0.0.1"].includes(location.hostname)){
-    try {
-      const response=await fetch("api/status");
-      if(response.ok){
-        const status=await response.json();
-        if(status.live){
-          el("live").hidden=false;
-          el("live-help").textContent="本机运行配置："+names[status.mode]+"。可以直接修改证据和问题。";
-        }
-      }
-    } catch {}
+  language();
+  const files=["results/demo.json","results/note-review.json","data/english.json","results/paired.json"];
+  [archive,review,translations,paired]=await Promise.all(files.map(async path=>{
+    const response=await fetch(path);
+    if(!response.ok) throw Error(path);
+    return response.json();
+  }));
+  select("run-select",params.get("load"));
+  select("set",params.get("set"));
+  select("scope",params.get("scope"));
+  questions(params.get("case"));
+  choose($("case").value,params.get("mode")||(params.has("case")?"fp16-solo":"nf4-solo"));
+  stats();profile();
+  $("en").onclick=()=>switchLanguage(false);
+  $("zh").onclick=()=>switchLanguage(true);
+  for(const id of ["speed-tab","quant-tab"]) $(id).onclick=()=>{
+    quant=id==="quant-tab";stats();save();
+  };
+  for(const id of ["scope","set"]) $(id).onchange=()=>{stats();save();};
+  for(const id of ["run-select","recording"]) $(id).onchange=()=>{
+    $("run-select").value=$(id).value;stats();show();save();
+  };
+  $("case").onchange=()=>{choose($("case").value,$("mode").value);save();};
+  $("mode").onchange=()=>{show();save();};
+  document.querySelectorAll("[data-example]").forEach(btn=>btn.onclick=()=>{
+    choose(...btn.dataset.example.split(":"));save();
+  });
+  $("share").onclick=()=>{save();const link=new URL(location.href);link.hash="cases";copy("share",link.href);};
+  $("copy").onclick=()=>copy("copy",$("commands").textContent);
+  $("live").onsubmit=ask;
+  if(location.hash || params.has("case")) {
+    const dest=$(location.hash.slice(1)||(params.has("case")?"cases":""));
+    if(dest) dest.scrollIntoView({behavior:"instant"});
   }
+  await local();
 }
-el("ask").onclick=async()=>{
-  const btn=el("ask");btn.disabled=true;el("live-answer").textContent="正在生成…";
-  try{const response=await fetch("api/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:el("case").value,evidence:el("custom-evidence").value,question:el("custom-question").value})});
-    const result=await response.json(); if(!response.ok)throw Error(result.error);el("live-answer").textContent=result.answer+"\n\n"+(result.latency_ms/1000).toFixed(2)+" s · "+result.tokens+" tokens";
-  }catch(e){el("live-answer").textContent=e.message;}finally{btn.disabled=false;}
-};
-main().catch(e=>el("error").textContent=e.message);
+main().catch(e=>{
+  $("error").hidden=false;
+  setText("error",txt("The saved runs could not be loaded. Reload the page or run python serve.py locally. ","无法载入测量结果，请刷新页面或在本地运行 python serve.py。")+e.message);
+});

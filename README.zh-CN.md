@@ -1,30 +1,80 @@
-# 精密仪器手册上的小模型推理
+# 用小模型读精密仪器手册
 
-在一张 RTX 5070 上查仪器手册，让小模型先起草，能省多少时间？FP16 主模型接受了 72.6% 的草稿 token，但完整请求的输出速度从每秒 23.5 个降到了 18.5 个。因此本机演示默认使用 FP16 普通解码。
+[打开中文演示](https://matt1919.github.io/instrument-llm-lab/?lang=zh) · [English README](README.md) · [实验记录](EXPERIMENTS.md) · [题库和资料来源](data/README.md)
 
-[打开互动演示](https://matt1919.github.io/instrument-llm-lab/) · [English README](README.md)
+万用表切到 2 A 档后，频率计的上限还是 10 kHz 吗？HMC8012 的规格表写的是 **5 kHz**。在 [R11](https://matt1919.github.io/instrument-llm-lab/?lang=zh&case=R11&mode=nf4-solo#cases) 这道题里，4 位量化模型把相邻档位的 10 kHz 填进了记录。答案能正常导入，数值却错了。
 
-![四种配置的实测耗时、显存及结构评分](figures/benchmark.png)
+我在一张 RTX 5070 上研究了两个问题。把模型压到 4 位能省多少显存，会改错哪些答案？让一个小模型先猜下一个 token，再由主模型检查，能不能让使用者更快拿到答案？
 
-冻结测试有 24 道题，每题提供是德、日置或罗德与施瓦茨手册中的相关资料片段。FP16 有 **22 道**通过结构评分。4-bit NF4 把普通解码的峰值显存从 **2.91 GiB 降到 1.19 GiB**，通过 **19 道**。其中一题要求查 HMC8012 的 2 A 档，FP16 读对了频率上限 **5 kHz**，NF4 却取了相邻档的 **10 kHz**。[查看这道错题](https://matt1919.github.io/instrument-llm-lab/?case=R11&mode=nf4-solo)
+[![交互式推理实验主页和 RTX 5070 实测吞吐量](figures/demo.png)](https://matt1919.github.io/instrument-llm-lab/?lang=zh)
 
-还有一种错误，光看数字字段会漏掉。运行时长那道题里，NF4 填对了四个数字，却在中文说明里把“天、时、分、秒”写成了“时、分、秒、毫秒”。演示里可以分别查看字段得分和 10 道记录修订题的文字复核。[查看原始回答与复核](https://matt1919.github.io/instrument-llm-lab/?case=T03&mode=nf4-solo)
+## 网页上可以看什么
 
-## 本机运行
+默认英文，右上角可切换中文。网页回放已经测过的请求，保留原始回答。每题都能追溯到是德、日置或罗德与施瓦茨的文档和 PDF 页码。实测输入是英文资料片段和中文问题，英文译文只用于展示。
 
-在线演示可以切换题目和配置，回放显卡实测的原始回答。要粘贴自己的资料、现场提问，可在配有 CUDA 显卡的机器上启动。实测使用 Python 3.11。
+- [看速度](https://matt1919.github.io/instrument-llm-lab/?lang=zh#results)。切换两批运行、原来的 24 题和追加的 8 题，查看吞吐量、首个 token 写入时间、慢请求耗时和草稿接受率。
+- [看说明文字](https://matt1919.github.io/instrument-llm-lab/?lang=zh&case=T03&mode=nf4-solo#cases)。T03 的四个数字都填对了，中文说明却把“天”写成“小时”。因此另做了[十道记录修改题的文字复核](results/note-review.md)。
+- [看所有版本都答错的题](https://matt1919.github.io/instrument-llm-lab/?lang=zh&case=F06&mode=v7#cases)。F06 要从快速切到中速，模型仍然返回快速模式的参数。加速保留了原答案，也保留了错误。
+
+44 道题中有 12 道用于开发，24 道用于原测试，8 道基于原资料追加。程序直接提供相关资料，检验模型能否读对表格中的条件并输出指定类型的 JSON。实验没有评估 PDF 检索、OCR 和仪器控制。
+
+## 加速来自哪里
+
+第一版每轮最多猜 4 个 token，主模型接受了 **72.6%**，完整请求的吞吐量却从 **23.5 降到 18.5 tokens/s**。[12 道开发题的分段计时](experiments/profile/v1/requests.jsonl)显示，批量验证省下约 10 秒主模型计算，草稿模型却花了 13.88 秒。显式裁剪缓存合计只用了约 22 毫秒。
+
+后续先缩短草稿窗口，再分别测试动态窗口、量化草稿、减少层数和 CUDA Graphs。最后补上同样开启图回放的普通解码，分清两项优化各自的效果。
+
+| 低负载启动，主模型均为 FP16 | 输出 tokens/s | 首次写入中位数 | 整体耗时 P95 | 草稿接受率 |
+|---|---:|---:|---:|---:|
+| 普通解码 | 34.71 | 33.3 ms | 1,560 ms | — |
+| V2，每轮猜 1 个 token | 34.57 | 91.2 ms | 1,662 ms | 88.00% |
+| 单步草稿，固定缓存 | 36.47 | 85.4 ms | 1,617 ms | 87.75% |
+| 普通解码加图回放 | 98.97 | 34.1 ms | 544 ms | — |
+| V7，单步草稿加图回放 | **101.29** | 70.4 ms | **538 ms** | 87.75% |
+
+[同一批 24 道题，每题两次，单请求运行](experiments/runs/retest/summary.json)。固定缓存后，只开启图回放，推测解码吞吐量升至原来的 **2.78 倍**。双方都开启图回放后，推测解码平均快 **2.35%**，按题配对抽样的 95% 区间为 **−1.45% 到 +5.12%**。48 次请求中有 29 次更快，首次写入却多等了约 36 毫秒。这个样本还不足以说明推测解码稳定更快。
+
+八种速度配置的输出 token 和停止条件逐条一致。每轮原题通过 **22/24**，追加题通过 **4/8**。追加题复用了已有资料，样本也很小。完整数据见[两次运行记录](experiments/runs/)。
+
+## 量化的取舍
+
+[较早的四组独立测试](https://matt1919.github.io/instrument-llm-lab/?lang=zh&view=quant#results)把主模型从 FP16 压到 NF4。在普通解码下，峰值显存从 **2.91 降到 1.19 GiB**，通过题数从 **22/24 降到 19/24**，吞吐量从 **23.5 降到 17.1 tokens/s**。这批实验逐个进程运行，和上面的交错测试分别比较。
+
+![原四组实验的耗时、显存和结构评分](figures/benchmark.png)
+
+## 本地运行
+
+使用 Python 3.11。在项目根目录执行以下命令即可复核结果并打开回放，无需显卡或模型。
+
+```bash
+git clone https://github.com/Matt1919/instrument-llm-lab.git
+cd instrument-llm-lab
+python verify_archive.py
+python experiments/export.py
+python serve.py --open
+```
+
+想用自己的资料提问，先按 Ctrl+C 关闭回放服务。准备支持 CUDA 的 NVIDIA 显卡，在独立 Python 环境中安装依赖并下载固定版本的两个 Qwen 模型，权重合计约 4.1 GB。
 
 ```bash
 python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
 python -m pip install -r requirements.txt
 python prepare_models.py models
-python serve.py --models models --precision fp16 --open
+python serve.py --models models --open
 ```
 
-两个权重文件合计约 4.1 GB。需要省显存时可改用 `--precision nf4`。加上 `--draft` 可启用推测解码。仅复核已有成绩可直接运行 `python verify_archive.py`，无需加载模型。
+在[本机网页](http://127.0.0.1:8765/)选择案例，修改资料或问题即可提问。服务绑定本机地址，每次处理一个请求。网页下拉框切换历史结果，**实时推理模式由启动命令决定**。
 
-[推测解码器](engine.py) 实现了逐块验证和缓存回退。两种精度合计 144 对请求，普通与推测解码的输出 token 和停止状态全部一致。部署使用 bitsandbytes 的 NF4 实现，另写的[参考打包器](quant_audit.py)在三个抽查的权重切片上与其逐字节一致。
+| 在 `python serve.py --models models --open` 后追加 | 本地模式 |
+|---|---|
+| 不加参数 | 普通 FP16，启动快，适合长一些的资料 |
+| `--precision nf4` | 主模型 4 位量化 |
+| `--draft` | 原版推测解码，每轮最多猜 4 个 token |
+| `--graphs` | 普通 FP16 图回放，建议交互时先试 |
+| `--graphs --draft` | V7，每轮猜 1 个 token 并使用图回放 |
 
-[资料出处与评分规则](data/README.md) · [完整实验方法](EXPERIMENTS.md) · [原始运行记录](results/runs/)
+图回放需要额外的启动准备时间，提示词和生成内容共享 512 个缓存位置。资料过长时可截短片段或去掉 `--graphs`。英文界面使用英文提示词自由提问。只有归档题目有参考评分。
 
-项目使用 Codex 辅助实现、调试和整理文档。
+[解码实现](engine.py) · [评分逻辑](tasks.py) · [草稿变体](experiments/variants.py) · [图回放](experiments/replay.py) · [复现实验](EXPERIMENTS.md) · [MIT 许可](LICENSE)
+
+作者 Andy Wang。Codex 协助实现、测试、文字复核和文档整理。仪器资料由各厂商发布，[1.5B 主模型](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct)和 [0.5B 草稿模型](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct)由 Qwen 发布。原始 PDF 和模型权重需另行获取。

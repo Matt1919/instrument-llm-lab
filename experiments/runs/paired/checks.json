@@ -1,0 +1,14 @@
+{
+  "test": {
+    "requests": 384,
+    "pairs_vs_solo": 336,
+    "diffs": 0,
+    "sha256": "1bcc16df58fb572a8e1b597e958ffd7836e2339b0beb8dae871f5b583b63ff56"
+  },
+  "fresh": {
+    "requests": 128,
+    "pairs_vs_solo": 112,
+    "diffs": 0,
+    "sha256": "c2217952e9f581f77450a8bffae222ca6d6cba38074a2e11786ba3150a002b5f"
+  }
+}

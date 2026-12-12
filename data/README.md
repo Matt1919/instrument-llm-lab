@@ -29,3 +29,9 @@ The following SHA-256 checksums identify the retrieved reference files. HIOKI pa
 A field must have the requested name, unit (encoded in the key), JSON type and value. Equivalent JSON numbers are accepted. A quoted number or boolean fails the schema. Unknown fields are JSON null. A single fenced JSON object is allowed, duplicate keys are rejected. A record edit also requires a Chinese note. The automatic score checks its presence. The [separate prose review](../results/note-review.md) evaluates the content of all ten frozen record-edit cases.
 
 The held-out cases and expected answers were fixed before the four GPU measurements. The SHA-256 of the LF-encoded JSONL file is b107a20ab77144326e5596701013ef4163b3826e49dc09698f84c75f32607a66. Timing uses two warm repetitions per case within each configuration. Correctness uses the first repetition. Vendor names identify sources and imply no endorsement.
+
+## Follow-up questions and display language
+
+The [eight follow-ups](../experiments/data/fresh.jsonl) ask different questions about existing evidence cards. Each `source_card` points back to an original case. These eight were run in the paired speed study only. They did not change the frozen 24 or enter the development subset. [Inspect the four failures](../results/error-notes.md#additional-questions).
+
+[English display text](english.json) covers the 44 questions and the written reviews. The authors' Chinese questions and the model's original responses remain available in the [interactive demo](https://matt1919.github.io/instrument-llm-lab/#cases). The translations are separate from the benchmark inputs. Free-form questions submitted to the local server do not enter the archived scores.

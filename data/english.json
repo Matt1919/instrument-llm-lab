@@ -1,0 +1,96 @@
+{
+  "questions": {
+    "D01": "What is the maximum reading rate of the 34461A, and how many readings can it store?",
+    "D02": "On the DM7276 100 mV range, what are the maximum display magnitude and finest resolution?",
+    "D03": "The record says contact check is enabled on the 10 V range. Update it for the 100 V range.",
+    "D04": "Do the 34460A and 34461A each have rear input terminals? Report the two models separately.",
+    "D05": "Our file gives the 34461A a 3 A upper limit. Correct the model and its lowest and highest DC current ranges.",
+    "D06": "What are the lowest and highest capacitance ranges on the 34461A?",
+    "D07": "For an existing 34460A, record whether GPIB is standard and give the user upgrade part number.",
+    "D08": "What is the accuracy error magnitude in °C with a Z2001 at 20 °C?",
+    "D09": "The record lists thermocouples for both the 34461A and 34465A. Correct both entries.",
+    "D10": "With the leads disconnected and the internal amplifier overloaded, which display code takes priority?",
+    "D11": "Can you determine the factory serial number of the 34461A from this resolution table?",
+    "D12": "A record gives the DM7275 a resolution of 1 mV on the 10 V range. Correct it using the table.",
+    "T01": "The record says FETC? clears readings. Correct it, keeping the standard abbreviated command and whether reads can be repeated.",
+    "T02": "Which abbreviated commands query the sample count and standard deviation?",
+    "T03": "Convert the example reply to a structured uptime record. Keep all four time components.",
+    "T04": "What are the masses of the 34461A and the 34460A?",
+    "T05": "The previous record mixed up operating and storage temperatures. Give all four corrected limits.",
+    "T06": "Which backup battery model does this clock excerpt specify?",
+    "T07": "Update the DM7276-03 entry with its order-time interface and whether LAN is standard.",
+    "T08": "What pollution degree and maximum altitude does this HIOKI meter specify?",
+    "T09": "Give the rated mains voltage range and maximum rated apparent power.",
+    "T10": "Update the shipping record with the approximate masses of the DM7276-02 and DM7276-01.",
+    "T11": "What are the lower and upper temperature limits and the specified sensor model?",
+    "T12": "Does this excerpt specify the horizontal pixel count?",
+    "R01": "What measurement time and resolution does the HMC8012 use in fast counter mode?",
+    "R02": "The fast two-wire and four-wire resistance rates were swapped. Correct both entries.",
+    "R03": "What is the test current in microamps on the 400 kΩ range?",
+    "R04": "Correct the power record with separate typical and maximum values in watts.",
+    "R05": "Give the accessory number and wire count of the four-wire PT100 probe.",
+    "R06": "Record the reference temperature, allowed temperature deviation and warm-up time for this accuracy table.",
+    "R07": "What format do settings files use? Can settings and screenshots each be saved internally?",
+    "R08": "Update the internal measurement capacity and the manufacturer's fixed limit for external USB storage.",
+    "R09": "What are the threshold increments for continuity and diode tests?",
+    "R10": "Can you determine the maximum operating humidity from this temperature excerpt?",
+    "R11": "After switching to the 2 A range, what frequency limits should the record show in Hz?",
+    "R12": "Give the HMC8012 enclosure dimensions in depth, width and height order.",
+    "F01": "Fill in the abbreviated SCPI queries for the maximum and minimum readings.",
+    "F02": "The shipping record lists 3.68 kg for both the 34460A and 34470A. Correct both values.",
+    "F03": "Does the clock have battery backup? Does preset change the time or date? Does it adjust for daylight saving?",
+    "F04": "Which order-time interfaces correspond to the DM7276-02 and DM7276-03?",
+    "F05": "Record the display size and vertical pixel count. Leave unspecified values null.",
+    "F06": "The counter moved from fast to medium mode. Update the measurement time and frequency resolution.",
+    "F07": "Give the test currents for the 40 kΩ and 4 MΩ resistance ranges.",
+    "F08": "The parts list calls the HZ812 a four-wire probe. Correct its sensor type and wire count."
+  },
+  "ratings": {
+    "complete": "Complete",
+    "partial": "Partial",
+    "restatement": "Restates the task",
+    "incorrect": "Factual error"
+  },
+  "reviews": {
+    "T01": {
+      "fp16": "Repeat reads work because reading memory is preserved. The note credits the output buffer instead.",
+      "nf4": "The note explains that readings are retained and can be fetched again. The prose review accepts the longer SCPI spelling."
+    },
+    "T03": {
+      "fp16": "The four units appear in the right order, but the note omits the actual elapsed time.",
+      "nf4": "The fields are right. The note turns 8 days, 2 hours, 13 minutes and 50 seconds into 8 hours, 2 minutes, 13 seconds and 50 milliseconds."
+    },
+    "T05": {
+      "fp16": "The note mentions a mix-up without providing any of the four corrected limits.",
+      "nf4": "The note gives both ranges correctly, 0–55 °C for operation and −40–70 °C for storage."
+    },
+    "T07": {
+      "fp16": "The note identifies LAN as standard but leaves out the RS-232C interface.",
+      "nf4": "The note confuses the -03 interface with GP-IB from the -02. The -03 has RS-232C and standard LAN."
+    },
+    "T10": {
+      "fp16": "The note correctly identifies the approximate masses as 2.4 kg and 2.3 kg.",
+      "nf4": "The note distinguishes the variants and gives the correct approximate masses and units."
+    },
+    "R02": {
+      "fp16": "The note omits both corrected rates, 50 readings/s with two wires and 25 with four.",
+      "nf4": "The note omits both corrected rates, 50 readings/s with two wires and 25 with four."
+    },
+    "R04": {
+      "fp16": "The note distinguishes the typical 12 W draw from the 25 W maximum.",
+      "nf4": "The note labels the typical 12 W draw and the 25 W maximum correctly."
+    },
+    "R06": {
+      "fp16": "The note includes 23 °C, ±5 K and 90 minutes of warm-up.",
+      "nf4": "All three conditions are present. The additional display setting matches the evidence."
+    },
+    "R08": {
+      "fp16": "The note gives 50,000 internal readings and relates external capacity to the USB device.",
+      "nf4": "The note preserves the internal limit and the dependence on external storage capacity."
+    },
+    "R11": {
+      "fp16": "The note asks for a correction but omits the limits of 5 Hz and 5,000 Hz on the 2 A range.",
+      "nf4": "The note repeats the task. The structured answer also takes its upper limit from the wrong range."
+    }
+  }
+}

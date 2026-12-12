@@ -1,32 +1,84 @@
 # Instrument LLM Lab
 
-Does a smaller model drafting ahead actually help a desktop GPU answer instrument questions? On an RTX 5070, Qwen2.5-1.5B accepted 72.6% of the draft tokens at FP16. End-to-end throughput still fell from 23.5 to 18.5 output tokens/s, so the local demo defaults to ordinary FP16 decoding.
+[Interactive demo](https://matt1919.github.io/instrument-llm-lab/) · [中文版](README.zh-CN.md) · [Experiment log](EXPERIMENTS.md) · [Questions and sources](data/README.md)
 
-[Try the interactive results](https://matt1919.github.io/instrument-llm-lab/) · [中文说明](README.zh-CN.md)
+A technician switches a multimeter to the 2 A range. Does the frequency counter still work up to 10 kHz? The HMC8012 table says **5 kHz**. In [case R11](https://matt1919.github.io/instrument-llm-lab/?case=R11&mode=nf4-solo#cases), a 4-bit model copied the limit from the adjoining range. Its JSON looked perfectly usable.
 
-![Request latency, peak allocated GPU memory and exact answers for four configurations](figures/benchmark.png)
+I built this project to measure two things on a desktop RTX 5070. How much memory can a smaller representation save before an answer changes? When does a second model actually make a request finish sooner?
 
-The 24 frozen questions each come with a short excerpt of the relevant Keysight, HIOKI or Rohde & Schwarz manual. FP16 returned the requested structured answer on **22/24**. Packed NF4 reduced peak allocated memory from **2.91 to 1.19 GiB** and passed **19/24**. On the HMC8012's 2 A range, FP16 read the frequency limit as 5 kHz. NF4 picked 10 kHz from the neighboring range. [Compare that answer](https://matt1919.github.io/instrument-llm-lab/?case=R11&mode=nf4-solo)
+[![Interactive benchmark showing standard and speculative decoding on the RTX 5070](figures/demo.png)](https://matt1919.github.io/instrument-llm-lab/)
 
-A correct JSON record can still contain a misleading sentence. On an uptime question, NF4 got all four numbers right and assigned the wrong units in its Chinese note. We scored the note separately on all ten held-out record edits. [Inspect the uptime answer](https://matt1919.github.io/instrument-llm-lab/?case=T03&mode=nf4-solo) · [Review rubric and verdicts](results/note-review.md)
+## Explore the measurements
+
+The [public demo](https://matt1919.github.io/instrument-llm-lab/) replays saved GPU responses. Pick a question, follow its page reference to the manufacturer's PDF, then compare the expected fields, raw answer and timings across configurations. The language switch changes the interface and question. The measured input was a Chinese request with English evidence, and the recorded answer stays in its original language.
+
+- [Compare decoding speed](https://matt1919.github.io/instrument-llm-lab/#results) on the original 24 questions and 8 follow-ups. Switch between both runs to see the variability.
+- [Inspect a wrong unit](https://matt1919.github.io/instrument-llm-lab/?case=T03&mode=nf4-solo#cases). The numeric fields passed, but the note turned days into hours. [Review method and all ten verdicts](results/note-review.md).
+- [Inspect a shared error](https://matt1919.github.io/instrument-llm-lab/?case=F06&mode=v7#cases). All eight speed configurations reproduced the same wrong answer.
+
+The 44 examples include 12 development questions. Each provides the relevant facts from a Keysight, HIOKI or Rohde & Schwarz document. The test covers reading supplied evidence and producing typed JSON. It does not measure PDF retrieval, OCR or instrument control.
+
+## What changed the speed?
+
+The first FP16 implementation proposed up to four tokens at a time. The target accepted **72.6%**, yet throughput fell from **23.5 to 18.5 tokens/s**. [Profiling on 12 development questions](experiments/profile/v1/requests.jsonl) showed why. Verification saved about 10 seconds of target work, while the draft model took 13.88 seconds. Explicit cache cropping took about 22 milliseconds.
+
+I shortened the draft window, tested smaller drafts, then added fixed KV buffers and CUDA Graphs. The last experiment also ran standard decoding with graphs to isolate the value of the draft model.
+
+| FP16 target, low-load start | Output tokens/s | Median first write | P95 request | Draft accepted |
+|---|---:|---:|---:|---:|
+| Standard | 34.71 | 33.3 ms | 1,560 ms | — |
+| One-token draft (V2) | 34.57 | 91.2 ms | 1,662 ms | 88.00% |
+| One-token draft, fixed cache | 36.47 | 85.4 ms | 1,617 ms | 87.75% |
+| Standard + CUDA Graphs | 98.97 | 34.1 ms | 544 ms | — |
+| One-token draft + CUDA Graphs (V7) | **101.29** | 70.4 ms | **538 ms** | 87.75% |
+
+These rows use the same [24 questions, two passes, batch size one](experiments/runs/retest/summary.json). Graph replay raised speculative throughput **2.78×** with the cache layout held fixed. With graphs on both sides, adding a draft gave **+2.35%** (paired 95% bootstrap interval **−1.45% to +5.12%**). It won 29 of 48 requests and took longer to emit the first token. For interactive use on this machine I would start with standard decoding and graphs. The simple FP16 path remains the default for longer prompts and a quicker start.
+
+All eight configurations returned identical token IDs and stop conditions for the same request. They passed **22/24** original questions and **4/8** follow-ups per pass. The extra eight reuse source material, so they are a small stress test. The [experiment log](EXPERIMENTS.md) includes the other configurations, both GPU load snapshots and the timing boundaries.
+
+## What did 4-bit weights cost?
+
+In the separate [four-configuration study](https://matt1919.github.io/instrument-llm-lab/?view=quant#results), quantizing the **target** to NF4 reduced peak allocated memory from **2.91 to 1.19 GiB** with standard decoding. The score fell from **22/24 to 19/24**, and throughput fell from **23.5 to 17.1 tokens/s**. These runs used separate processes and a different schedule from the speed study.
+
+![Original four configurations measured for latency, allocated memory and structured answers](figures/benchmark.png)
 
 ## Reproduce
 
-The public demo replays measured answers. To ask a new question or paste your own excerpt, run the local server on a CUDA GPU. The recorded environment used Python 3.11.
+Use Python 3.11. Replay and archive checks use only the standard library. Run commands from the repository root.
+
+```bash
+git clone https://github.com/Matt1919/instrument-llm-lab.git
+cd instrument-llm-lab
+python verify_archive.py
+python experiments/export.py
+python serve.py --open
+```
+
+For a **new question**, stop the replay server with Ctrl+C. In a clean environment with an NVIDIA CUDA GPU, install the measured stack and download the two pinned Qwen checkpoints (about 4.1 GB of weights).
 
 ```bash
 python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
 python -m pip install -r requirements.txt
 python prepare_models.py models
-python serve.py --models models --precision fp16 --open
+python serve.py --models models --open
 ```
 
-The two model files total about 4.1 GB. Use `--precision nf4` to save memory, or `--draft` to try speculative decoding. To check the published scores with just Python, run `python verify_archive.py`. [Benchmark commands and measurement method](EXPERIMENTS.md)
+Open [the local page](http://127.0.0.1:8765/), select a case and edit the evidence or question. The server runs one request at a time on this computer. The case selector changes the replay. **Restart the server to change live inference.**
 
-## Under the hood
+| Append to `python serve.py --models models --open` | Live decoder |
+|---|---|
+| No flags | Standard FP16 |
+| `--precision nf4` | 4-bit target |
+| `--draft` | Original draft window up to four tokens |
+| `--graphs` | Standard FP16 with CUDA Graphs |
+| `--graphs --draft` | V7 with one draft token per block |
 
-The [greedy verifier](engine.py) accepts a matching prefix and rewinds the KV caches on a mismatch. All 144 paired GPU requests reproduced the ordinary decoder's token IDs and stop condition at the same precision. Deployment uses bitsandbytes for NF4. The [reference packer](quant_audit.py) matched its bytes on three sampled weight slices.
+Graph capture takes time at startup. Its 512 cached positions include the prompt and generated context. Shorten the excerpt or omit `--graphs` for long inputs. Live English questions use an English prompt. Only the archived prompts have reference scores.
 
-[Source documents and questions](data/README.md) · [Raw GPU runs](results/runs/) · [License](LICENSE)
+## Code and data
 
-Codex assisted with implementation, debugging and documentation. The instrument manufacturers publish the manuals, and Qwen publishes the [target](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct) and [draft](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct) models.
+- [Greedy verifier](engine.py) · [Evaluation](tasks.py) · [Draft variants](experiments/variants.py) · [CUDA Graphs and KV buffers](experiments/replay.py)
+- [FP16 and NF4 runs](results/runs/) · [Profiling](experiments/profile/) · [Paired runs](experiments/runs/) · [Layer audit](results/quant-audit.json)
+- [Benchmark commands, experimental controls and limitations](EXPERIMENTS.md) · [MIT license](LICENSE)
+
+Andy Wang. Codex assisted with implementation, testing, editorial review and documentation. The manufacturers publish the source documents. Qwen publishes the [1.5B target](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct) and [0.5B draft](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct). The PDFs and model weights are obtained separately.

@@ -1,0 +1,12 @@
+{
+  "n": 128,
+  "end": "2026-12-12T11:15:22.628702+00:00",
+  "gpu": {
+    "utilization.gpu": "94",
+    "memory.free": "436",
+    "temperature.gpu": "62.14",
+    "power.draw": "127.99",
+    "clocks.sm": "2775",
+    "driver_version": "621.24"
+  }
+}

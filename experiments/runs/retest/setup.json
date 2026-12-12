@@ -1,0 +1,33 @@
+{
+  "nf4_layers": 168,
+  "resident_mib": 4389.4609375,
+  "parameters": {
+    "target": 1543714304,
+    "draft": 494032768,
+    "v6": 374733696
+  },
+  "model_mib": {
+    "target": 2944.401611328125,
+    "draft": 942.2928466796875,
+    "v5": 430.4178466796875,
+    "v6": 714.7479248046875
+  },
+  "setup": {
+    "target": {
+      "seconds": 11.9795959999974,
+      "extra_mib": 24.00634765625
+    },
+    "draft": {
+      "seconds": 0.17200859999866225,
+      "extra_mib": 15.7158203125
+    }
+  },
+  "gpu": {
+    "utilization.gpu": "38",
+    "memory.free": "5556",
+    "temperature.gpu": "45.47",
+    "power.draw": "45.13",
+    "clocks.sm": "2737",
+    "driver_version": "621.24"
+  }
+}
