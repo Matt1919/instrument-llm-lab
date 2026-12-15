@@ -118,3 +118,9 @@ The longer shared-manual prompt and model-side clock differ from the answer repl
 [Protocol and measured results](serving/README.md) · [Raw operator and CUDA aggregates](serving/dispatch.json) · [Burst traces](serving/burst.json) · [Pool allocations](serving/capacity.json) · [Next experiments](serving/ROADMAP.md)
 
 The four-way profile separates KV head expansion from causal masking on the earlier long prompts. A second benchmark uses short instrument questions and includes queue time from a synchronized burst. Its timing metrics cannot be compared directly with the long-prompt study. A final test sizes the KV pool offline. Run `python serving/check.py` to reproduce the browser data and validate the scheduling traces.
+
+## 7. Open-loop streaming and chunked prefill
+
+[Report and protocol](online/README.md) · [Local engine](online/http.jsonl) · [vLLM replay](online/vllm.jsonl) · [Interactive distributions](https://matt1919.github.io/instrument-llm-lab/#online)
+
+The client scheduled arrivals independently of earlier responses. Across five seeds, four arrival patterns and five policies, all 600 HTTP streams matched the native oracle up to EOS or 12 generated tokens. The primary P95 gap did not consistently improve with 64 or 128 token chunks. The local default remains whole prefill. Run python -m online.check to recompute the measurements.

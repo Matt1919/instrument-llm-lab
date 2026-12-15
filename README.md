@@ -18,6 +18,14 @@ The [public demo](https://matt1919.github.io/instrument-llm-lab/) replays saved 
 
 The 44 examples include 12 development questions. Each provides the relevant facts from a Keysight, HIOKI or Rohde & Schwarz document. The test covers reading supplied evidence and producing typed JSON. It does not measure PDF retrieval, OCR or instrument control.
 
+## Streaming requests and vLLM
+
+[Explore the latency distributions](https://matt1919.github.io/instrument-llm-lab/#online) · [Report and raw events](online/README.md) · [Next experiments](serving/ROADMAP.md)
+
+I replayed **600 streaming HTTP requests** on one RTX 5070. A long manual arrived second in each six-request trace. Every generated sequence matched the native per-request reference through EOS or the 12-token cap.
+
+At a nominal 16 arrivals/s, whole prefill delivered **51.95 tokens/s** vs **40.61** for 128-token chunks and **98.71** for eager vLLM. P95 token gaps were 108.53, 134.75 and 31.78 ms respectively. Whole prefill remains the local default. The same loopback client used synthetic arrival times with identical token IDs. vLLM ran in a separate Windows community build with different CUDA libraries and attention kernels. These are short traces, not sustained production rates.
+
 ## Serving a burst of requests
 
 [Interactive scheduler comparison](https://matt1919.github.io/instrument-llm-lab/#serving) · [Runtime and GPU measurements](serving/README.md) · [Next experiments](serving/ROADMAP.md)
@@ -71,6 +79,7 @@ python verify_archive.py
 python experiments/export.py
 python prefix/check.py
 python serving/check.py
+python -m online.check
 python serve.py --open
 ```
 

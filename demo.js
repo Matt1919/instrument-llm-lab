@@ -127,9 +127,41 @@ function renderServing(){
     setText("pool-"+mode,fixed(servingData.capacity[workload][mode].allocated_mib)+" MiB");
   }
 }
+let streamData;
+function renderStream(){
+  const group=streamData[$("stream-load").value];
+  const metric=$("stream-metric").value,rank=$("stream-rank").value;
+  const rate=metric==="tps";
+  $("stream-rank").disabled=rate;
+  $("stream-rank").parentElement.hidden=rate;
+  for(const id of ["stream-load","stream-rank","stream-metric"]) $(id).onchange=renderStream;
+  const values=Object.entries(group).map(([key,r])=>[key,rate?r.tps:r[metric][rank]]);
+  const max=Math.max(...values.map(([,v])=>v),.0001);
+  const labels={waves:txt("Fixed waves","固定分批"), whole:txt("Whole prefill","整段补位"),
+    c64:txt("64 tokens","64 分块"), c128:txt("128 tokens","128 分块"),vllm:"vLLM"};
+  const bars=$("stream-bars");
+  bars.replaceChildren();
+  for(const [key,value] of values){
+    const row=document.createElement("div");
+    row.className="sched-row stream-"+key;
+    const name=document.createElement("span"),bar=document.createElement("span"),val=document.createElement("span");
+    name.textContent=labels[key];
+    bar.style.width=100*value/max+"%";
+    val.textContent=value===null?"—":fixed(value);
+    row.append(name,bar,val);
+    bars.append(row);
+  }
+  setText("stream-caption",rate?txt("Tokens/s · Higher is better. Median of five trace rates including idle time.",
+    "单位为 tokens/s，越高越好。取五条轨迹各自吞吐量的中位数，计入请求间的空闲时间。"):
+    txt("Milliseconds · Lower is better. Percentiles pool observations across five traces.",
+    "单位为毫秒，越低越好。合并五条轨迹的观测值后计算分位数。"));
+  setText("stream-scope",group.vllm?txt("vLLM uses a community Windows build in eager mode with the same HTTP wrapper. Its internal scheduler and CUDA stack differ.",
+    "vLLM 使用社区 Windows 版和 eager 模式，共用同一个 HTTP 接口。内部调度和 CUDA 软件栈不同。"):"");
+}
 function language() {
   if(prefixData) renderPrefix();
   if(servingData) renderServing();
+  if(streamData) renderStream();
   document.documentElement.lang = zh ? "zh-CN" : "en";
   document.title = txt("Instrument LLM Lab · Inference on an RTX 5070","仪器手册推理实验 · Instrument LLM Lab");
   staticLabels.forEach(([node,en]) => {node.textContent = txt(en,node.dataset.zh);});
@@ -343,14 +375,15 @@ async function ask(event) {
 }
 async function main(){
   language();
-  const files=["results/demo.json","results/note-review.json","data/english.json","results/paired.json","results/prefix.json","results/serving.json"];
-  [archive,review,translations,paired,prefixData,servingData]=await Promise.all(files.map(async path=>{
+  const files=["results/demo.json","results/note-review.json","data/english.json","results/paired.json","results/prefix.json","results/serving.json","results/online.json"];
+  [archive,review,translations,paired,prefixData,servingData,streamData]=await Promise.all(files.map(async path=>{
     const response=await fetch(path);
     if(!response.ok) throw Error(path);
     return response.json();
   }));
   renderPrefix();
   renderServing();
+  renderStream();
   select("run-select",params.get("load"));
   select("set",params.get("set"));
   select("scope",params.get("scope"));

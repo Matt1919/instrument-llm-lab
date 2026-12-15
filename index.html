@@ -13,8 +13,8 @@
   <meta property="og:description" content="One GPU, eight decoding configurations and a question you can check against the manual.">
   <meta property="og:image" content="https://matt1919.github.io/instrument-llm-lab/figures/demo.png">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=9.0">
-  <script src="demo.js?v=9.0" defer></script>
+  <link rel="stylesheet" href="style.css?v=10.0">
+  <script src="demo.js?v=10.0" defer></script>
 </head>
 <body>
 <a href="#content" class="skip" data-zh="跳到正文">Skip to content</a>
@@ -34,7 +34,7 @@
     <div class="kicker"><span class="led"></span><span data-zh="单卡推理实验　/　RTX 5070">INFERENCE STUDY　/　RTX 5070</span></div>
     <h1 data-zh="用语言模型阅读仪器手册">Reading instrument manuals with an LLM</h1>
     <p class="lead" data-zh="在一张桌面显卡上，把英文手册中的规格转成可核对的 JSON 记录。量化能省多少显存？先让小模型起草，真的能更快吗？">How quickly can a desktop GPU turn a manual excerpt into a reliable JSON record? I tested how much memory 4-bit weights save and when a smaller model helps generate answers faster.</p>
-    <div class="buttons"><a href="#cases" class="primary"><span data-zh="查看实测回答">Explore the answers</span><span aria-hidden="true">↓</span></a><a href="#prefix" class="text-link" data-zh="前缀缓存 ↓">Prefix caching ↓</a><a href="#serving" class="text-link" data-zh="批处理 ↓">Batching ↓</a></div>
+    <div class="buttons"><a href="#cases" class="primary"><span data-zh="查看实测回答">Explore the answers</span><span aria-hidden="true">↓</span></a><a href="#prefix" class="text-link" data-zh="前缀缓存 ↓">Prefix caching ↓</a><a href="#serving" class="text-link" data-zh="批处理 ↓">Batching ↓</a><a href="#online" class="text-link" data-zh="流式压测 ↓">Streaming ↓</a></div>
   </div>
   <figure class="screen">
     <figcaption><span data-zh="单请求吞吐量">Single-request throughput</span><span class="unit">TOKENS / S</span></figcaption>
@@ -144,6 +144,41 @@
   </div>
   <p class="fine" data-zh="单卡 FP16，含排队和模型执行，不含分词和网络。输出到结束符或上限即停止。两种负载使用不同题目，统一上限下部分策略会执行相同的调度。">Single GPU, FP16. Includes queueing and model work. Excludes tokenization and network. Generation stops at EOS or the cap. The two workloads use different questions. With equal caps, policies can produce identical schedules.</p>
   <div class="resources"><a href="https://github.com/Matt1919/instrument-llm-lab/tree/main/serving" data-zh="调度代码与实验记录 ↗">Runtime &amp; records ↗</a><a href="https://github.com/Matt1919/instrument-llm-lab/blob/main/serving/ROADMAP.md" data-zh="下一步实验 ↗">Roadmap ↗</a><a href="results/serving.json" download data-zh="下载各轮数据 ↓">Download rounds ↓</a></div>
+</section>
+
+<section id="online" class="wrap section">
+  <div class="eyebrow" data-zh="01D　/　HTTP 流式推理">01D　/　STREAMING HTTP</div>
+  <h2 data-zh="长手册到达时，正在生成的回答会停多久？">How long does a new manual stall a stream?</h2>
+  <p data-zh="每轮发送六个独立的 HTTP 请求，第二个携带长手册。客户端按预定时间发送，不等前一个请求完成。对比整段预填充和两种分块大小。">Six HTTP requests arrive on a preset schedule. The second carries a long manual. The client sends each request independently of prior responses. Compare whole prefill with two chunk sizes.</p>
+  <div class="panel stream-panel">
+    <div class="stream-controls">
+      <label><span data-zh="到达负载">Arrivals</span>
+        <select id="stream-load">
+          <option value="low" data-zh="低 · 2 请求/秒">Low · 2 req/s</option>
+          <option value="medium" data-zh="中 · 6 请求/秒">Medium · 6 req/s</option>
+          <option value="high" selected data-zh="高 · 16 请求/秒">High · 16 req/s</option>
+          <option value="burst" data-zh="同时发送">Burst</option>
+        </select>
+      </label>
+      <label><span data-zh="指标">Metric</span>
+        <select id="stream-metric">
+          <option value="gap" data-zh="相邻 token 间隔">Inter-token gap</option>
+          <option value="first" data-zh="首 token 延迟">Time to first token</option>
+          <option value="completion" data-zh="完成时间">Completion time</option>
+          <option value="queue" data-zh="等待准入">Admission wait</option>
+          <option value="tps" data-zh="吞吐量">Throughput</option>
+        </select>
+      </label>
+      <label><span data-zh="分位数">Percentile</span>
+        <select id="stream-rank"><option value="p50">P50</option><option value="p95" selected>P95</option><option value="p99">P99</option></select>
+      </label>
+    </div>
+    <div id="stream-bars"></div>
+    <p id="stream-caption" class="fine" aria-live="polite"></p>
+  </div>
+  <p class="fine" data-zh="RTX 5070 · Qwen2.5-1.5B FP16 · 每组 5 次回放共 30 个请求，最多生成 12 个 token。真实本机 HTTP，合成到达时间。样本很小，P99 对个别慢请求敏感。">RTX 5070 · Qwen2.5-1.5B FP16 · Five replays per condition, 30 requests capped at 12 tokens each. Real loopback HTTP with synthetic arrivals. P99 is sensitive to individual slow events.</p>
+  <p class="fine" id="stream-scope"></p>
+  <div class="resources"><a href="https://github.com/Matt1919/instrument-llm-lab/tree/main/online" data-zh="在线实验与原始记录 ↗">Online study &amp; traces ↗</a><a href="results/online.json" download data-zh="下载结果 ↓">Download metrics ↓</a></div>
 </section>
 
 <div class="tint"><section id="cases" class="wrap section">

@@ -18,6 +18,16 @@
 
 44 道题中有 12 道用于开发，24 道用于原测试，8 道基于原资料追加。程序直接提供相关资料，检验模型能否读对表格中的条件并输出指定类型的 JSON。实验没有评估 PDF 检索、OCR 和仪器控制。
 
+## 在线推理与 vLLM 对照
+
+[切换负载与延迟指标](https://matt1919.github.io/instrument-llm-lab/?lang=zh#online) · [实验报告和原始轨迹](online/README.md) · [下一步计划](serving/ROADMAP.md)
+
+用同一块 RTX 5070 和 Qwen2.5-1.5B FP16 跑了 **600 条本机 HTTP 流式请求**。每条轨迹按预设时间发出六个请求，第二个携带约 1,720 个 token 的手册。所有生成序列与原生逐请求基线一致，核对至 EOS 或 12 个 token。
+
+在标称每秒 16 个请求的短时测试中，整段补位、128-token 分块和 vLLM 的吞吐量分别为 **51.95、40.61 和 98.71 tokens/s**，P95 相邻 token 间隔分别为 108.53、134.75 和 31.78 ms。自研实现暂时保留整段预填充为默认策略。突发场景下，64-token 分块降低了极端长间隔，但 P95 和吞吐量均变差。
+
+到达时间为合成轨迹，测量包含本机 HTTP 和排队，不含分词。vLLM 为 Windows 社区版，使用相同权重和客户端，CUDA 构建和内核不同。短时吞吐量不能直接作为持续服务容量。
+
 ## 批处理和显存分配
 
 [交互演示](https://matt1919.github.io/instrument-llm-lab/?lang=zh#serving) · [运行时代码与实验数据](serving/README.md) · [下一步研究计划](serving/ROADMAP.md)
@@ -73,6 +83,7 @@ python verify_archive.py
 python experiments/export.py
 python prefix/check.py
 python serving/check.py
+python -m online.check
 python serve.py --open
 ```
 
