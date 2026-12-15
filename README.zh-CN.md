@@ -4,7 +4,7 @@
 
 万用表切到 2 A 档后，频率计的上限还是 10 kHz 吗？HMC8012 的规格表写的是 **5 kHz**。在 [R11](https://matt1919.github.io/instrument-llm-lab/?lang=zh&case=R11&mode=nf4-solo#cases) 这道题里，4 位量化模型把相邻档位的 10 kHz 填进了记录。答案能正常导入，数值却错了。
 
-我在一张 RTX 5070 上研究了三个问题。把模型压到 4 位能省多少显存，会改错哪些答案？让一个小模型先猜下一个 token，再由主模型检查，能不能让使用者更快拿到答案？连续查阅同一份手册时，复用前缀能节省多少时间？
+我在一张 RTX 5070 上研究了推理性能和输出质量。把模型压到 4 位能省多少显存，会改错哪些答案？让一个小模型先猜下一个 token，再由主模型检查，能不能让使用者更快拿到答案？连续查阅同一份手册时，复用前缀能节省多少时间？
 
 [![交互式推理实验主页和 RTX 5070 实测吞吐量](figures/demo.png)](https://matt1919.github.io/instrument-llm-lab/?lang=zh)
 
@@ -17,6 +17,14 @@
 - [看所有版本都答错的题](https://matt1919.github.io/instrument-llm-lab/?lang=zh&case=F06&mode=v7#cases)。F06 要从快速切到中速，模型仍然返回快速模式的参数。加速保留了原答案，也保留了错误。
 
 44 道题中有 12 道用于开发，24 道用于原测试，8 道基于原资料追加。程序直接提供相关资料，检验模型能否读对表格中的条件并输出指定类型的 JSON。实验没有评估 PDF 检索、OCR 和仪器控制。
+
+## 批处理和显存分配
+
+[交互演示](https://matt1919.github.io/instrument-llm-lab/?lang=zh#serving) · [运行时代码与实验数据](serving/README.md) · [下一步研究计划](serving/ROADMAP.md)
+
+24 个请求同时到达，输出上限长短不一。把固定四路分批改成空位连续补入后，吞吐量从 **68.91 提高到 107.44 tokens/s**，含排队的 P95 完成时间从 **4.26 秒降到 2.71 秒**。两种负载、四种策略、三轮共 384 条生成序列均与原生逐请求贪心解码一致，比较截至结束符或输出上限。另一组 8 题都生成 12 个 token，两种调度执行顺序相同。
+
+单独测量 KV 池时，按已知请求上限缩小固定槽位或使用 16-token 分页，都能把混合负载下的实际分配从 56 降至 32 MiB。分页在长短差异大的合成负载上进一步节省了空间。这里统计的是 KV 池分配量，未计入模型权重和临时张量。
 
 ## 加速来自哪里
 
@@ -46,6 +54,8 @@
 
 实验使用 RTX 5070、Qwen2.5-1.5B 和 FP16，单请求共享约 98% 的输入。计时从 GPU 上已有输入到取回首个 token，不含分词、缓存预建、裁剪、排队和网络。主实验另用 8 道补充题核对输出，四档缓存下均与完整预填充一致，每题最多检查 16 个 token 或至结束符。该结果只衡量模型侧热缓存命中的延迟，不能直接外推线上服务。
 
+[后续 Profiler 实验](serving/README.md#attention-dispatch)发现，切换掩码时 Transformers 也会改变传给 SDPA 的 KV 头表示。在 8 道长输入题上保持隐式掩码，仅展开 KV 头，算子就从 math 切换到 efficient attention，首 token 延迟中位数从 232.53 降至 110.92 ms。原先的差值不能单独归因于掩码。
+
 ## 量化的取舍
 
 [较早的四组独立测试](https://matt1919.github.io/instrument-llm-lab/?lang=zh&view=quant#results)把主模型从 FP16 压到 NF4。在普通解码下，峰值显存从 **2.91 降到 1.19 GiB**，通过题数从 **22/24 降到 19/24**，吞吐量从 **23.5 降到 17.1 tokens/s**。这批实验逐个进程运行，和上面的交错测试分别比较。
@@ -62,6 +72,7 @@ cd instrument-llm-lab
 python verify_archive.py
 python experiments/export.py
 python prefix/check.py
+python serving/check.py
 python serve.py --open
 ```
 

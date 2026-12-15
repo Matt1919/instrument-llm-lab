@@ -1,0 +1,5 @@
+# Capacity follow-up
+
+The fixed-pool sweep found lower peak occupied slots with 16-token pages. Both four-way pools still held 56 MiB. This follow-up asks if an offline workload bound can cut actual storage allocation. No timing claim. Fix the same context limit (512), width (4), continuous schedule and checkpoint. Bound each request by prompt length + output cap − 1. Compare a full pool, the tightest equal-size fixed slots and the sum of the four largest page-rounded bounds. An additional synthetic burst stresses length skew with one long input and seven short inputs of different lengths. It tests allocation and parity only.
+
+One pass per shape and policy, seed 103. Record tensor bytes and synchronized live PyTorch allocation delta across pool creation. Require exact agreement with the native cache through EOS or cap, no allocation failure and complete release. Report cases where rounded pages cost more. The bound assumes all inputs are known and must be recomputed if requests change.

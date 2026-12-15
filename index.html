@@ -13,8 +13,8 @@
   <meta property="og:description" content="One GPU, eight decoding configurations and a question you can check against the manual.">
   <meta property="og:image" content="https://matt1919.github.io/instrument-llm-lab/figures/demo.png">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=8.0">
-  <script src="demo.js?v=8.0" defer></script>
+  <link rel="stylesheet" href="style.css?v=9.0">
+  <script src="demo.js?v=9.0" defer></script>
 </head>
 <body>
 <a href="#content" class="skip" data-zh="跳到正文">Skip to content</a>
@@ -34,7 +34,7 @@
     <div class="kicker"><span class="led"></span><span data-zh="单卡推理实验　/　RTX 5070">INFERENCE STUDY　/　RTX 5070</span></div>
     <h1 data-zh="用语言模型阅读仪器手册">Reading instrument manuals with an LLM</h1>
     <p class="lead" data-zh="在一张桌面显卡上，把英文手册中的规格转成可核对的 JSON 记录。量化能省多少显存？先让小模型起草，真的能更快吗？">How quickly can a desktop GPU turn a manual excerpt into a reliable JSON record? I tested how much memory 4-bit weights save and when a smaller model helps generate answers faster.</p>
-    <div class="buttons"><a href="#cases" class="primary"><span data-zh="查看实测回答">Explore the answers</span><span aria-hidden="true">↓</span></a><a href="#prefix" class="text-link" data-zh="前缀缓存 ↓">Prefix caching ↓</a><a href="#run" class="text-link" data-zh="本地运行 →">Run locally →</a></div>
+    <div class="buttons"><a href="#cases" class="primary"><span data-zh="查看实测回答">Explore the answers</span><span aria-hidden="true">↓</span></a><a href="#prefix" class="text-link" data-zh="前缀缓存 ↓">Prefix caching ↓</a><a href="#serving" class="text-link" data-zh="批处理 ↓">Batching ↓</a></div>
   </div>
   <figure class="screen">
     <figcaption><span data-zh="单请求吞吐量">Single-request throughput</span><span class="unit">TOKENS / S</span></figcaption>
@@ -82,6 +82,8 @@
     <div><span data-zh="复用 1,692 个 token · 显式掩码">1,692 cached tokens · Explicit mask</span><strong id="control-long"></strong></div>
   </div>
   <p id="control-conclusion"></p>
+  <p class="fine" id="dispatch-note"></p>
+  <a class="text-link" href="https://github.com/Matt1919/instrument-llm-lab/blob/main/serving/README.md#attention-dispatch" data-zh="查看四组算子对照 ↗">Inspect the four dispatch paths ↗</a>
   <h3 data-zh="回看最初的两轮实验">Explore the two earlier runs</h3>
   <p class="fine" data-zh="每道题的输入不变。点击缓存档位查看开销。下图均对比默认完整预填充，差值包含掩码处理方式的影响。">Select a prefix below. Each question keeps the same input. Both charts compare against default full prefill, so their savings include the effect of mask handling.</p>
   <div class="panel kv-panel">
@@ -107,6 +109,41 @@
   </div>
   <p class="fine" data-zh="RTX 5070 · Qwen2.5-1.5B · FP16 · 单请求。计时从 GPU 已有输入到取回首个 token，排除分词、缓存预建与裁剪、排队和网络。每档 72 次，按题配对后计算节省时间。两次实验各有独立基线。">RTX 5070 · Qwen2.5-1.5B · FP16 · Batch 1. Timed from GPU inputs to the first token on the host. Excludes tokenization, cache setup and trimming, queueing and network. Each study has its own baseline and 72 trials per condition. Savings use paired differences by question.</p>
   <div class="resources"><a href="https://github.com/Matt1919/instrument-llm-lab/tree/main/prefix" data-zh="实验设计和原始记录 ↗">Protocol &amp; raw data ↗</a><a href="results/prefix.json" download data-zh="下载测量摘要 ↓">Download summary ↓</a></div>
+</section>
+
+<section id="serving" class="wrap section">
+  <div class="eyebrow" data-zh="01C　/　多请求调度">01C　/　BATCH SCHEDULING</div>
+  <h2 data-zh="有请求先结束，空位要不要立即补上？">Should a free slot take the next request?</h2>
+  <p data-zh="同一批请求同时到达。固定分批等整批完成，连续批处理则在解码间隙接纳新请求。切换负载和指标，查看三轮实测的中位数。">All requests arrive together. Fixed waves wait for the batch to finish. Continuous batching fills free slots between decode steps. Compare the medians of three rounds.</p>
+  <div class="panel sched-panel">
+    <div class="sched-chart">
+      <div class="kv-tabs">
+        <button id="mixed-load" data-zh="混合上限 · 24 题">Mixed caps · 24</button>
+        <button id="uniform-load" data-zh="统一上限 · 8 题">Equal caps · 8</button>
+      </div>
+      <label for="sched-metric" class="fine" data-zh="对比指标">Compare</label>
+      <select id="sched-metric">
+        <option value="tps" data-zh="吞吐量 · tokens/s">Throughput · tokens/s</option>
+        <option value="first_ms" data-zh="首 token 中位数 · ms">Median first token · ms</option>
+        <option value="p95_ms" data-zh="P95 完成时间 · ms">P95 completion · ms</option>
+        <option value="peak_slots" data-zh="峰值占用槽位">Peak occupied slots</option>
+      </select>
+      <div id="sched-bars"></div>
+    </div>
+    <div class="kv-right" aria-live="polite">
+      <div class="eyebrow" data-zh="连续补位与固定分批对比">CONTINUOUS VS FIXED WAVES</div>
+      <strong id="sched-delta"></strong>
+      <p id="sched-note"></p>
+      <dl>
+        <dt data-zh="四路固定池">4 × 512 pool</dt><dd id="pool-full"></dd>
+        <dt data-zh="按最长请求分配">Tight fixed slots</dt><dd id="pool-tight"></dd>
+        <dt data-zh="按请求上限分页">Bounded pages</dt><dd id="pool-pages"></dd>
+      </dl>
+      <p data-zh="另行测量的 KV 池分配量，不含模型权重。上述调度计时中，四路方案均预分配 56 MiB。">Separate KV allocation test, excluding weights. All four-slot timing runs reserve 56 MiB.</p>
+    </div>
+  </div>
+  <p class="fine" data-zh="单卡 FP16，含排队和模型执行，不含分词和网络。输出到结束符或上限即停止。两种负载使用不同题目，统一上限下部分策略会执行相同的调度。">Single GPU, FP16. Includes queueing and model work. Excludes tokenization and network. Generation stops at EOS or the cap. The two workloads use different questions. With equal caps, policies can produce identical schedules.</p>
+  <div class="resources"><a href="https://github.com/Matt1919/instrument-llm-lab/tree/main/serving" data-zh="调度代码与实验记录 ↗">Runtime &amp; records ↗</a><a href="https://github.com/Matt1919/instrument-llm-lab/blob/main/serving/ROADMAP.md" data-zh="下一步实验 ↗">Roadmap ↗</a><a href="results/serving.json" download data-zh="下载各轮数据 ↓">Download rounds ↓</a></div>
 </section>
 
 <div class="tint"><section id="cases" class="wrap section">

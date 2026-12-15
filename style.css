@@ -206,3 +206,16 @@ footer .row{padding:20px 0 30px;border-top:1px solid #ffffff30;font-size:14px;co
 .kv-control div:last-child strong{color:#fff}
 #prefix h3{margin:30px 0 6px}
 @media(max-width:760px){.kv-control{grid-template-columns:1fr}.kv-control div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:12px 16px}.kv-control strong{font-size:17px;margin:0}}
+
+#dispatch-note{margin:12px 0 4px}
+#serving{border-top:1px solid var(--line)}
+.sched-panel{display:grid;grid-template-columns:1.6fr 1fr}
+.sched-chart{padding:clamp(16px,3vw,36px);min-width:0}
+.sched-chart select{margin:20px 0 20px 10px;font-size:14px;max-width:100%}
+.sched-row{display:grid;grid-template-columns:90px 1fr 70px;align-items:center;gap:10px;min-height:45px;font-size:14px}
+.sched-row span:nth-child(2){background:#738490;height:16px;border-radius:0 4px 4px 0}
+.sched-row:nth-child(3) span:nth-child(2){background:var(--teal)}
+.sched-row:nth-child(4) span:nth-child(2){background:#65afa4}
+.sched-row span:last-child{font:600 14px var(--mono);text-align:right}
+.sched-chart .kv-tabs{flex-wrap:wrap}
+@media(max-width:800px){.sched-panel{grid-template-columns:1fr}.sched-row{font-size:13px;grid-template-columns:78px 1fr 62px;gap:6px}.sched-chart .kv-tabs button{padding:6px 9px;font-size:13px}.sched-chart select{margin:8px 0;display:block}.sched-chart label{display:block;margin-top:16px}}

@@ -4,7 +4,7 @@
 
 A technician switches a multimeter to the 2 A range. Does the frequency counter still work up to 10 kHz? The HMC8012 table says **5 kHz**. In [case R11](https://matt1919.github.io/instrument-llm-lab/?case=R11&mode=nf4-solo#cases), a 4-bit model copied the limit from the adjoining range. Its JSON looked perfectly usable.
 
-I tested three questions on a desktop RTX 5070. How much memory can a smaller representation save before an answer changes? When does a second model actually make a request finish sooner? How much time can we save by reusing a manual across questions?
+I tested inference on a desktop RTX 5070. How much memory can a smaller representation save before an answer changes? When does a second model actually make a request finish sooner? How much time can we save by reusing a manual across questions?
 
 [![Interactive benchmark showing standard and speculative decoding on the RTX 5070](figures/demo.png)](https://matt1919.github.io/instrument-llm-lab/)
 
@@ -17,6 +17,14 @@ The [public demo](https://matt1919.github.io/instrument-llm-lab/) replays saved 
 - [Inspect a shared error](https://matt1919.github.io/instrument-llm-lab/?case=F06&mode=v7#cases). All eight speed configurations reproduced the same wrong answer.
 
 The 44 examples include 12 development questions. Each provides the relevant facts from a Keysight, HIOKI or Rohde & Schwarz document. The test covers reading supplied evidence and producing typed JSON. It does not measure PDF retrieval, OCR or instrument control.
+
+## Serving a burst of requests
+
+[Interactive scheduler comparison](https://matt1919.github.io/instrument-llm-lab/#serving) · [Runtime and GPU measurements](serving/README.md) · [Next experiments](serving/ROADMAP.md)
+
+With 24 requests arriving together and mixed output caps, continuously refilling four slots raised throughput from **68.91 to 107.44 tokens/s** over fixed waves. P95 completion fell from **4.26 to 2.71 seconds**. All 384 capped sequences across both workloads, four policies and three rounds matched native greedy decoding. When every request took 12 tokens, the two schedulers produced the same sequence of batches.
+
+A separate allocation test reduced the mixed workload's KV pool from 56 to 32 MiB with either tight fixed slots or 16-token pages. Paging added value when the lengths were highly skewed. [Inspect the synthetic control](serving/README.md#separate-allocation-test).
 
 ## What changed the speed?
 
@@ -44,6 +52,8 @@ Reusing one token appeared to save about 100 ms. That was the clue to retest the
 
 Reusing **1,692 tokens** still reduced median model-side latency from **124.96 to 28.26 ms (77.4%)**. Across 24 questions and three randomized rounds, the median paired saving was 97.64 ms (95% question bootstrap interval 96.14–98.30 ms). All 72 first tokens matched. This is a warm hit with ~98% of the prompt shared, batch one on an RTX 5070. Setup, tokenization and network time are excluded.
 
+[Profiler follow-up](serving/README.md#attention-dispatch) found a confound. Changing the mask also changed how Transformers passed KV heads to SDPA. With implicit masking held fixed, expanding KV heads switched the observed backend from math to efficient attention and reduced the median from 232.53 to 110.92 ms on eight long-manual prompts.
+
 ## What did 4-bit weights cost?
 
 In the separate [four-configuration study](https://matt1919.github.io/instrument-llm-lab/?view=quant#results), quantizing the **target** to NF4 reduced peak allocated memory from **2.91 to 1.19 GiB** with standard decoding. The score fell from **22/24 to 19/24**, and throughput fell from **23.5 to 17.1 tokens/s**. These runs used separate processes and a different schedule from the speed study.
@@ -60,6 +70,7 @@ cd instrument-llm-lab
 python verify_archive.py
 python experiments/export.py
 python prefix/check.py
+python serving/check.py
 python serve.py --open
 ```
 

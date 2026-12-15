@@ -87,8 +87,49 @@ function renderPrefix(){
     txt(" first tokens matched. "," 次首 token 一致。")+(m-result.sequence_differences.length)+"/"+m+
     txt(" follow-ups matched through 16 tokens or EOS."," 道补充题的输出一致，最长检查 16 个 token 或至结束符。"));
 }
+let servingData, workload="mixed";
+function renderServing(){
+  const data=servingData[workload];
+  const metric=$("sched-metric").value;
+  const paths=servingData.dispatch;
+  const before=fixed(paths.implicit_native.median_ms), after=fixed(paths.implicit_expanded.median_ms);
+  setText("dispatch-note",txt(
+    "Profiler follow-up. The mask switch also changed how KV heads were represented. Keeping implicit masking and expanding the KV heads changed SDPA from math to efficient attention ("+before+" → "+after+" ms).",
+    "Profiler 复核发现，切换掩码也改变了 KV 头的表示。保持隐式掩码，仅展开 KV 头，SDPA 就从 math 切到 efficient attention（"+before+" → "+after+" ms）。"));
+  for(const key of ["mixed","uniform"]){
+    setPressed(key+"-load",key===workload);
+    $(key+"-load").onclick=()=>{workload=key;renderServing();};
+  }
+  $("sched-metric").onchange=renderServing;
+  const bars=$("sched-bars");
+  bars.replaceChildren();
+  const max=Math.max(...Object.values(data).map(r=>r[metric]));
+  for(const [key,label] of [["serial",txt("Serial","串行")],["waves",txt("Fixed waves","固定分批")],
+      ["continuous",txt("Continuous","连续补位")],["paged",txt("With pages","补位 + 分页")]]){
+    const row=document.createElement("div");
+    row.className="sched-row";
+    const name=document.createElement("span"),bar=document.createElement("span"),val=document.createElement("span");
+    name.textContent=label;
+    const x=data[key][metric];
+    bar.style.width=(100*x/max)+"%";
+    val.textContent=metric==="peak_slots"?String(x):fixed(x);
+    row.append(name,bar,val);
+    bars.append(row);
+  }
+  const change=(data.continuous[metric]/data.waves[metric]-1)*100;
+  setText("sched-delta",(change>0?"+":"")+change.toFixed(1)+"%");
+  const higher=metric==="tps";
+  const tip=higher?txt("Higher is better. ","越高越好。"):txt("Lower is better. ","越低越好。");
+  setText("sched-note",tip+(workload==="mixed"?
+    txt("Caps of 32, 4, 8 and 16 tokens leave room for new requests before a wave ends.","上限依次为 32、4、8、16 个 token。短请求完成后就可以接纳新请求。"):
+    txt("All requests used 12 tokens. Wave and continuous schedules were identical. The difference reflects run variability.","每题都生成了 12 个 token。两种调度的执行顺序相同，差值反映运行波动。")));
+  for(const mode of ["full","tight","pages"]){
+    setText("pool-"+mode,fixed(servingData.capacity[workload][mode].allocated_mib)+" MiB");
+  }
+}
 function language() {
   if(prefixData) renderPrefix();
+  if(servingData) renderServing();
   document.documentElement.lang = zh ? "zh-CN" : "en";
   document.title = txt("Instrument LLM Lab · Inference on an RTX 5070","仪器手册推理实验 · Instrument LLM Lab");
   staticLabels.forEach(([node,en]) => {node.textContent = txt(en,node.dataset.zh);});
@@ -302,13 +343,14 @@ async function ask(event) {
 }
 async function main(){
   language();
-  const files=["results/demo.json","results/note-review.json","data/english.json","results/paired.json","results/prefix.json"];
-  [archive,review,translations,paired,prefixData]=await Promise.all(files.map(async path=>{
+  const files=["results/demo.json","results/note-review.json","data/english.json","results/paired.json","results/prefix.json","results/serving.json"];
+  [archive,review,translations,paired,prefixData,servingData]=await Promise.all(files.map(async path=>{
     const response=await fetch(path);
     if(!response.ok) throw Error(path);
     return response.json();
   }));
   renderPrefix();
+  renderServing();
   select("run-select",params.get("load"));
   select("set",params.get("set"));
   select("scope",params.get("scope"));

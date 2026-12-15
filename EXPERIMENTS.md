@@ -112,3 +112,9 @@ python inspect_parity.py --models models --raw work/runs --out work/parity-probe
 [Study, code and archived trials](prefix/README.md) · [Interactive results](https://matt1919.github.io/instrument-llm-lab/#prefix)
 
 The longer shared-manual prompt and model-side clock differ from the answer replay above. Do not combine their latency figures. A pilot and [planned sweep](prefix/PLAN.md) led to two exploratory checks. Reusing just one token appeared to cut latency substantially. Interleaving two uncached conditions showed that changing the causal-mask policy alone could reproduce the jump. Under a matched explicit mask policy, long-prefix reuse reduced median model-side time to first token by 77.4% (124.96 to 28.26 ms). Run `python prefix/check.py` to verify all four archives.
+
+## 6. Dispatch, scheduling and KV storage
+
+[Protocol and measured results](serving/README.md) · [Raw operator and CUDA aggregates](serving/dispatch.json) · [Burst traces](serving/burst.json) · [Pool allocations](serving/capacity.json) · [Next experiments](serving/ROADMAP.md)
+
+The four-way profile separates KV head expansion from causal masking on the earlier long prompts. A second benchmark uses short instrument questions and includes queue time from a synchronized burst. Its timing metrics cannot be compared directly with the long-prompt study. A final test sizes the KV pool offline. Run `python serving/check.py` to reproduce the browser data and validate the scheduling traces.

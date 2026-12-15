@@ -18,7 +18,7 @@ In the [mask control](control.json) we interleaved two zero-cache conditions and
 | Explicit causal mask | 256 | 107.45 | 17.06 [16.64, 18.41] |
 | Explicit causal mask | 1,692 | 28.26 | 97.64 [96.14, 98.30] |
 
-A single cached token provided no clear benefit once the mask policy matched. A long prefix still helped. All 72 first tokens per condition matched the explicit full baseline. The comparison identifies sensitivity to mask handling on this stack. It does not identify a particular CUDA kernel. A profiler trace and a second GPU would help test that explanation.
+A single cached token provided no clear benefit once the mask policy matched. A long prefix still helped. All 72 first tokens per condition matched the explicit full baseline. The comparison identifies sensitivity to mask handling on this stack. It does not identify a particular CUDA kernel. A [subsequent four-arm profiler study](../serving/README.md#attention-dispatch) found that the mask helper also changed KV head expansion. With the mask held implicit, expanding KV heads switched the observed backend from math to efficient attention. The second GPU remains an open replication.
 
 ## Planned sweep with the default full baseline
 
