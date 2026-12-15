@@ -106,3 +106,9 @@ python inspect_parity.py --models models --raw work/runs --out work/parity-probe
 ```
 
 [Layer results](results/quant-audit.json) · [Source revisions and scoring](data/README.md) · [Original evaluation code](tasks.py)
+
+## 5. Shared manual and prefix KV reuse
+
+[Study, code and archived trials](prefix/README.md) · [Interactive results](https://matt1919.github.io/instrument-llm-lab/#prefix)
+
+The longer shared-manual prompt and model-side clock differ from the answer replay above. Do not combine their latency figures. A pilot and [planned sweep](prefix/PLAN.md) led to two exploratory checks. Reusing just one token appeared to cut latency substantially. Interleaving two uncached conditions showed that changing the causal-mask policy alone could reproduce the jump. Under a matched explicit mask policy, long-prefix reuse reduced median model-side time to first token by 77.4% (124.96 to 28.26 ms). Run `python prefix/check.py` to verify all four archives.

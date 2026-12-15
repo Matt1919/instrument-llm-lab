@@ -33,7 +33,62 @@ const select = (id,key) => {
   if (key && Array.from($(id).options).some(o=>o.value === key)) $(id).value = key;
 };
 const staticLabels = Array.from(document.querySelectorAll("[data-zh]"),node=>[node,node.textContent]);
+let prefixData, kvStudy="arms", kvIndex=4;
+function renderPrefix(){
+  const {full,explicit,one,long}=prefixData.control;
+  for(const [key,arm] of Object.entries({full,explicit,long})){
+    setText("control-"+key,fixed(arm.median_ms)+" ms");
+  }
+  const reduction=(100*(1-long.median_ms/explicit.median_ms)).toFixed(1)+"%";
+  setText("control-conclusion",txt(
+    'With an explicit mask, caching one token took '+fixed(one.median_ms)+' ms. Reusing 1,692 tokens cut median latency by '+reduction+' versus full prefill with the same mask policy. The paired saving was '+fixed(long.vs_explicit_ms)+' ms.',
+    '在显式掩码下，缓存 1 个 token 耗时 '+fixed(one.median_ms)+' ms。复用 1,692 个 token 后，相比同样使用显式掩码的完整预填充，延迟中位数降低 '+reduction+'，按题配对的节省时间中位数为 '+fixed(long.vs_explicit_ms)+' ms。'));
+  const arms=prefixData[kvStudy];
+  const result=arms[kvIndex];
+  for (const [id,key] of [["kv-main","arms"],["kv-short","short"]]){
+    setPressed(id,key===kvStudy);
+    $(id).onclick=()=>{
+      kvStudy=key;
+      kvIndex=prefixData[key].length-1;
+      renderPrefix();
+    };
+  }
+  const bars=$("kv-bars");
+  bars.replaceChildren();
+  const maximum=Math.max(...arms.map(a=>a.median_ms));
+  arms.forEach((a,i)=>{
+    const row=document.createElement(i?"button":"div");
+    row.className="kv-row";
+    if(i){
+      row.setAttribute("aria-pressed",String(i===kvIndex));
+      row.onclick=()=>{
+        kvIndex=i;
+        renderPrefix();
+        bars.children[i].focus({preventScroll:true});
+      };
+    }
+    const label=document.createElement("span");
+    label.textContent=i?a.prefix:txt("Full","无缓存");
+    const bar=document.createElement("span");
+    bar.style.width=(100*a.median_ms/maximum)+"%";
+    const time=document.createElement("span");
+    time.textContent=fixed(a.median_ms)+" ms";
+    row.append(label,bar,time);
+    bars.append(row);
+  });
+  setText("kv-name",result.prefix+txt(" CACHED TOKENS"," 个缓存 TOKEN"));
+  setText("kv-value",txt("Saved ","节省 ")+fixed(result.saved_ms)+" ms");
+  setText("kv-ci",txt("Paired median · 95% CI ","配对中位数 · 95% 置信区间 ")+result.ci95.map(fixed).join("–")+" ms");
+  setText("kv-size",fixed(result.kv_mib)+" MiB");
+  setText("kv-setup",fixed(result.setup_ms)+" ms");
+  setText("kv-hits",result.break_even_hits??"—");
+  const n=prefixData.pairs_per_arm, m=prefixData.followups;
+  setText("kv-parity",(n-result.first_token_differences.length)+"/"+n+
+    txt(" first tokens matched. "," 次首 token 一致。")+(m-result.sequence_differences.length)+"/"+m+
+    txt(" follow-ups matched through 16 tokens or EOS."," 道补充题的输出一致，最长检查 16 个 token 或至结束符。"));
+}
 function language() {
+  if(prefixData) renderPrefix();
   document.documentElement.lang = zh ? "zh-CN" : "en";
   document.title = txt("Instrument LLM Lab · Inference on an RTX 5070","仪器手册推理实验 · Instrument LLM Lab");
   staticLabels.forEach(([node,en]) => {node.textContent = txt(en,node.dataset.zh);});
@@ -247,12 +302,13 @@ async function ask(event) {
 }
 async function main(){
   language();
-  const files=["results/demo.json","results/note-review.json","data/english.json","results/paired.json"];
-  [archive,review,translations,paired]=await Promise.all(files.map(async path=>{
+  const files=["results/demo.json","results/note-review.json","data/english.json","results/paired.json","results/prefix.json"];
+  [archive,review,translations,paired,prefixData]=await Promise.all(files.map(async path=>{
     const response=await fetch(path);
     if(!response.ok) throw Error(path);
     return response.json();
   }));
+  renderPrefix();
   select("run-select",params.get("load"));
   select("set",params.get("set"));
   select("scope",params.get("scope"));

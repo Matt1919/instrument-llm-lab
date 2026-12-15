@@ -4,7 +4,7 @@
 
 A technician switches a multimeter to the 2 A range. Does the frequency counter still work up to 10 kHz? The HMC8012 table says **5 kHz**. In [case R11](https://matt1919.github.io/instrument-llm-lab/?case=R11&mode=nf4-solo#cases), a 4-bit model copied the limit from the adjoining range. Its JSON looked perfectly usable.
 
-I built this project to measure two things on a desktop RTX 5070. How much memory can a smaller representation save before an answer changes? When does a second model actually make a request finish sooner?
+I tested three questions on a desktop RTX 5070. How much memory can a smaller representation save before an answer changes? When does a second model actually make a request finish sooner? How much time can we save by reusing a manual across questions?
 
 [![Interactive benchmark showing standard and speculative decoding on the RTX 5070](figures/demo.png)](https://matt1919.github.io/instrument-llm-lab/)
 
@@ -36,6 +36,14 @@ These rows use the same [24 questions, two passes, batch size one](experiments/r
 
 All eight configurations returned identical token IDs and stop conditions for the same request. They passed **22/24** original questions and **4/8** follow-ups per pass. The extra eight reuse source material, so they are a small stress test. The [experiment log](EXPERIMENTS.md) includes the other configurations, both GPU load snapshots and the timing boundaries.
 
+## Caching a shared manual
+
+[Compare prefix lengths](https://matt1919.github.io/instrument-llm-lab/#prefix) · [Protocol, code and raw measurements](prefix/README.md)
+
+Reusing one token appeared to save about 100 ms. That was the clue to retest the baseline. With **no cache**, changing how SDPA received the causal mask reduced median time to first token from 229.23 to 124.96 ms. With the same explicit mask policy, caching one token took 126.44 ms.
+
+Reusing **1,692 tokens** still reduced median model-side latency from **124.96 to 28.26 ms (77.4%)**. Across 24 questions and three randomized rounds, the median paired saving was 97.64 ms (95% question bootstrap interval 96.14–98.30 ms). All 72 first tokens matched. This is a warm hit with ~98% of the prompt shared, batch one on an RTX 5070. Setup, tokenization and network time are excluded.
+
 ## What did 4-bit weights cost?
 
 In the separate [four-configuration study](https://matt1919.github.io/instrument-llm-lab/?view=quant#results), quantizing the **target** to NF4 reduced peak allocated memory from **2.91 to 1.19 GiB** with standard decoding. The score fell from **22/24 to 19/24**, and throughput fell from **23.5 to 17.1 tokens/s**. These runs used separate processes and a different schedule from the speed study.
@@ -51,6 +59,7 @@ git clone https://github.com/Matt1919/instrument-llm-lab.git
 cd instrument-llm-lab
 python verify_archive.py
 python experiments/export.py
+python prefix/check.py
 python serve.py --open
 ```
 

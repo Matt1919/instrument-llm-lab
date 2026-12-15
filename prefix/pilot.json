@@ -1,0 +1,1582 @@
+{
+  "summary": {
+    "model": "Qwen2.5-1.5B-Instruct",
+    "gpu": "NVIDIA GeForce RTX 5070",
+    "torch": "2.11.0+cu128",
+    "transformers": "4.55.4",
+    "python": "3.11.15",
+    "attention": "sdpa",
+    "dtype": "FP16",
+    "prefix_tokens": 1692,
+    "questions": 24,
+    "pairs": 120,
+    "rounds": 5,
+    "full_median_ms": 229.2133,
+    "warm_median_ms": 28.2763,
+    "reduction_pct": 87.6637612215347,
+    "matching_first_tokens": 120,
+    "cases_sha256": "b107a20ab77144326e5596701013ef4163b3826e49dc09698f84c75f32607a66"
+  },
+  "results": [
+    {
+      "round": 1,
+      "id": "T01",
+      "length": 1729,
+      "full": {
+        "ms": 236.2546,
+        "token": 42
+      },
+      "warm": {
+        "ms": 28.5404,
+        "token": 42
+      }
+    },
+    {
+      "round": 1,
+      "id": "T02",
+      "length": 1719,
+      "warm": {
+        "ms": 26.5394,
+        "token": 49533
+      },
+      "full": {
+        "ms": 229.155,
+        "token": 49533
+      }
+    },
+    {
+      "round": 1,
+      "id": "T03",
+      "length": 1719,
+      "full": {
+        "ms": 235.1123,
+        "token": 42
+      },
+      "warm": {
+        "ms": 28.2487,
+        "token": 42
+      }
+    },
+    {
+      "round": 1,
+      "id": "T04",
+      "length": 1720,
+      "warm": {
+        "ms": 37.0163,
+        "token": 18
+      },
+      "full": {
+        "ms": 228.6435,
+        "token": 18
+      }
+    },
+    {
+      "round": 1,
+      "id": "T05",
+      "length": 1716,
+      "full": {
+        "ms": 229.5305,
+        "token": 15
+      },
+      "warm": {
+        "ms": 36.9663,
+        "token": 15
+      }
+    },
+    {
+      "round": 1,
+      "id": "T06",
+      "length": 1713,
+      "warm": {
+        "ms": 29.9974,
+        "token": 100513
+      },
+      "full": {
+        "ms": 229.1739,
+        "token": 100513
+      }
+    },
+    {
+      "round": 1,
+      "id": "T07",
+      "length": 1724,
+      "full": {
+        "ms": 225.4095,
+        "token": 8395
+      },
+      "warm": {
+        "ms": 30.722,
+        "token": 8395
+      }
+    },
+    {
+      "round": 1,
+      "id": "T08",
+      "length": 1713,
+      "warm": {
+        "ms": 36.3678,
+        "token": 104517
+      },
+      "full": {
+        "ms": 229.4048,
+        "token": 104517
+      }
+    },
+    {
+      "round": 1,
+      "id": "T09",
+      "length": 1714,
+      "full": {
+        "ms": 234.9749,
+        "token": 16
+      },
+      "warm": {
+        "ms": 33.1304,
+        "token": 16
+      }
+    },
+    {
+      "round": 1,
+      "id": "T10",
+      "length": 1731,
+      "warm": {
+        "ms": 31.298,
+        "token": 17
+      },
+      "full": {
+        "ms": 245.6897,
+        "token": 17
+      }
+    },
+    {
+      "round": 1,
+      "id": "T11",
+      "length": 1712,
+      "full": {
+        "ms": 235.1986,
+        "token": 16
+      },
+      "warm": {
+        "ms": 28.3538,
+        "token": 16
+      }
+    },
+    {
+      "round": 1,
+      "id": "T12",
+      "length": 1711,
+      "warm": {
+        "ms": 35.553,
+        "token": 53153
+      },
+      "full": {
+        "ms": 231.8908,
+        "token": 53153
+      }
+    },
+    {
+      "round": 1,
+      "id": "R01",
+      "length": 1715,
+      "full": {
+        "ms": 229.8976,
+        "token": 16
+      },
+      "warm": {
+        "ms": 30.5132,
+        "token": 16
+      }
+    },
+    {
+      "round": 1,
+      "id": "R02",
+      "length": 1720,
+      "warm": {
+        "ms": 24.3855,
+        "token": 49
+      },
+      "full": {
+        "ms": 224.076,
+        "token": 49
+      }
+    },
+    {
+      "round": 1,
+      "id": "R03",
+      "length": 1715,
+      "full": {
+        "ms": 230.6129,
+        "token": 16
+      },
+      "warm": {
+        "ms": 30.0124,
+        "token": 16
+      }
+    },
+    {
+      "round": 1,
+      "id": "R04",
+      "length": 1715,
+      "warm": {
+        "ms": 28.9807,
+        "token": 16
+      },
+      "full": {
+        "ms": 234.0641,
+        "token": 16
+      }
+    },
+    {
+      "round": 1,
+      "id": "R05",
+      "length": 1714,
+      "full": {
+        "ms": 229.6203,
+        "token": 61759
+      },
+      "warm": {
+        "ms": 25.0286,
+        "token": 61759
+      }
+    },
+    {
+      "round": 1,
+      "id": "R06",
+      "length": 1720,
+      "warm": {
+        "ms": 28.9096,
+        "token": 109371
+      },
+      "full": {
+        "ms": 223.5538,
+        "token": 109371
+      }
+    },
+    {
+      "round": 1,
+      "id": "R07",
+      "length": 1719,
+      "full": {
+        "ms": 229.1579,
+        "token": 49
+      },
+      "warm": {
+        "ms": 25.2301,
+        "token": 49
+      }
+    },
+    {
+      "round": 1,
+      "id": "R08",
+      "length": 1720,
+      "warm": {
+        "ms": 23.4696,
+        "token": 20
+      },
+      "full": {
+        "ms": 226.1221,
+        "token": 20
+      }
+    },
+    {
+      "round": 1,
+      "id": "R09",
+      "length": 1721,
+      "full": {
+        "ms": 239.9223,
+        "token": 31935
+      },
+      "warm": {
+        "ms": 26.9854,
+        "token": 31935
+      }
+    },
+    {
+      "round": 1,
+      "id": "R10",
+      "length": 1714,
+      "warm": {
+        "ms": 30.6629,
+        "token": 108620
+      },
+      "full": {
+        "ms": 235.5935,
+        "token": 108620
+      }
+    },
+    {
+      "round": 1,
+      "id": "R11",
+      "length": 1724,
+      "full": {
+        "ms": 234.1576,
+        "token": 16
+      },
+      "warm": {
+        "ms": 34.7275,
+        "token": 16
+      }
+    },
+    {
+      "round": 1,
+      "id": "R12",
+      "length": 1722,
+      "warm": {
+        "ms": 38.2168,
+        "token": 17
+      },
+      "full": {
+        "ms": 245.8479,
+        "token": 17
+      }
+    },
+    {
+      "round": 2,
+      "id": "T01",
+      "length": 1729,
+      "warm": {
+        "ms": 32.7354,
+        "token": 42
+      },
+      "full": {
+        "ms": 236.4697,
+        "token": 42
+      }
+    },
+    {
+      "round": 2,
+      "id": "T02",
+      "length": 1719,
+      "full": {
+        "ms": 231.5549,
+        "token": 49533
+      },
+      "warm": {
+        "ms": 26.1035,
+        "token": 49533
+      }
+    },
+    {
+      "round": 2,
+      "id": "T03",
+      "length": 1719,
+      "warm": {
+        "ms": 27.4698,
+        "token": 42
+      },
+      "full": {
+        "ms": 229.7888,
+        "token": 42
+      }
+    },
+    {
+      "round": 2,
+      "id": "T04",
+      "length": 1720,
+      "full": {
+        "ms": 234.4156,
+        "token": 18
+      },
+      "warm": {
+        "ms": 49.6207,
+        "token": 18
+      }
+    },
+    {
+      "round": 2,
+      "id": "T05",
+      "length": 1716,
+      "warm": {
+        "ms": 44.5145,
+        "token": 15
+      },
+      "full": {
+        "ms": 247.4164,
+        "token": 15
+      }
+    },
+    {
+      "round": 2,
+      "id": "T06",
+      "length": 1713,
+      "full": {
+        "ms": 250.1198,
+        "token": 100513
+      },
+      "warm": {
+        "ms": 44.9781,
+        "token": 100513
+      }
+    },
+    {
+      "round": 2,
+      "id": "T07",
+      "length": 1724,
+      "warm": {
+        "ms": 29.723,
+        "token": 8395
+      },
+      "full": {
+        "ms": 245.7031,
+        "token": 8395
+      }
+    },
+    {
+      "round": 2,
+      "id": "T08",
+      "length": 1713,
+      "full": {
+        "ms": 242.244,
+        "token": 104517
+      },
+      "warm": {
+        "ms": 27.0173,
+        "token": 104517
+      }
+    },
+    {
+      "round": 2,
+      "id": "T09",
+      "length": 1714,
+      "warm": {
+        "ms": 29.8364,
+        "token": 16
+      },
+      "full": {
+        "ms": 242.0878,
+        "token": 16
+      }
+    },
+    {
+      "round": 2,
+      "id": "T10",
+      "length": 1731,
+      "full": {
+        "ms": 262.1023,
+        "token": 17
+      },
+      "warm": {
+        "ms": 26.7653,
+        "token": 17
+      }
+    },
+    {
+      "round": 2,
+      "id": "T11",
+      "length": 1712,
+      "warm": {
+        "ms": 24.1401,
+        "token": 16
+      },
+      "full": {
+        "ms": 220.3196,
+        "token": 16
+      }
+    },
+    {
+      "round": 2,
+      "id": "T12",
+      "length": 1711,
+      "full": {
+        "ms": 228.7996,
+        "token": 53153
+      },
+      "warm": {
+        "ms": 27.2701,
+        "token": 53153
+      }
+    },
+    {
+      "round": 2,
+      "id": "R01",
+      "length": 1715,
+      "warm": {
+        "ms": 27.3245,
+        "token": 16
+      },
+      "full": {
+        "ms": 227.3831,
+        "token": 16
+      }
+    },
+    {
+      "round": 2,
+      "id": "R02",
+      "length": 1720,
+      "full": {
+        "ms": 222.0537,
+        "token": 49
+      },
+      "warm": {
+        "ms": 26.0746,
+        "token": 49
+      }
+    },
+    {
+      "round": 2,
+      "id": "R03",
+      "length": 1715,
+      "warm": {
+        "ms": 28.211,
+        "token": 16
+      },
+      "full": {
+        "ms": 226.6121,
+        "token": 16
+      }
+    },
+    {
+      "round": 2,
+      "id": "R04",
+      "length": 1715,
+      "full": {
+        "ms": 229.6386,
+        "token": 16
+      },
+      "warm": {
+        "ms": 28.0339,
+        "token": 16
+      }
+    },
+    {
+      "round": 2,
+      "id": "R05",
+      "length": 1714,
+      "warm": {
+        "ms": 24.7585,
+        "token": 61759
+      },
+      "full": {
+        "ms": 224.8215,
+        "token": 61759
+      }
+    },
+    {
+      "round": 2,
+      "id": "R06",
+      "length": 1720,
+      "full": {
+        "ms": 239.3988,
+        "token": 109371
+      },
+      "warm": {
+        "ms": 38.3108,
+        "token": 109371
+      }
+    },
+    {
+      "round": 2,
+      "id": "R07",
+      "length": 1719,
+      "warm": {
+        "ms": 26.4233,
+        "token": 49
+      },
+      "full": {
+        "ms": 225.3143,
+        "token": 49
+      }
+    },
+    {
+      "round": 2,
+      "id": "R08",
+      "length": 1720,
+      "full": {
+        "ms": 223.0602,
+        "token": 20
+      },
+      "warm": {
+        "ms": 35.2986,
+        "token": 20
+      }
+    },
+    {
+      "round": 2,
+      "id": "R09",
+      "length": 1721,
+      "warm": {
+        "ms": 31.0049,
+        "token": 31935
+      },
+      "full": {
+        "ms": 226.528,
+        "token": 31935
+      }
+    },
+    {
+      "round": 2,
+      "id": "R10",
+      "length": 1714,
+      "full": {
+        "ms": 224.3266,
+        "token": 108620
+      },
+      "warm": {
+        "ms": 31.493,
+        "token": 108620
+      }
+    },
+    {
+      "round": 2,
+      "id": "R11",
+      "length": 1724,
+      "warm": {
+        "ms": 35.2523,
+        "token": 16
+      },
+      "full": {
+        "ms": 227.2112,
+        "token": 16
+      }
+    },
+    {
+      "round": 2,
+      "id": "R12",
+      "length": 1722,
+      "full": {
+        "ms": 225.4405,
+        "token": 17
+      },
+      "warm": {
+        "ms": 27.9236,
+        "token": 17
+      }
+    },
+    {
+      "round": 3,
+      "id": "T01",
+      "length": 1729,
+      "full": {
+        "ms": 232.2291,
+        "token": 42
+      },
+      "warm": {
+        "ms": 27.3221,
+        "token": 42
+      }
+    },
+    {
+      "round": 3,
+      "id": "T02",
+      "length": 1719,
+      "warm": {
+        "ms": 30.9699,
+        "token": 49533
+      },
+      "full": {
+        "ms": 228.1306,
+        "token": 49533
+      }
+    },
+    {
+      "round": 3,
+      "id": "T03",
+      "length": 1719,
+      "full": {
+        "ms": 227.9305,
+        "token": 42
+      },
+      "warm": {
+        "ms": 24.4067,
+        "token": 42
+      }
+    },
+    {
+      "round": 3,
+      "id": "T04",
+      "length": 1720,
+      "warm": {
+        "ms": 28.3039,
+        "token": 18
+      },
+      "full": {
+        "ms": 221.2673,
+        "token": 18
+      }
+    },
+    {
+      "round": 3,
+      "id": "T05",
+      "length": 1716,
+      "full": {
+        "ms": 225.1029,
+        "token": 15
+      },
+      "warm": {
+        "ms": 26.5098,
+        "token": 15
+      }
+    },
+    {
+      "round": 3,
+      "id": "T06",
+      "length": 1713,
+      "warm": {
+        "ms": 28.1443,
+        "token": 100513
+      },
+      "full": {
+        "ms": 229.3454,
+        "token": 100513
+      }
+    },
+    {
+      "round": 3,
+      "id": "T07",
+      "length": 1724,
+      "full": {
+        "ms": 221.4106,
+        "token": 8395
+      },
+      "warm": {
+        "ms": 27.1388,
+        "token": 8395
+      }
+    },
+    {
+      "round": 3,
+      "id": "T08",
+      "length": 1713,
+      "warm": {
+        "ms": 28.0781,
+        "token": 104517
+      },
+      "full": {
+        "ms": 257.2884,
+        "token": 104517
+      }
+    },
+    {
+      "round": 3,
+      "id": "T09",
+      "length": 1714,
+      "full": {
+        "ms": 226.1337,
+        "token": 16
+      },
+      "warm": {
+        "ms": 25.4904,
+        "token": 16
+      }
+    },
+    {
+      "round": 3,
+      "id": "T10",
+      "length": 1731,
+      "warm": {
+        "ms": 24.953,
+        "token": 17
+      },
+      "full": {
+        "ms": 234.3045,
+        "token": 17
+      }
+    },
+    {
+      "round": 3,
+      "id": "T11",
+      "length": 1712,
+      "full": {
+        "ms": 243.0082,
+        "token": 16
+      },
+      "warm": {
+        "ms": 34.287,
+        "token": 16
+      }
+    },
+    {
+      "round": 3,
+      "id": "T12",
+      "length": 1711,
+      "warm": {
+        "ms": 29.9769,
+        "token": 53153
+      },
+      "full": {
+        "ms": 228.5685,
+        "token": 53153
+      }
+    },
+    {
+      "round": 3,
+      "id": "R01",
+      "length": 1715,
+      "full": {
+        "ms": 227.2432,
+        "token": 16
+      },
+      "warm": {
+        "ms": 25.1891,
+        "token": 16
+      }
+    },
+    {
+      "round": 3,
+      "id": "R02",
+      "length": 1720,
+      "warm": {
+        "ms": 25.8389,
+        "token": 49
+      },
+      "full": {
+        "ms": 221.0608,
+        "token": 49
+      }
+    },
+    {
+      "round": 3,
+      "id": "R03",
+      "length": 1715,
+      "full": {
+        "ms": 229.1115,
+        "token": 16
+      },
+      "warm": {
+        "ms": 29.1977,
+        "token": 16
+      }
+    },
+    {
+      "round": 3,
+      "id": "R04",
+      "length": 1715,
+      "warm": {
+        "ms": 26.1633,
+        "token": 16
+      },
+      "full": {
+        "ms": 229.3612,
+        "token": 16
+      }
+    },
+    {
+      "round": 3,
+      "id": "R05",
+      "length": 1714,
+      "full": {
+        "ms": 237.6366,
+        "token": 61759
+      },
+      "warm": {
+        "ms": 34.0311,
+        "token": 61759
+      }
+    },
+    {
+      "round": 3,
+      "id": "R06",
+      "length": 1720,
+      "warm": {
+        "ms": 35.1804,
+        "token": 109371
+      },
+      "full": {
+        "ms": 232.3473,
+        "token": 109371
+      }
+    },
+    {
+      "round": 3,
+      "id": "R07",
+      "length": 1719,
+      "full": {
+        "ms": 227.9586,
+        "token": 49
+      },
+      "warm": {
+        "ms": 27.1322,
+        "token": 49
+      }
+    },
+    {
+      "round": 3,
+      "id": "R08",
+      "length": 1720,
+      "warm": {
+        "ms": 23.9379,
+        "token": 20
+      },
+      "full": {
+        "ms": 221.2216,
+        "token": 20
+      }
+    },
+    {
+      "round": 3,
+      "id": "R09",
+      "length": 1721,
+      "full": {
+        "ms": 255.7365,
+        "token": 31935
+      },
+      "warm": {
+        "ms": 27.0586,
+        "token": 31935
+      }
+    },
+    {
+      "round": 3,
+      "id": "R10",
+      "length": 1714,
+      "warm": {
+        "ms": 27.5603,
+        "token": 108620
+      },
+      "full": {
+        "ms": 224.7936,
+        "token": 108620
+      }
+    },
+    {
+      "round": 3,
+      "id": "R11",
+      "length": 1724,
+      "full": {
+        "ms": 252.6321,
+        "token": 16
+      },
+      "warm": {
+        "ms": 27.2766,
+        "token": 16
+      }
+    },
+    {
+      "round": 3,
+      "id": "R12",
+      "length": 1722,
+      "warm": {
+        "ms": 30.6912,
+        "token": 17
+      },
+      "full": {
+        "ms": 239.1505,
+        "token": 17
+      }
+    },
+    {
+      "round": 4,
+      "id": "T01",
+      "length": 1729,
+      "warm": {
+        "ms": 30.5659,
+        "token": 42
+      },
+      "full": {
+        "ms": 231.9635,
+        "token": 42
+      }
+    },
+    {
+      "round": 4,
+      "id": "T02",
+      "length": 1719,
+      "full": {
+        "ms": 226.9847,
+        "token": 49533
+      },
+      "warm": {
+        "ms": 26.896,
+        "token": 49533
+      }
+    },
+    {
+      "round": 4,
+      "id": "T03",
+      "length": 1719,
+      "warm": {
+        "ms": 24.5889,
+        "token": 42
+      },
+      "full": {
+        "ms": 227.4811,
+        "token": 42
+      }
+    },
+    {
+      "round": 4,
+      "id": "T04",
+      "length": 1720,
+      "full": {
+        "ms": 221.4794,
+        "token": 18
+      },
+      "warm": {
+        "ms": 25.3559,
+        "token": 18
+      }
+    },
+    {
+      "round": 4,
+      "id": "T05",
+      "length": 1716,
+      "warm": {
+        "ms": 24.6449,
+        "token": 15
+      },
+      "full": {
+        "ms": 221.3394,
+        "token": 15
+      }
+    },
+    {
+      "round": 4,
+      "id": "T06",
+      "length": 1713,
+      "full": {
+        "ms": 224.6836,
+        "token": 100513
+      },
+      "warm": {
+        "ms": 30.308,
+        "token": 100513
+      }
+    },
+    {
+      "round": 4,
+      "id": "T07",
+      "length": 1724,
+      "warm": {
+        "ms": 24.4701,
+        "token": 8395
+      },
+      "full": {
+        "ms": 222.1301,
+        "token": 8395
+      }
+    },
+    {
+      "round": 4,
+      "id": "T08",
+      "length": 1713,
+      "full": {
+        "ms": 226.3,
+        "token": 104517
+      },
+      "warm": {
+        "ms": 27.4058,
+        "token": 104517
+      }
+    },
+    {
+      "round": 4,
+      "id": "T09",
+      "length": 1714,
+      "warm": {
+        "ms": 28.4068,
+        "token": 16
+      },
+      "full": {
+        "ms": 239.2059,
+        "token": 16
+      }
+    },
+    {
+      "round": 4,
+      "id": "T10",
+      "length": 1731,
+      "full": {
+        "ms": 246.7943,
+        "token": 17
+      },
+      "warm": {
+        "ms": 29.8018,
+        "token": 17
+      }
+    },
+    {
+      "round": 4,
+      "id": "T11",
+      "length": 1712,
+      "warm": {
+        "ms": 27.5675,
+        "token": 16
+      },
+      "full": {
+        "ms": 238.5106,
+        "token": 16
+      }
+    },
+    {
+      "round": 4,
+      "id": "T12",
+      "length": 1711,
+      "full": {
+        "ms": 233.5089,
+        "token": 53153
+      },
+      "warm": {
+        "ms": 25.0619,
+        "token": 53153
+      }
+    },
+    {
+      "round": 4,
+      "id": "R01",
+      "length": 1715,
+      "warm": {
+        "ms": 37.8694,
+        "token": 16
+      },
+      "full": {
+        "ms": 258.9018,
+        "token": 16
+      }
+    },
+    {
+      "round": 4,
+      "id": "R02",
+      "length": 1720,
+      "full": {
+        "ms": 225.0325,
+        "token": 49
+      },
+      "warm": {
+        "ms": 32.7654,
+        "token": 49
+      }
+    },
+    {
+      "round": 4,
+      "id": "R03",
+      "length": 1715,
+      "warm": {
+        "ms": 24.478,
+        "token": 16
+      },
+      "full": {
+        "ms": 242.0963,
+        "token": 16
+      }
+    },
+    {
+      "round": 4,
+      "id": "R04",
+      "length": 1715,
+      "full": {
+        "ms": 246.3288,
+        "token": 16
+      },
+      "warm": {
+        "ms": 29.959,
+        "token": 16
+      }
+    },
+    {
+      "round": 4,
+      "id": "R05",
+      "length": 1714,
+      "warm": {
+        "ms": 28.7928,
+        "token": 61759
+      },
+      "full": {
+        "ms": 224.198,
+        "token": 61759
+      }
+    },
+    {
+      "round": 4,
+      "id": "R06",
+      "length": 1720,
+      "full": {
+        "ms": 243.0687,
+        "token": 109371
+      },
+      "warm": {
+        "ms": 29.6924,
+        "token": 109371
+      }
+    },
+    {
+      "round": 4,
+      "id": "R07",
+      "length": 1719,
+      "warm": {
+        "ms": 28.6057,
+        "token": 49
+      },
+      "full": {
+        "ms": 228.5038,
+        "token": 49
+      }
+    },
+    {
+      "round": 4,
+      "id": "R08",
+      "length": 1720,
+      "full": {
+        "ms": 229.2527,
+        "token": 20
+      },
+      "warm": {
+        "ms": 34.094,
+        "token": 20
+      }
+    },
+    {
+      "round": 4,
+      "id": "R09",
+      "length": 1721,
+      "warm": {
+        "ms": 31.405,
+        "token": 31935
+      },
+      "full": {
+        "ms": 242.9894,
+        "token": 31935
+      }
+    },
+    {
+      "round": 4,
+      "id": "R10",
+      "length": 1714,
+      "full": {
+        "ms": 224.3269,
+        "token": 108620
+      },
+      "warm": {
+        "ms": 30.0859,
+        "token": 108620
+      }
+    },
+    {
+      "round": 4,
+      "id": "R11",
+      "length": 1724,
+      "warm": {
+        "ms": 25.7605,
+        "token": 16
+      },
+      "full": {
+        "ms": 243.0323,
+        "token": 16
+      }
+    },
+    {
+      "round": 4,
+      "id": "R12",
+      "length": 1722,
+      "full": {
+        "ms": 230.6242,
+        "token": 17
+      },
+      "warm": {
+        "ms": 31.1122,
+        "token": 17
+      }
+    },
+    {
+      "round": 5,
+      "id": "T01",
+      "length": 1729,
+      "full": {
+        "ms": 256.3803,
+        "token": 42
+      },
+      "warm": {
+        "ms": 27.9466,
+        "token": 42
+      }
+    },
+    {
+      "round": 5,
+      "id": "T02",
+      "length": 1719,
+      "warm": {
+        "ms": 30.3785,
+        "token": 49533
+      },
+      "full": {
+        "ms": 237.9962,
+        "token": 49533
+      }
+    },
+    {
+      "round": 5,
+      "id": "T03",
+      "length": 1719,
+      "full": {
+        "ms": 230.7458,
+        "token": 42
+      },
+      "warm": {
+        "ms": 32.0232,
+        "token": 42
+      }
+    },
+    {
+      "round": 5,
+      "id": "T04",
+      "length": 1720,
+      "warm": {
+        "ms": 27.4525,
+        "token": 18
+      },
+      "full": {
+        "ms": 225.5186,
+        "token": 18
+      }
+    },
+    {
+      "round": 5,
+      "id": "T05",
+      "length": 1716,
+      "full": {
+        "ms": 223.7506,
+        "token": 15
+      },
+      "warm": {
+        "ms": 28.4524,
+        "token": 15
+      }
+    },
+    {
+      "round": 5,
+      "id": "T06",
+      "length": 1713,
+      "warm": {
+        "ms": 30.8376,
+        "token": 100513
+      },
+      "full": {
+        "ms": 228.8423,
+        "token": 100513
+      }
+    },
+    {
+      "round": 5,
+      "id": "T07",
+      "length": 1724,
+      "full": {
+        "ms": 222.604,
+        "token": 8395
+      },
+      "warm": {
+        "ms": 28.5018,
+        "token": 8395
+      }
+    },
+    {
+      "round": 5,
+      "id": "T08",
+      "length": 1713,
+      "warm": {
+        "ms": 34.5321,
+        "token": 104517
+      },
+      "full": {
+        "ms": 227.1877,
+        "token": 104517
+      }
+    },
+    {
+      "round": 5,
+      "id": "T09",
+      "length": 1714,
+      "full": {
+        "ms": 224.5412,
+        "token": 16
+      },
+      "warm": {
+        "ms": 32.7366,
+        "token": 16
+      }
+    },
+    {
+      "round": 5,
+      "id": "T10",
+      "length": 1731,
+      "warm": {
+        "ms": 28.2288,
+        "token": 17
+      },
+      "full": {
+        "ms": 234.333,
+        "token": 17
+      }
+    },
+    {
+      "round": 5,
+      "id": "T11",
+      "length": 1712,
+      "full": {
+        "ms": 220.888,
+        "token": 16
+      },
+      "warm": {
+        "ms": 26.3266,
+        "token": 16
+      }
+    },
+    {
+      "round": 5,
+      "id": "T12",
+      "length": 1711,
+      "warm": {
+        "ms": 26.3873,
+        "token": 53153
+      },
+      "full": {
+        "ms": 226.8977,
+        "token": 53153
+      }
+    },
+    {
+      "round": 5,
+      "id": "R01",
+      "length": 1715,
+      "full": {
+        "ms": 233.4267,
+        "token": 16
+      },
+      "warm": {
+        "ms": 31.3452,
+        "token": 16
+      }
+    },
+    {
+      "round": 5,
+      "id": "R02",
+      "length": 1720,
+      "warm": {
+        "ms": 26.0094,
+        "token": 49
+      },
+      "full": {
+        "ms": 222.8872,
+        "token": 49
+      }
+    },
+    {
+      "round": 5,
+      "id": "R03",
+      "length": 1715,
+      "full": {
+        "ms": 233.4121,
+        "token": 16
+      },
+      "warm": {
+        "ms": 25.5055,
+        "token": 16
+      }
+    },
+    {
+      "round": 5,
+      "id": "R04",
+      "length": 1715,
+      "warm": {
+        "ms": 24.7767,
+        "token": 16
+      },
+      "full": {
+        "ms": 229.5277,
+        "token": 16
+      }
+    },
+    {
+      "round": 5,
+      "id": "R05",
+      "length": 1714,
+      "full": {
+        "ms": 225.0195,
+        "token": 61759
+      },
+      "warm": {
+        "ms": 27.0012,
+        "token": 61759
+      }
+    },
+    {
+      "round": 5,
+      "id": "R06",
+      "length": 1720,
+      "warm": {
+        "ms": 25.9076,
+        "token": 109371
+      },
+      "full": {
+        "ms": 223.2856,
+        "token": 109371
+      }
+    },
+    {
+      "round": 5,
+      "id": "R07",
+      "length": 1719,
+      "full": {
+        "ms": 228.6051,
+        "token": 49
+      },
+      "warm": {
+        "ms": 30.3262,
+        "token": 49
+      }
+    },
+    {
+      "round": 5,
+      "id": "R08",
+      "length": 1720,
+      "warm": {
+        "ms": 24.1717,
+        "token": 20
+      },
+      "full": {
+        "ms": 225.224,
+        "token": 20
+      }
+    },
+    {
+      "round": 5,
+      "id": "R09",
+      "length": 1721,
+      "full": {
+        "ms": 230.093,
+        "token": 31935
+      },
+      "warm": {
+        "ms": 27.8372,
+        "token": 31935
+      }
+    },
+    {
+      "round": 5,
+      "id": "R10",
+      "length": 1714,
+      "warm": {
+        "ms": 25.1321,
+        "token": 108620
+      },
+      "full": {
+        "ms": 223.2459,
+        "token": 108620
+      }
+    },
+    {
+      "round": 5,
+      "id": "R11",
+      "length": 1724,
+      "full": {
+        "ms": 226.8675,
+        "token": 16
+      },
+      "warm": {
+        "ms": 27.2871,
+        "token": 16
+      }
+    },
+    {
+      "round": 5,
+      "id": "R12",
+      "length": 1722,
+      "warm": {
+        "ms": 28.5422,
+        "token": 17
+      },
+      "full": {
+        "ms": 224.6261,
+        "token": 17
+      }
+    }
+  ]
+}

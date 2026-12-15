@@ -4,7 +4,7 @@
 
 万用表切到 2 A 档后，频率计的上限还是 10 kHz 吗？HMC8012 的规格表写的是 **5 kHz**。在 [R11](https://matt1919.github.io/instrument-llm-lab/?lang=zh&case=R11&mode=nf4-solo#cases) 这道题里，4 位量化模型把相邻档位的 10 kHz 填进了记录。答案能正常导入，数值却错了。
 
-我在一张 RTX 5070 上研究了两个问题。把模型压到 4 位能省多少显存，会改错哪些答案？让一个小模型先猜下一个 token，再由主模型检查，能不能让使用者更快拿到答案？
+我在一张 RTX 5070 上研究了三个问题。把模型压到 4 位能省多少显存，会改错哪些答案？让一个小模型先猜下一个 token，再由主模型检查，能不能让使用者更快拿到答案？连续查阅同一份手册时，复用前缀能节省多少时间？
 
 [![交互式推理实验主页和 RTX 5070 实测吞吐量](figures/demo.png)](https://matt1919.github.io/instrument-llm-lab/?lang=zh)
 
@@ -36,6 +36,16 @@
 
 八种速度配置的输出 token 和停止条件逐条一致。每轮原题通过 **22/24**，追加题通过 **4/8**。追加题复用了已有资料，样本也很小。完整数据见[两次运行记录](experiments/runs/)。
 
+## 共享手册的前缀缓存
+
+[切换缓存长度看实测](https://matt1919.github.io/instrument-llm-lab/?lang=zh#prefix) · [实验设计、代码与原始数据](prefix/README.md)
+
+最初的复测里，只复用 1 个 token 就快了约 100 ms。为了找出原因，我让模型完整计算相同的输入，只改变 SDPA 处理因果掩码的方式。完全不缓存时，首 token 延迟中位数就从 229.23 ms 降到 124.96 ms。此时再缓存 1 个 token，耗时 126.44 ms，几乎没有收益。
+
+统一使用显式掩码后，复用 **1,692 个 token** 仍将首 token 延迟中位数从 **124.96 ms 降到 28.26 ms，降低 77.4%**。24 道题随机交错运行三轮，按题配对后节省时间的中位数为 97.64 ms，按题重采样的 95% 区间为 96.14–98.30 ms。72 次首 token 均与基线一致。
+
+实验使用 RTX 5070、Qwen2.5-1.5B 和 FP16，单请求共享约 98% 的输入。计时从 GPU 上已有输入到取回首个 token，不含分词、缓存预建、裁剪、排队和网络。主实验另用 8 道补充题核对输出，四档缓存下均与完整预填充一致，每题最多检查 16 个 token 或至结束符。该结果只衡量模型侧热缓存命中的延迟，不能直接外推线上服务。
+
 ## 量化的取舍
 
 [较早的四组独立测试](https://matt1919.github.io/instrument-llm-lab/?lang=zh&view=quant#results)把主模型从 FP16 压到 NF4。在普通解码下，峰值显存从 **2.91 降到 1.19 GiB**，通过题数从 **22/24 降到 19/24**，吞吐量从 **23.5 降到 17.1 tokens/s**。这批实验逐个进程运行，和上面的交错测试分别比较。
@@ -51,6 +61,7 @@ git clone https://github.com/Matt1919/instrument-llm-lab.git
 cd instrument-llm-lab
 python verify_archive.py
 python experiments/export.py
+python prefix/check.py
 python serve.py --open
 ```
 

@@ -13,8 +13,8 @@
   <meta property="og:description" content="One GPU, eight decoding configurations and a question you can check against the manual.">
   <meta property="og:image" content="https://matt1919.github.io/instrument-llm-lab/figures/demo.png">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=7.1">
-  <script src="demo.js?v=7.1" defer></script>
+  <link rel="stylesheet" href="style.css?v=8.0">
+  <script src="demo.js?v=8.0" defer></script>
 </head>
 <body>
 <a href="#content" class="skip" data-zh="跳到正文">Skip to content</a>
@@ -34,7 +34,7 @@
     <div class="kicker"><span class="led"></span><span data-zh="单卡推理实验　/　RTX 5070">INFERENCE STUDY　/　RTX 5070</span></div>
     <h1 data-zh="用语言模型阅读仪器手册">Reading instrument manuals with an LLM</h1>
     <p class="lead" data-zh="在一张桌面显卡上，把英文手册中的规格转成可核对的 JSON 记录。量化能省多少显存？先让小模型起草，真的能更快吗？">How quickly can a desktop GPU turn a manual excerpt into a reliable JSON record? I tested how much memory 4-bit weights save and when a smaller model helps generate answers faster.</p>
-    <div class="buttons"><a href="#cases" class="primary"><span data-zh="查看实测回答">Explore the answers</span><span aria-hidden="true">↓</span></a><a href="#run" class="text-link" data-zh="本地运行 →">Run locally →</a></div>
+    <div class="buttons"><a href="#cases" class="primary"><span data-zh="查看实测回答">Explore the answers</span><span aria-hidden="true">↓</span></a><a href="#prefix" class="text-link" data-zh="前缀缓存 ↓">Prefix caching ↓</a><a href="#run" class="text-link" data-zh="本地运行 →">Run locally →</a></div>
   </div>
   <figure class="screen">
     <figcaption><span data-zh="单请求吞吐量">Single-request throughput</span><span class="unit">TOKENS / S</span></figcaption>
@@ -70,6 +70,43 @@
     <p data-zh="V2 每次猜 1 个 token。V4 在连续两次全部猜对后最多猜 2 个。V5 仅量化草稿，V6 将草稿从 24 层裁至 16 层。固定缓存对照与 V7 的区别只有是否回放计算图。4-bit 实验单独量化主模型，使用原 K=4 配置。">V2 drafts one token at a time. V4 allows two after two fully accepted blocks. V5 quantizes only the draft, and V6 cuts it from 24 to 16 layers without retraining. The fixed-cache control runs V7 with replay disabled. The separate 4-bit experiment quantizes the target and uses K=4 for its speculative runs.</p>
     <p data-zh="负载是模型加载前的显卡利用率快照。比较提速时请使用同一批次的数据。95% 区间按题进行 3,000 次配对重采样，同题两轮始终一起抽取。">The load percentage is a GPU snapshot before loading weights. Compare configurations within a run. The 95% interval resamples whole questions 3,000 times, keeping both passes together.</p>
   </details>
+</section>
+
+<section id="prefix" class="wrap section">
+  <div class="eyebrow" data-zh="01B　/　首 TOKEN 延迟">01B　/　TIME TO FIRST TOKEN</div>
+  <h2 data-zh="同一份手册，缓存多少才划算？">How much of the manual should we cache?</h2>
+  <p data-zh="只缓存 1 个 token 也能快近一倍？复测发现，即使不缓存，仅让完整预填充也使用显式因果掩码，几乎就能复现这次加速。">Could caching one token really halve latency? A second full prefill with an explicit causal mask reproduced nearly all of that gain without caching a single token.</p>
+  <div class="kv-control">
+    <div><span data-zh="完整预填充 · 默认掩码策略">Full prefill · Default policy</span><strong id="control-full"></strong></div>
+    <div><span data-zh="完整预填充 · 显式掩码">Full prefill · Explicit mask</span><strong id="control-explicit"></strong></div>
+    <div><span data-zh="复用 1,692 个 token · 显式掩码">1,692 cached tokens · Explicit mask</span><strong id="control-long"></strong></div>
+  </div>
+  <p id="control-conclusion"></p>
+  <h3 data-zh="回看最初的两轮实验">Explore the two earlier runs</h3>
+  <p class="fine" data-zh="每道题的输入不变。点击缓存档位查看开销。下图均对比默认完整预填充，差值包含掩码处理方式的影响。">Select a prefix below. Each question keeps the same input. Both charts compare against default full prefill, so their savings include the effect of mask handling.</p>
+  <div class="panel kv-panel">
+    <div class="kv-left">
+      <div class="kv-tabs">
+        <button id="kv-main" data-zh="主实验">Main study</button>
+        <button id="kv-short" data-zh="短前缀复测">Short prefixes</button>
+      </div>
+      <div class="kv-axis"><span data-zh="缓存 token 数">Cached tokens</span><span data-zh="首 token 延迟中位数">Median time to first token</span></div>
+      <div id="kv-bars"></div>
+    </div>
+    <div class="kv-right" aria-live="polite">
+      <div class="eyebrow" id="kv-name"></div>
+      <strong id="kv-value"></strong>
+      <p id="kv-ci"></p>
+      <dl>
+        <dt data-zh="前缀 KV 理论大小">Logical KV size</dt><dd id="kv-size"></dd>
+        <dt data-zh="预先建缓存耗时">Cache setup</dt><dd id="kv-setup"></dd>
+        <dt data-zh="预计回本命中次数">Est. hits to break even</dt><dd id="kv-hits"></dd>
+      </dl>
+      <p id="kv-parity"></p>
+    </div>
+  </div>
+  <p class="fine" data-zh="RTX 5070 · Qwen2.5-1.5B · FP16 · 单请求。计时从 GPU 已有输入到取回首个 token，排除分词、缓存预建与裁剪、排队和网络。每档 72 次，按题配对后计算节省时间。两次实验各有独立基线。">RTX 5070 · Qwen2.5-1.5B · FP16 · Batch 1. Timed from GPU inputs to the first token on the host. Excludes tokenization, cache setup and trimming, queueing and network. Each study has its own baseline and 72 trials per condition. Savings use paired differences by question.</p>
+  <div class="resources"><a href="https://github.com/Matt1919/instrument-llm-lab/tree/main/prefix" data-zh="实验设计和原始记录 ↗">Protocol &amp; raw data ↗</a><a href="results/prefix.json" download data-zh="下载测量摘要 ↓">Download summary ↓</a></div>
 </section>
 
 <div class="tint"><section id="cases" class="wrap section">
