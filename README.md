@@ -1,5 +1,9 @@
 # Instrument LLM Lab
 
+**[Streaming Qwen2.5 with paged attention](paged-gqa/streaming/)** · [Client timings](paged-gqa/streaming/results/prefill/http.csv) · [Reproducible report](paged-gqa/streaming/index.html)
+
+On one RTX 5070, the service returned the reference token IDs for 720 HTTP requests. Packing prompts and replaying paged decode lowered burst P95 time to first token from 854 to 346 ms against the original service. The study separates the effect of graph replay from the attention implementation.
+
 [Paged GQA kernel](paged-gqa/) · [Interactive demo](https://matt1919.github.io/instrument-llm-lab/) · [中文版](README.zh-CN.md) · [Experiment log](EXPERIMENTS.md) · [Questions and sources](data/README.md)
 
 A technician switches a multimeter to the 2 A range. Does the frequency counter still work up to 10 kHz? The HMC8012 table says **5 kHz**. In [case R11](https://matt1919.github.io/instrument-llm-lab/?case=R11&mode=nf4-solo#cases), a 4-bit model copied the limit from the adjoining range. Its JSON looked perfectly usable.

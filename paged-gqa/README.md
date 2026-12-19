@@ -1,5 +1,7 @@
 # Paged GQA decode in Triton
 
+**[Multi-step inference and HTTP measurements](streaming/)** · [Packed prefill](streaming/packed.py) · [Run the service](streaming/README.md#run-the-service)
+
 [Interactive latency plots](https://matt1919.github.io/instrument-llm-lab/paged-gqa/) · [Kernel](paged_gqa.py) · [All timings](results/bench.csv) · [Measurement notes](RESULTS.md)
 
 A batch of four instrument questions has one long manual and three short prompts. At the first decode step, the four requests have 1,712, 226, 225 and 257 tokens of history. The [original service](../online/) gathers the pages of each request before calling PyTorch attention. Here, two Triton kernels read the cache through the page table. One runs the entire reduction in a single pass. The other splits the history into ranges and merges the partial results in a second launch.
@@ -16,9 +18,9 @@ A batch of four instrument questions has one long manual and three short prompts
 
 - **One layer.** Eight calls per timing block, with warm inputs and precomputed metadata. On 16 shapes the split implementation averaged 8.25× over the fastest of three paged-input SDPA controls in graph replay and 1.91× in eager mode. Each figure is a geometric mean. [Paired timings](results/bench.json)
 - **Setup plus 28 attention calls.** Each layer has its own input buffers. One pass with 64-token tiles averaged 2.95× over a whole-page gather and folded SDPA on four shapes. This synthetic test excludes the other model layers, KV writes and sampling. [Wall times](results/step.json)
-- **Model output.** Qwen2.5-1.5B-Instruct ran one decode step after a shared prefill. The split implementation replaced attention in all 28 layers. All 19 greedy second-token IDs agreed with Transformers SDPA. The 140 layer-by-batch comparisons also passed against dense FP32 attention. Multi-token generation remains untested. [Model checks](results/model.json)
+- **Model output.** Qwen2.5-1.5B-Instruct ran one decode step after a shared prefill. The split implementation replaced attention in all 28 layers. All 19 greedy second-token IDs agreed with Transformers SDPA. The 140 layer-by-batch comparisons also passed against dense FP32 attention. [Model checks](results/model.json) · [Subsequent multi-token checks](streaming/results/prefill/validation.json)
 
-The [HTTP comparison](../online/README.md) uses the original inference service. The new timings measure attention alone. The [earlier profiling study](../diagnostics/) explains why KV expansion was worth investigating.
+The [first HTTP comparison](../online/README.md) uses the original service. The [streaming study](streaming/) reruns that service alongside the Triton paths. The [earlier profile](../diagnostics/) explains why KV expansion was worth investigating.
 
 ## Operator
 

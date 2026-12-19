@@ -1,5 +1,9 @@
 # 用小模型读精密仪器手册
 
+**[分页注意力与多步流式推理](paged-gqa/streaming/)** · [客户端计时](paged-gqa/streaming/results/prefill/http.csv) · [离线交互报告](paged-gqa/streaming/index.html)
+
+在一张 RTX 5070 上，Qwen2.5-1.5B 的 720 次 HTTP 请求均与参考输出逐个词元一致。与本轮重测的原服务相比，合并变长提示词并用 CUDA Graph 回放分页解码后，突发请求的首词延迟 P95 从 854 ms 降到 346 ms。实验另设同样使用图回放的 PyTorch 对照，便于区分自定义内核与整条推理流程的收益。
+
 [分页 GQA 内核](paged-gqa/) · [打开中文演示](https://matt1919.github.io/instrument-llm-lab/?lang=zh) · [English README](README.md) · [实验记录](EXPERIMENTS.md) · [题库和资料来源](data/README.md)
 
 万用表切到 2 A 档后，频率计的上限还是 10 kHz 吗？HMC8012 的规格表写的是 **5 kHz**。在 [R11](https://matt1919.github.io/instrument-llm-lab/?lang=zh&case=R11&mode=nf4-solo#cases) 这道题里，4 位量化模型把相邻档位的 10 kHz 填进了记录。答案能正常导入，数值却错了。

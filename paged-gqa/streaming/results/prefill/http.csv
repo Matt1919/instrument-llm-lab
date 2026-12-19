@@ -1,0 +1,11 @@
+load,method,requests,failed,mismatch,tokens_s,p95_ttft_ms,p95_gap_ms,p95_complete_ms,p95_queue_ms,p95_manual_ttft_ms,graph_replays
+burst,graph-packed-folded,30,0,0,137.09,411.43,40.42,525.2,374.95,321.37,113
+burst,graph-packed-single,30,0,0,151.56,369.54,38.65,470.39,330.17,276.95,113
+burst,graph-packed-split,30,0,0,156.63,346.45,38.74,446.71,311.87,346.45,114
+burst,graph-split,30,0,0,95.84,624.4,46.07,743.16,589.09,456.63,113
+burst,original,30,0,0,65.95,854.31,63.9,1145.41,813.18,636.64,0
+high,graph-packed-folded,30,0,0,128.07,143.38,52.91,366.44,116.81,138.44,125
+high,graph-packed-single,30,0,0,142.48,127.94,45.61,328.28,74.33,128.18,126
+high,graph-packed-split,30,0,0,144.13,130.51,45.73,335.98,75.13,132.71,126
+high,graph-split,30,0,0,135.34,155.7,50.17,347.32,103.72,155.7,129
+high,original,30,0,0,74.67,413.06,70.56,777.7,378.29,167.05,0

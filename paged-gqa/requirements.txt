@@ -2,5 +2,5 @@
 --extra-index-url https://download.pytorch.org/whl/cu130
 torch==2.11.0+cu130
 triton-windows==3.6.0.post26 ; sys_platform == 'win32'
-# Required for model_check.py only
+# Required for model_check.py and the streaming service
 transformers==5.7.0

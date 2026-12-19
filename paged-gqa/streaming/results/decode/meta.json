@@ -1,0 +1,282 @@
+{
+ "env": {
+  "gpu": "NVIDIA GeForce RTX 5070",
+  "sm_count": 48,
+  "capability": [
+   12,
+   0
+  ],
+  "memory_bytes": 12792365056,
+  "os": "Windows",
+  "python": "3.12.14",
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "triton": "3.6.0",
+  "distribution": "3.6.0.post26"
+ },
+ "transformers": "5.7.0",
+ "weights": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+ "files": {
+  "online/engine.py": "b3092d7e283737f517cabfd3dc6097ef60fdecfefdd24df651359fd5e5293d72",
+  "online/http.jsonl": "b72d4084c6db80cd3eb189b559d4a28aceb4538a51124c1ab808beb44b265be9",
+  "online/transport.py": "784ce9c53b7639656dc7d5c0fba52b8db7c450173d4f55f41c5aff91b3ec392b",
+  "paged-gqa/paged_gqa.py": "91a87024b5c8d457a71a0f3b8565c5dd476176a265fa2176e84aebb3b305cc32",
+  "paged-gqa/streaming/__init__.py": "9d9d6068354eedfb51ce189d02929d028499090c5caae4ca69754e0ab80b1d64",
+  "paged-gqa/streaming/backend.py": "1c8dc8f91808525cc439d3872a6a931d0cfa88d9e0efda0bd56927ab007e21e8",
+  "paged-gqa/streaming/measure.py": "fb261ea3fd337293e718c61433f99c5b4030cab5f226a77460c7adfd69932658",
+  "paged-gqa/streaming/run.py": "ca522af58ba28e95099750565d1ae333d510b3a01b8847bf32b482a6bebdc8b8",
+  "paged-gqa/streaming/validate.py": "39457b64aa05c81f5222a82db653fd43834fc9f8b5524496a5bcb562d5602f15",
+  "paged-gqa/streaming/workload.py": "648d85c9c66dddc5055df8d9e1e442b4ca357f35abe09534fc414070c677ee43",
+  "paged-gqa/timing.py": "844bd128a57ee1a399289e6241db1af4da1b8fcb4c2794bb7baa370b357a6666",
+  "serving/pages.py": "52794f4c6fdb8794aea8cdee287934c76570abac332bf8ea6d52d7e47b334060",
+  "serving/runtime.py": "1bb190cd9ef5bcabed159a26e969268cec78acb847e35aadc92b75e8a9705ae5"
+ },
+ "cases": [
+  {
+   "seed": 211,
+   "load": "high",
+   "keys": [
+    "R07",
+    "T12-manual",
+    "T08",
+    "T01",
+    "T11",
+    "R06"
+   ],
+   "offsets": [
+    0,
+    55.532,
+    113.196,
+    184.673,
+    251.182,
+    316.249
+   ]
+  },
+  {
+   "seed": 211,
+   "load": "burst",
+   "keys": [
+    "R07",
+    "T12-manual",
+    "T08",
+    "T01",
+    "T11",
+    "R06"
+   ],
+   "offsets": [
+    0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "seed": 212,
+   "load": "high",
+   "keys": [
+    "R01",
+    "R08-manual",
+    "T02",
+    "R07",
+    "R10",
+    "T10"
+   ],
+   "offsets": [
+    0,
+    59.257,
+    123.201,
+    184.958,
+    238.265,
+    301.223
+   ]
+  },
+  {
+   "seed": 212,
+   "load": "burst",
+   "keys": [
+    "R01",
+    "R08-manual",
+    "T02",
+    "R07",
+    "R10",
+    "T10"
+   ],
+   "offsets": [
+    0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "seed": 213,
+   "load": "high",
+   "keys": [
+    "T05",
+    "R02-manual",
+    "T08",
+    "T10",
+    "T01",
+    "T07"
+   ],
+   "offsets": [
+    0,
+    65.724,
+    129.682,
+    193.088,
+    248.466,
+    306.527
+   ]
+  },
+  {
+   "seed": 213,
+   "load": "burst",
+   "keys": [
+    "T05",
+    "R02-manual",
+    "T08",
+    "T10",
+    "T01",
+    "T07"
+   ],
+   "offsets": [
+    0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "seed": 214,
+   "load": "high",
+   "keys": [
+    "R05",
+    "T12-manual",
+    "R02",
+    "T10",
+    "R06",
+    "R03"
+   ],
+   "offsets": [
+    0,
+    70.023,
+    137.892,
+    205.945,
+    271.518,
+    341.901
+   ]
+  },
+  {
+   "seed": 214,
+   "load": "burst",
+   "keys": [
+    "R05",
+    "T12-manual",
+    "R02",
+    "T10",
+    "R06",
+    "R03"
+   ],
+   "offsets": [
+    0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "seed": 215,
+   "load": "high",
+   "keys": [
+    "T02",
+    "R09-manual",
+    "T11",
+    "T04",
+    "T10",
+    "T08"
+   ],
+   "offsets": [
+    0,
+    65.115,
+    133.541,
+    195.632,
+    254.876,
+    309.1
+   ]
+  },
+  {
+   "seed": 215,
+   "load": "burst",
+   "keys": [
+    "T02",
+    "R09-manual",
+    "T11",
+    "T04",
+    "T10",
+    "T08"
+   ],
+   "offsets": [
+    0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "methods": [
+  "original",
+  "folded",
+  "single",
+  "split",
+  "graph-folded",
+  "graph-single",
+  "graph-split"
+ ],
+ "warmup": {
+  "original": {
+   "seconds": 1.0619817999831866,
+   "additional_bytes": 234884096,
+   "peak_increment": 703252480
+  },
+  "folded": {
+   "seconds": 0.8089097999909427,
+   "additional_bytes": 234950144,
+   "peak_increment": 703304704
+  },
+  "single": {
+   "seconds": 0.9407370999979321,
+   "additional_bytes": 234937344,
+   "peak_increment": 703303680
+  },
+  "split": {
+   "seconds": 0.7510416000150144,
+   "additional_bytes": 237911040,
+   "peak_increment": 706277376
+  },
+  "graph-folded": {
+   "seconds": 2.1910704000038095,
+   "additional_bytes": 358921216,
+   "peak_increment": 827288576
+  },
+  "graph-single": {
+   "seconds": 1.797296800010372,
+   "additional_bytes": 358878720,
+   "peak_increment": 827246080
+  },
+  "graph-split": {
+   "seconds": 1.8371611000038683,
+   "additional_bytes": 323579392,
+   "peak_increment": 791946752
+  }
+ }
+}

@@ -1,0 +1,274 @@
+{
+ "env": {
+  "gpu": "NVIDIA GeForce RTX 5070",
+  "sm_count": 48,
+  "capability": [
+   12,
+   0
+  ],
+  "memory_bytes": 12792365056,
+  "os": "Windows",
+  "python": "3.12.14",
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "triton": "3.6.0",
+  "distribution": "3.6.0.post26"
+ },
+ "transformers": "5.7.0",
+ "weights": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+ "files": {
+  "online/engine.py": "b3092d7e283737f517cabfd3dc6097ef60fdecfefdd24df651359fd5e5293d72",
+  "online/http.jsonl": "b72d4084c6db80cd3eb189b559d4a28aceb4538a51124c1ab808beb44b265be9",
+  "online/transport.py": "784ce9c53b7639656dc7d5c0fba52b8db7c450173d4f55f41c5aff91b3ec392b",
+  "paged-gqa/paged_gqa.py": "91a87024b5c8d457a71a0f3b8565c5dd476176a265fa2176e84aebb3b305cc32",
+  "paged-gqa/streaming/__init__.py": "9d9d6068354eedfb51ce189d02929d028499090c5caae4ca69754e0ab80b1d64",
+  "paged-gqa/streaming/backend.py": "1c8dc8f91808525cc439d3872a6a931d0cfa88d9e0efda0bd56927ab007e21e8",
+  "paged-gqa/streaming/cases.py": "1a72cc17ed8215515f4ad6d72a73b5ee224e3504d813fc04b3d95bb89167eea1",
+  "paged-gqa/streaming/followup.py": "2a93b4aa8023060a4bf139bbc16340320a39b539548fcbbda0d9248306b4d971",
+  "paged-gqa/streaming/measure.py": "fb261ea3fd337293e718c61433f99c5b4030cab5f226a77460c7adfd69932658",
+  "paged-gqa/streaming/packed.py": "94e70ee2b28d45d710540b859f9dfa8f9733a6f08422599b185f49883b173493",
+  "paged-gqa/streaming/results.py": "38ee5ef5b537a84b875ffcb36820e580438721f1d0b9b8070c96742e203c7724",
+  "paged-gqa/streaming/run.py": "ca522af58ba28e95099750565d1ae333d510b3a01b8847bf32b482a6bebdc8b8",
+  "paged-gqa/streaming/validate.py": "39457b64aa05c81f5222a82db653fd43834fc9f8b5524496a5bcb562d5602f15",
+  "paged-gqa/streaming/workload.py": "648d85c9c66dddc5055df8d9e1e442b4ca357f35abe09534fc414070c677ee43",
+  "paged-gqa/timing.py": "844bd128a57ee1a399289e6241db1af4da1b8fcb4c2794bb7baa370b357a6666",
+  "serving/pages.py": "52794f4c6fdb8794aea8cdee287934c76570abac332bf8ea6d52d7e47b334060",
+  "serving/runtime.py": "1bb190cd9ef5bcabed159a26e969268cec78acb847e35aadc92b75e8a9705ae5"
+ },
+ "cases": [
+  {
+   "seed": 701,
+   "keys": [
+    "T07",
+    "R08-manual",
+    "R06",
+    "T01",
+    "R02",
+    "T11"
+   ],
+   "load": "high",
+   "offsets": [
+    0,
+    72.914,
+    118.36,
+    186.774,
+    250.784,
+    307.404
+   ]
+  },
+  {
+   "seed": 701,
+   "keys": [
+    "T07",
+    "R08-manual",
+    "R06",
+    "T01",
+    "R02",
+    "T11"
+   ],
+   "load": "burst",
+   "offsets": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 702,
+   "keys": [
+    "T08",
+    "R02-manual",
+    "T11",
+    "T10",
+    "R02",
+    "R03"
+   ],
+   "load": "high",
+   "offsets": [
+    0,
+    71.929,
+    132.981,
+    195.379,
+    254.991,
+    323.735
+   ]
+  },
+  {
+   "seed": 702,
+   "keys": [
+    "T08",
+    "R02-manual",
+    "T11",
+    "T10",
+    "R02",
+    "R03"
+   ],
+   "load": "burst",
+   "offsets": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 703,
+   "keys": [
+    "R01",
+    "R08-manual",
+    "R07",
+    "R03",
+    "T01",
+    "T05"
+   ],
+   "load": "high",
+   "offsets": [
+    0,
+    60.52,
+    121.22,
+    175.843,
+    260.819,
+    306.032
+   ]
+  },
+  {
+   "seed": 703,
+   "keys": [
+    "R01",
+    "R08-manual",
+    "R07",
+    "R03",
+    "T01",
+    "T05"
+   ],
+   "load": "burst",
+   "offsets": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 704,
+   "keys": [
+    "T10",
+    "R09-manual",
+    "T04",
+    "R07",
+    "T07",
+    "T11"
+   ],
+   "load": "high",
+   "offsets": [
+    0,
+    70.446,
+    123.085,
+    179.398,
+    248.501,
+    309.184
+   ]
+  },
+  {
+   "seed": 704,
+   "keys": [
+    "T10",
+    "R09-manual",
+    "T04",
+    "R07",
+    "T07",
+    "T11"
+   ],
+   "load": "burst",
+   "offsets": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 705,
+   "keys": [
+    "T08",
+    "T12-manual",
+    "R06",
+    "R01",
+    "T10",
+    "T07"
+   ],
+   "load": "high",
+   "offsets": [
+    0,
+    62.001,
+    118.324,
+    188.089,
+    259.752,
+    318.012
+   ]
+  },
+  {
+   "seed": 705,
+   "keys": [
+    "T08",
+    "T12-manual",
+    "R06",
+    "R01",
+    "T10",
+    "T07"
+   ],
+   "load": "burst",
+   "offsets": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "methods": [
+  "original",
+  "graph-split",
+  "graph-packed-split",
+  "graph-packed-single",
+  "graph-packed-folded"
+ ],
+ "warmup": {
+  "original": {
+   "seconds": 0.8474541999748908,
+   "additional_bytes": 234884096,
+   "peak_increment": 703252480
+  },
+  "graph-split": {
+   "seconds": 2.367579800018575,
+   "additional_bytes": 361853440,
+   "peak_increment": 830220800
+  },
+  "graph-packed-split": {
+   "seconds": 1.5986008999752812,
+   "additional_bytes": 361848320,
+   "peak_increment": 524952576
+  },
+  "graph-packed-single": {
+   "seconds": 1.4969902000157163,
+   "additional_bytes": 320601600,
+   "peak_increment": 483705856
+  },
+  "graph-packed-folded": {
+   "seconds": 1.775900200009346,
+   "additional_bytes": 244097024,
+   "peak_increment": 469762048
+  }
+ }
+}
