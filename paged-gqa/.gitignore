@@ -1,0 +1,5 @@
+cache/
+*.ncu-rep
+*.nsys-rep
+*.log
+.pytest_cache/

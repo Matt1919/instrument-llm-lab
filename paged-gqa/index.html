@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paged GQA decode on an RTX 5070 | Instrument LLM Lab</title>
+<meta name="description" content="Single-pass and split-KV Triton attention, measured on 16 shapes with and without CUDA Graph replay.">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="paper.css">
+</head>
+<body>
+<header>
+ <a href="../">Instrument LLM Lab</a>
+ <nav><a href="https://github.com/Matt1919/instrument-llm-lab/tree/main/paged-gqa">Source</a>
+ <a href="results/bench.csv" download>CSV</a>
+ <a href="#data">Measurements</a></nav>
+</header>
+<main>
+<article>
+<h1>When does splitting the KV cache help decode?</h1>
+<p class="byline">Qwen2.5-1.5B &nbsp; · &nbsp; RTX 5070 &nbsp; · &nbsp; FP16</p>
+<p>One request carries a long instrument manual. Three others are short questions. How should a GPU divide the work of reading their cached keys and values?</p>
+<p>On this batch, a single Triton pass took <strong>58.9&nbsp;µs</strong> per layer in eager execution. Splitting the history across more programs and merging their answers took <strong>98.2&nbsp;µs</strong>. With CUDA Graph replay the order reversed. The split kernel took <strong>9.2&nbsp;µs</strong> and the single pass took <strong>37.0&nbsp;µs</strong>.</p>
+<figure class="summary">
+<div class="wide" tabindex="0" aria-label="Mixed batch latency table">
+<img alt="Table 1. Folded SDPA, one pass and split KV took 7.793, 2.117 and 3.149 ms respectively for the 28-call attention block." src="results/comparison.svg" width="800" height="236">
+</div>
+<div class="compact"><table><caption>Table 1. Median decode latency</caption><thead><tr><th>Method</th><th>Graph<br>µs</th><th>Eager<br>µs</th><th>28 layers<br>ms</th></tr></thead><tbody><tr><th scope='row'>SDPA</th><td>128.660</td><td>239.608</td><td>7.793</td></tr><tr><th scope='row'>One pass</th><td>36.964</td><td>58.948</td><td>2.117</td></tr><tr><th scope='row'>Split KV</th><td>9.236</td><td>98.172</td><td>3.149</td></tr></tbody></table><figcaption>Four requests with 1,712, 226, 225 and 257 visible tokens. The last column includes setup and 28 attention calls.</figcaption></div>
+</figure>
+<h2>How the work is divided</h2>
+<p>The cache uses 16-token pages. Six query heads share one KV head, so a Triton program can fetch a tile once for the group. A single pass keeps its running softmax state on chip. The split variant stores partial answers and their log normalisers, then a second kernel combines them.</p>
+<p>The two Triton rows in Table 1 use different tile sizes. Holding both at 32 tokens isolates the effect of splitting. Across 16 shapes, the geometric mean of single-pass time divided by split time was <strong>3.51×</strong> under graph replay and <strong>0.65×</strong> in eager mode. The launch trace shows one versus two kernels. It cannot isolate the cause of the timing difference.</p>
+<figure id="curves">
+<div class="controls"><span>Figure 1 &nbsp; / &nbsp; Single-layer latency</span>
+<label>Batch size <select id="batch" aria-label="Batch size"><option>1</option><option>2</option><option selected>4</option><option>8</option></select></label></div>
+<div class="wide" id="panels" tabindex="0" aria-label="Latency plot">
+<img src="results/latency-b4.svg" id="chart" width="800" height="330" alt="Median layer latency at batch size 4 for three attention implementations.">
+</div>
+<div id="second" class="compact" aria-hidden="true"><img src="results/latency-b4.svg" width="800" height="330" alt=""></div>
+<figcaption>Median time at 256, 1,024 and 2,048 visible tokens. Each line connects three measurements. The SDPA curve gathers whole pages and groups six queries per KV head. The other two curves read the page table directly.</figcaption>
+</figure>
+<h2>Checking the output</h2>
+<p>For 19 instrument questions, both paths shared the same prefill. The new attention code ran in all 28 layers of the next decode step. The second generated token matched the PyTorch result for every question. The maximum absolute difference against dense FP32 attention was 0.00381 or less across 140 layer comparisons. Longer generations remain untested.</p>
+<h2 id="data">Measurements</h2>
+<p>Each single-layer timing covers eight warm calls with fixed inputs. Each of the 35 rounds randomised the order of the implementations. The control in each row is the fastest median among folded, native GQA and repeated-head SDPA for that shape. The last table uses folded SDPA only. Ratios divide the control median by the Triton median. Parentheses give 95% intervals from 2,000 paired bootstrap resamples.</p>
+<div class="tables">
+<details open><summary>Graph replay · 16 shapes</summary><div class="wide" tabindex="0" aria-label="Graph results"><table><caption>CUDA Graph · µs</caption><thead><tr><th scope="col">Case</th><th scope="col">Visible tokens</th><th scope="col">Control</th><th scope="col">SDPA</th><th scope="col">1 pass · 64</th><th scope="col">Split · 32</th><th scope="col">1 pass vs SDPA</th><th scope="col">Split vs SDPA</th></tr></thead><tbody><tr><th scope="row">B1-T256</th><td>1 × 256</td><td>repeat</td><td>26.868</td><td>8.096</td><td>5.176</td><td>3.32 (3.30–3.34)</td><td>5.19 (5.10–5.34)</td></tr>
+<tr><th scope="row">B1-T1024</th><td>1 × 1024</td><td>native</td><td>52.624</td><td>22.932</td><td>6.144</td><td>2.29 (2.21–2.33)</td><td>8.57 (8.26–8.69)</td></tr>
+<tr><th scope="row">B1-T2048</th><td>1 × 2048</td><td>native</td><td>89.124</td><td>42.172</td><td>7.372</td><td>2.11 (2.08–2.14)</td><td>12.09 (10.97–12.65)</td></tr>
+<tr><th scope="row">B2-T256</th><td>2 × 256</td><td>folded</td><td>22.288</td><td>8.128</td><td>5.296</td><td>2.74 (2.72–2.79)</td><td>4.21 (4.14–4.34)</td></tr>
+<tr><th scope="row">B2-T1024</th><td>2 × 1024</td><td>folded</td><td>68.368</td><td>22.920</td><td>6.828</td><td>2.98 (2.91–3.08)</td><td>10.01 (9.61–10.89)</td></tr>
+<tr><th scope="row">B2-T2048</th><td>2 × 2048</td><td>folded</td><td>131.800</td><td>43.940</td><td>8.404</td><td>3.00 (2.98–3.07)</td><td>15.68 (14.68–16.87)</td></tr>
+<tr><th scope="row">B4-T256</th><td>4 × 256</td><td>folded</td><td>22.452</td><td>8.124</td><td>5.832</td><td>2.76 (2.67–2.96)</td><td>3.85 (3.55–4.32)</td></tr>
+<tr><th scope="row">B4-T1024</th><td>4 × 1024</td><td>folded</td><td>70.712</td><td>23.568</td><td>8.164</td><td>3.00 (2.91–3.06)</td><td>8.66 (8.11–9.59)</td></tr>
+<tr><th scope="row">B4-T2048</th><td>4 × 2048</td><td>folded</td><td>136.032</td><td>44.088</td><td>11.252</td><td>3.09 (3.03–3.14)</td><td>12.09 (11.41–12.33)</td></tr>
+<tr><th scope="row">B8-T256</th><td>8 × 256</td><td>folded</td><td>23.488</td><td>8.392</td><td>6.992</td><td>2.80 (2.65–2.84)</td><td>3.36 (3.07–3.53)</td></tr>
+<tr><th scope="row">B8-T1024</th><td>8 × 1024</td><td>folded</td><td>75.336</td><td>24.128</td><td>11.876</td><td>3.12 (2.98–3.17)</td><td>6.34 (6.02–6.66)</td></tr>
+<tr><th scope="row">B8-T2048</th><td>8 × 2048</td><td>folded</td><td>143.796</td><td>45.412</td><td>17.324</td><td>3.17 (3.10–3.28)</td><td>8.30 (7.65–8.64)</td></tr>
+<tr><th scope="row">lab-mix</th><td>1712, 226, 225, 257</td><td>folded</td><td>128.660</td><td>36.964</td><td>9.236</td><td>3.48 (3.44–3.53)</td><td>13.93 (12.99–14.29)</td></tr>
+<tr><th scope="row">short-mix</th><td>226, 225, 257, 225</td><td>folded</td><td>33.972</td><td>9.140</td><td>6.300</td><td>3.72 (3.69–3.74)</td><td>5.39 (5.33–5.56)</td></tr>
+<tr><th scope="row">two-mix</th><td>2047, 97</td><td>folded</td><td>145.928</td><td>42.864</td><td>8.264</td><td>3.40 (3.33–3.45)</td><td>17.66 (16.33–18.83)</td></tr>
+<tr><th scope="row">eight-mix</th><td>64, 65, 129, 257, 387, 731, 1568, 2031</td><td>folded</td><td>156.816</td><td>43.836</td><td>11.536</td><td>3.58 (3.51–3.67)</td><td>13.59 (12.53–15.01)</td></tr></tbody></table></div></details>
+<details><summary>Eager dispatch · 16 shapes</summary><div class="wide" tabindex="0" aria-label="Eager results"><table><caption>Eager · µs</caption><thead><tr><th scope="col">Case</th><th scope="col">Visible tokens</th><th scope="col">Control</th><th scope="col">SDPA</th><th scope="col">1 pass · 64</th><th scope="col">Split · 32</th><th scope="col">1 pass vs SDPA</th><th scope="col">Split vs SDPA</th></tr></thead><tbody><tr><th scope="row">B1-T256</th><td>1 × 256</td><td>folded</td><td>159.020</td><td>63.108</td><td>99.672</td><td>2.52 (2.11–3.71)</td><td>1.60 (1.31–1.65)</td></tr>
+<tr><th scope="row">B1-T1024</th><td>1 × 1024</td><td>folded</td><td>173.180</td><td>66.516</td><td>98.452</td><td>2.60 (1.61–3.86)</td><td>1.76 (1.09–2.34)</td></tr>
+<tr><th scope="row">B1-T2048</th><td>1 × 2048</td><td>folded</td><td>178.040</td><td>60.500</td><td>98.000</td><td>2.94 (2.52–3.18)</td><td>1.82 (1.56–2.63)</td></tr>
+<tr><th scope="row">B2-T256</th><td>2 × 256</td><td>folded</td><td>179.136</td><td>49.624</td><td>96.688</td><td>3.61 (1.59–3.79)</td><td>1.85 (1.00–2.70)</td></tr>
+<tr><th scope="row">B2-T1024</th><td>2 × 1024</td><td>folded</td><td>113.304</td><td>54.792</td><td>78.884</td><td>2.07 (1.66–2.86)</td><td>1.44 (1.18–1.88)</td></tr>
+<tr><th scope="row">B2-T2048</th><td>2 × 2048</td><td>folded</td><td>182.368</td><td>63.644</td><td>100.252</td><td>2.87 (2.68–3.07)</td><td>1.82 (1.69–1.99)</td></tr>
+<tr><th scope="row">B4-T256</th><td>4 × 256</td><td>folded</td><td>91.804</td><td>47.592</td><td>49.624</td><td>1.93 (1.29–4.68)</td><td>1.85 (0.92–3.41)</td></tr>
+<tr><th scope="row">B4-T1024</th><td>4 × 1024</td><td>folded</td><td>177.572</td><td>65.456</td><td>99.576</td><td>2.71 (2.51–4.18)</td><td>1.78 (1.72–3.14)</td></tr>
+<tr><th scope="row">B4-T2048</th><td>4 × 2048</td><td>folded</td><td>176.776</td><td>59.976</td><td>95.056</td><td>2.95 (2.74–3.33)</td><td>1.86 (1.71–2.82)</td></tr>
+<tr><th scope="row">B8-T256</th><td>8 × 256</td><td>folded</td><td>94.048</td><td>28.412</td><td>45.404</td><td>3.31 (2.30–3.41)</td><td>2.07 (1.52–2.17)</td></tr>
+<tr><th scope="row">B8-T1024</th><td>8 × 1024</td><td>folded</td><td>102.844</td><td>61.280</td><td>80.760</td><td>1.68 (1.56–2.76)</td><td>1.27 (1.07–1.84)</td></tr>
+<tr><th scope="row">B8-T2048</th><td>8 × 2048</td><td>folded</td><td>180.824</td><td>66.988</td><td>100.724</td><td>2.70 (2.40–2.99)</td><td>1.80 (1.64–1.96)</td></tr>
+<tr><th scope="row">lab-mix</th><td>1712, 226, 225, 257</td><td>folded</td><td>239.608</td><td>58.948</td><td>98.172</td><td>4.06 (3.04–4.56)</td><td>2.44 (1.94–2.61)</td></tr>
+<tr><th scope="row">short-mix</th><td>226, 225, 257, 225</td><td>repeat</td><td>166.868</td><td>40.392</td><td>70.824</td><td>4.13 (2.27–5.30)</td><td>2.36 (1.63–2.89)</td></tr>
+<tr><th scope="row">two-mix</th><td>2047, 97</td><td>folded</td><td>196.244</td><td>54.940</td><td>74.908</td><td>3.57 (3.09–4.63)</td><td>2.62 (2.07–3.99)</td></tr>
+<tr><th scope="row">eight-mix</th><td>64, 65, 129, 257, 387, 731, 1568, 2031</td><td>folded</td><td>276.444</td><td>63.644</td><td>94.684</td><td>4.34 (3.09–4.82)</td><td>2.92 (2.28–4.23)</td></tr></tbody></table></div></details>
+<details><summary>28 attention calls with setup · 4 shapes</summary><div class="wide" tabindex="0" aria-label="Step results"><table><caption>28 layers plus setup · ms</caption><thead><tr><th scope="col">Case</th><th scope="col">Visible tokens</th><th scope="col">Control</th><th scope="col">SDPA</th><th scope="col">1 pass · 64</th><th scope="col">Split · 32</th><th scope="col">1 pass vs SDPA</th><th scope="col">Split vs SDPA</th></tr></thead><tbody><tr><th scope="row">B1-T256</th><td>1 × 256</td><td>folded</td><td>3.894</td><td>1.266</td><td>1.881</td><td>3.08 (2.02–4.29)</td><td>2.07 (1.53–2.68)</td></tr>
+<tr><th scope="row">B4-T1024</th><td>4 × 1024</td><td>folded</td><td>5.808</td><td>2.260</td><td>3.257</td><td>2.57 (2.40–2.61)</td><td>1.78 (1.66–1.87)</td></tr>
+<tr><th scope="row">lab-mix</th><td>1712, 226, 225, 257</td><td>folded</td><td>7.793</td><td>2.117</td><td>3.149</td><td>3.68 (3.54–3.79)</td><td>2.47 (2.38–2.53)</td></tr>
+<tr><th scope="row">B8-T2048</th><td>8 × 2048</td><td>folded</td><td>5.218</td><td>1.996</td><td>3.008</td><td>2.61 (2.50–2.65)</td><td>1.73 (1.70–1.77)</td></tr></tbody></table></div></details>
+</div>
+<p>The final test prepares metadata once and uses different synthetic KV buffers for each layer. It excludes prefill, projections, cache updates, sampling and HTTP. The <a href="../#online">streaming benchmark</a> measures the original service separately.</p>
+</article>
+</main>
+<footer>
+<a href="https://github.com/Matt1919/instrument-llm-lab/blob/main/paged-gqa/paged_gqa.py">Triton kernel</a>
+<a href="https://github.com/Matt1919/instrument-llm-lab/blob/main/paged-gqa/RESULTS.md">Methods</a>
+<a href="results/bench.json">Raw timings</a><a href="results/profile.json">Profiler</a><a href="results/model.json">Model checks</a>
+</footer>
+<script>
+const batch = document.getElementById('batch');
+batch.addEventListener('change', () => {
+  const plot = document.getElementById('chart');
+  plot.src = 'results/latency-b' + batch.value + '.svg';
+  document.querySelector('#second img').src=plot.src;
+  plot.alt = 'Median layer latency at batch size ' + batch.value + ' for three attention implementations.';
+});
+</script>
+</body></html>

@@ -1,6 +1,6 @@
 # Instrument LLM Lab
 
-[Interactive demo](https://matt1919.github.io/instrument-llm-lab/) · [中文版](README.zh-CN.md) · [Experiment log](EXPERIMENTS.md) · [Questions and sources](data/README.md)
+[Paged GQA kernel](paged-gqa/) · [Interactive demo](https://matt1919.github.io/instrument-llm-lab/) · [中文版](README.zh-CN.md) · [Experiment log](EXPERIMENTS.md) · [Questions and sources](data/README.md)
 
 A technician switches a multimeter to the 2 A range. Does the frequency counter still work up to 10 kHz? The HMC8012 table says **5 kHz**. In [case R11](https://matt1919.github.io/instrument-llm-lab/?case=R11&mode=nf4-solo#cases), a 4-bit model copied the limit from the adjoining range. Its JSON looked perfectly usable.
 
@@ -17,6 +17,12 @@ The [public demo](https://matt1919.github.io/instrument-llm-lab/) replays saved 
 - [Inspect a shared error](https://matt1919.github.io/instrument-llm-lab/?case=F06&mode=v7#cases). All eight speed configurations reproduced the same wrong answer.
 
 The 44 examples include 12 development questions. Each provides the relevant facts from a Keysight, HIOKI or Rohde & Schwarz document. The test covers reading supplied evidence and producing typed JSON. It does not measure PDF retrieval, OCR or instrument control.
+
+## Paged attention during decode
+
+On a four-request batch with one long manual, reading the page table directly took 58.9 µs per layer in eager mode. Gathering the pages and folding the query heads into PyTorch SDPA took 239.6 µs. Splitting the work helped during CUDA Graph replay and cost time in eager mode.
+
+[Kernel and tests](paged-gqa/) · [Latency by batch and context](https://matt1919.github.io/instrument-llm-lab/paged-gqa/) · [Earlier profiling and grammar experiments](diagnostics/)
 
 ## Streaming requests and vLLM
 

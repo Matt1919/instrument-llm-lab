@@ -34,7 +34,7 @@
     <div class="kicker"><span class="led"></span><span data-zh="单卡推理实验　/　RTX 5070">INFERENCE STUDY　/　RTX 5070</span></div>
     <h1 data-zh="用语言模型阅读仪器手册">Reading instrument manuals with an LLM</h1>
     <p class="lead" data-zh="在一张桌面显卡上，把英文手册中的规格转成可核对的 JSON 记录。量化能省多少显存？先让小模型起草，真的能更快吗？">How quickly can a desktop GPU turn a manual excerpt into a reliable JSON record? I tested how much memory 4-bit weights save and when a smaller model helps generate answers faster.</p>
-    <div class="buttons"><a href="#cases" class="primary"><span data-zh="查看实测回答">Explore the answers</span><span aria-hidden="true">↓</span></a><a href="#prefix" class="text-link" data-zh="前缀缓存 ↓">Prefix caching ↓</a><a href="#serving" class="text-link" data-zh="批处理 ↓">Batching ↓</a><a href="#online" class="text-link" data-zh="流式压测 ↓">Streaming ↓</a></div>
+    <div class="buttons"><a href="#cases" class="primary"><span data-zh="查看实测回答">Explore the answers</span><span aria-hidden="true">↓</span></a><a href="#prefix" class="text-link" data-zh="前缀缓存 ↓">Prefix caching ↓</a><a href="#serving" class="text-link" data-zh="批处理 ↓">Batching ↓</a><a href="#online" class="text-link" data-zh="流式压测 ↓">Streaming ↓</a><a class="text-link" href="paged-gqa/" data-zh="分页注意力 ↗">Paged attention ↗</a></div>
   </div>
   <figure class="screen">
     <figcaption><span data-zh="单请求吞吐量">Single-request throughput</span><span class="unit">TOKENS / S</span></figcaption>
@@ -178,7 +178,7 @@
   </div>
   <p class="fine" data-zh="RTX 5070 · Qwen2.5-1.5B FP16 · 每组 5 次回放共 30 个请求，最多生成 12 个 token。真实本机 HTTP，合成到达时间。样本很小，P99 对个别慢请求敏感。">RTX 5070 · Qwen2.5-1.5B FP16 · Five replays per condition, 30 requests capped at 12 tokens each. Real loopback HTTP with synthetic arrivals. P99 is sensitive to individual slow events.</p>
   <p class="fine" id="stream-scope"></p>
-  <div class="resources"><a href="https://github.com/Matt1919/instrument-llm-lab/tree/main/online" data-zh="在线实验与原始记录 ↗">Online study &amp; traces ↗</a><a href="results/online.json" download data-zh="下载结果 ↓">Download metrics ↓</a></div>
+  <div class="resources"><a href="https://github.com/Matt1919/instrument-llm-lab/tree/main/online" data-zh="在线实验与原始记录 ↗">Online study &amp; traces ↗</a><a href="paged-gqa/" data-zh="分页解码算子对照 ↗">Paged decode timings ↗</a><a href="results/online.json" download data-zh="下载结果 ↓">Download metrics ↓</a></div>
 </section>
 
 <div class="tint"><section id="cases" class="wrap section">

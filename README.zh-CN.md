@@ -1,12 +1,18 @@
 # 用小模型读精密仪器手册
 
-[打开中文演示](https://matt1919.github.io/instrument-llm-lab/?lang=zh) · [English README](README.md) · [实验记录](EXPERIMENTS.md) · [题库和资料来源](data/README.md)
+[分页 GQA 内核](paged-gqa/) · [打开中文演示](https://matt1919.github.io/instrument-llm-lab/?lang=zh) · [English README](README.md) · [实验记录](EXPERIMENTS.md) · [题库和资料来源](data/README.md)
 
 万用表切到 2 A 档后，频率计的上限还是 10 kHz 吗？HMC8012 的规格表写的是 **5 kHz**。在 [R11](https://matt1919.github.io/instrument-llm-lab/?lang=zh&case=R11&mode=nf4-solo#cases) 这道题里，4 位量化模型把相邻档位的 10 kHz 填进了记录。答案能正常导入，数值却错了。
 
 我在一张 RTX 5070 上研究了推理性能和输出质量。把模型压到 4 位能省多少显存，会改错哪些答案？让一个小模型先猜下一个 token，再由主模型检查，能不能让使用者更快拿到答案？连续查阅同一份手册时，复用前缀能节省多少时间？
 
 [![交互式推理实验主页和 RTX 5070 实测吞吐量](figures/demo.png)](https://matt1919.github.io/instrument-llm-lab/?lang=zh)
+
+## 分页解码的算子测试
+
+一批四条请求中有一条带长手册。普通调用下，直接按页读取 KV 的单遍内核每层用时 58.9 微秒，整页收集后使用折叠查询头的 PyTorch SDPA 用时 239.6 微秒。分段计算在 CUDA Graph 回放时更快，普通调用时更慢。下方的在线测试仍使用原服务。
+
+[内核和测试](paged-gqa/) · [逐组计时](https://matt1919.github.io/instrument-llm-lab/paged-gqa/) · [前期性能分析和语法约束实验](diagnostics/README.zh-CN.md)
 
 ## 网页上可以看什么
 

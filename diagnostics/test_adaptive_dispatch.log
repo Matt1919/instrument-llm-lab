@@ -1,0 +1,17 @@
+{'batch': 1, 'pattern': 'all_sparse', 'mode': 'row-sparse', 'expected_mode': 'row-sparse', 'finite': True, 'top1': True}
+{'batch': 1, 'pattern': 'all_dense', 'mode': 'row-sparse', 'expected_mode': 'row-sparse', 'finite': True, 'top1': True}
+{'batch': 2, 'pattern': 'all_sparse', 'mode': 'block-sparse', 'expected_mode': 'block-sparse', 'finite': True, 'top1': True}
+{'batch': 2, 'pattern': 'all_dense', 'mode': 'dense-mask', 'expected_mode': 'dense-mask', 'finite': True, 'top1': True}
+{'batch': 2, 'pattern': 'mixed', 'mode': 'block-sparse', 'expected_mode': 'block-sparse', 'finite': True, 'top1': True}
+{'batch': 4, 'pattern': 'all_sparse', 'mode': 'block-sparse', 'expected_mode': 'block-sparse', 'finite': True, 'top1': True}
+{'batch': 4, 'pattern': 'all_dense', 'mode': 'dense-mask', 'expected_mode': 'dense-mask', 'finite': True, 'top1': True}
+{'batch': 4, 'pattern': 'mixed', 'mode': 'block-sparse', 'expected_mode': 'block-sparse', 'finite': True, 'top1': True}
+{'batch': 8, 'pattern': 'all_sparse', 'mode': 'block-sparse', 'expected_mode': 'block-sparse', 'finite': True, 'top1': True}
+{'batch': 8, 'pattern': 'all_dense', 'mode': 'dense-mask', 'expected_mode': 'dense-mask', 'finite': True, 'top1': True}
+{'batch': 8, 'pattern': 'mixed', 'mode': 'block-sparse', 'expected_mode': 'block-sparse', 'finite': True, 'top1': True}
+{'batch': 16, 'pattern': 'all_sparse', 'mode': 'block-sparse', 'expected_mode': 'block-sparse', 'finite': True, 'top1': True}
+{'batch': 16, 'pattern': 'all_dense', 'mode': 'dense-mask', 'expected_mode': 'dense-mask', 'finite': True, 'top1': True}
+{'batch': 16, 'pattern': 'mixed', 'mode': 'block-sparse', 'expected_mode': 'block-sparse', 'finite': True, 'top1': True}
+{'batch': 32, 'pattern': 'all_sparse', 'mode': 'block-sparse', 'expected_mode': 'block-sparse', 'finite': True, 'top1': True}
+{'batch': 32, 'pattern': 'all_dense', 'mode': 'dense-mask', 'expected_mode': 'dense-mask', 'finite': True, 'top1': True}
+{'batch': 32, 'pattern': 'mixed', 'mode': 'dense-mask', 'expected_mode': 'dense-mask', 'finite': True, 'top1': True}

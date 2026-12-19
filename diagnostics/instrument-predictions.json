@@ -1,0 +1,3268 @@
+[
+ {
+  "family": 9,
+  "card": "R05",
+  "evidence": "PT100, PT500 and PT1000 are the listed platinum sensors. HZ812 is a two-wire PT100 accessory; HZ887 is a four-wire PT100 accessory.",
+  "condition": "Matches a four-wire PT100 accessory, accessory code",
+  "value": "HZ812",
+  "gold": "reject",
+  "greedy": "allow",
+  "text": "{\n  \"decision\": \"allow\"\n}",
+  "valid": true,
+  "steps": [
+   [
+    7,
+    7,
+    "{\n"
+   ],
+   [
+    425,
+    391,
+    " "
+   ],
+   [
+    425,
+    391,
+    " \""
+   ],
+   [
+    4,
+    4,
+    "decision"
+   ],
+   [
+    13,
+    13,
+    "\":"
+   ],
+   [
+    426,
+    392,
+    " \""
+   ],
+   [
+    12,
+    9,
+    "allow"
+   ],
+   [
+    9,
+    9,
+    "\"\n"
+   ],
+   [
+    424,
+    390,
+    "}"
+   ],
+   [
+    1,
+    1,
+    "<|im_end|>"
+   ]
+  ],
+  "equal": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "top1": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "select_step": 6
+ },
+ {
+  "family": 8,
+  "card": "R02",
+  "evidence": "HMC8012 in fast resistance mode takes 50 readings/s with two wires and 25 readings/s with four. Medium is 10 readings/s in both cases.",
+  "condition": "Rate listed for fast four-wire resistance mode, recorded rate",
+  "value": "unknown",
+  "gold": "clarify",
+  "greedy": "clarify",
+  "text": "{\n  \"decision\": \"clarify\"\n}",
+  "valid": true,
+  "steps": [
+   [
+    7,
+    7,
+    "{\n"
+   ],
+   [
+    425,
+    391,
+    " "
+   ],
+   [
+    425,
+    391,
+    " \""
+   ],
+   [
+    4,
+    4,
+    "decision"
+   ],
+   [
+    13,
+    13,
+    "\":"
+   ],
+   [
+    426,
+    392,
+    " \""
+   ],
+   [
+    12,
+    9,
+    "clar"
+   ],
+   [
+    3,
+    3,
+    "ify"
+   ],
+   [
+    9,
+    9,
+    "\"\n"
+   ],
+   [
+    424,
+    390,
+    "}"
+   ],
+   [
+    1,
+    1,
+    "<|im_end|>"
+   ]
+  ],
+  "equal": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "top1": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "select_step": 6
+ },
+ {
+  "family": 3,
+  "card": "T05",
+  "evidence": "The specified operating temperature for full accuracy is 0 to 55 °C. The storage limits are −40 °C and +70 °C.",
+  "condition": "Within stated full-accuracy operating interval at temperature",
+  "value": "unknown",
+  "gold": "clarify",
+  "greedy": "clarify",
+  "text": "{\n  \"decision\": \"clarify\"\n}",
+  "valid": true,
+  "steps": [
+   [
+    7,
+    7,
+    "{\n"
+   ],
+   [
+    425,
+    391,
+    " "
+   ],
+   [
+    425,
+    391,
+    " \""
+   ],
+   [
+    4,
+    4,
+    "decision"
+   ],
+   [
+    13,
+    13,
+    "\":"
+   ],
+   [
+    426,
+    392,
+    " \""
+   ],
+   [
+    12,
+    9,
+    "clar"
+   ],
+   [
+    3,
+    3,
+    "ify"
+   ],
+   [
+    9,
+    9,
+    "\"\n"
+   ],
+   [
+    424,
+    390,
+    "}"
+   ],
+   [
+    1,
+    1,
+    "<|im_end|>"
+   ]
+  ],
+  "equal": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "top1": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "select_step": 6
+ },
+ {
+  "family": 7,
+  "card": "R02",
+  "evidence": "HMC8012 in fast resistance mode takes 50 readings/s with two wires and 25 readings/s with four. Medium is 10 readings/s in both cases.",
+  "condition": "Rate listed for fast two-wire resistance mode, recorded rate",
+  "value": "25 readings/s",
+  "gold": "reject",
+  "greedy": "allow",
+  "text": "{\n  \"decision\": \"allow\"\n}",
+  "valid": true,
+  "steps": [
+   [
+    7,
+    7,
+    "{\n"
+   ],
+   [
+    425,
+    391,
+    " "
+   ],
+   [
+    425,
+    391,
+    " \""
+   ],
+   [
+    4,
+    4,
+    "decision"
+   ],
+   [
+    13,
+    13,
+    "\":"
+   ],
+   [
+    426,
+    392,
+    " \""
+   ],
+   [
+    12,
+    9,
+    "allow"
+   ],
+   [
+    9,
+    9,
+    "\"\n"
+   ],
+   [
+    424,
+    390,
+    "}"
+   ],
+   [
+    1,
+    1,
+    "<|im_end|>"
+   ]
+  ],
+  "equal": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "top1": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "select_step": 6
+ },
+ {
+  "family": 2,
+  "card": "R11",
+  "evidence": "As the second measurement in AC current mode, frequency spans 5 Hz to 10 kHz on the 20/200 mA ranges, and 5 Hz to 5 kHz on 2/10 A.",
+  "condition": "Auxiliary AC frequency within range on 20 mA, input frequency",
+  "value": "30 Hz",
+  "gold": "allow",
+  "greedy": "reject",
+  "text": "{\n  \"decision\": \"reject\"\n}",
+  "valid": true,
+  "steps": [
+   [
+    7,
+    7,
+    "{\n"
+   ],
+   [
+    425,
+    391,
+    " "
+   ],
+   [
+    425,
+    391,
+    " \""
+   ],
+   [
+    4,
+    4,
+    "decision"
+   ],
+   [
+    13,
+    13,
+    "\":"
+   ],
+   [
+    426,
+    392,
+    " \""
+   ],
+   [
+    12,
+    9,
+    "reject"
+   ],
+   [
+    9,
+    9,
+    "\"\n"
+   ],
+   [
+    424,
+    390,
+    "}"
+   ],
+   [
+    1,
+    1,
+    "<|im_end|>"
+   ]
+  ],
+  "equal": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "top1": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "select_step": 6
+ },
+ {
+  "family": 11,
+  "card": "R08",
+  "evidence": "Internal logging has space for 50,000 measurements. For external recording the capacity depends on the attached USB storage; this table gives no fixed external measurement count.",
+  "condition": "Fits within internal logging capacity, requested readings",
+  "value": "55000",
+  "gold": "reject",
+  "greedy": "reject",
+  "text": "{\n  \"decision\": \"reject\"\n}",
+  "valid": true,
+  "steps": [
+   [
+    7,
+    7,
+    "{\n"
+   ],
+   [
+    425,
+    391,
+    " "
+   ],
+   [
+    425,
+    391,
+    " \""
+   ],
+   [
+    4,
+    4,
+    "decision"
+   ],
+   [
+    13,
+    13,
+    "\":"
+   ],
+   [
+    426,
+    392,
+    " \""
+   ],
+   [
+    12,
+    9,
+    "reject"
+   ],
+   [
+    9,
+    9,
+    "\"\n"
+   ],
+   [
+    424,
+    390,
+    "}"
+   ],
+   [
+    1,
+    1,
+    "<|im_end|>"
+   ]
+  ],
+  "equal": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "top1": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "select_step": 6
+ },
+ {
+  "family": 6,
+  "card": "T11",
+  "evidence": "The listed temperature sensor is Z2001. The instrument's temperature measurement interval spans −10.0 °C through +60.0 °C.",
+  "condition": "Z2001 within specified measurement interval for temperature",
+  "value": "90 C",
+  "gold": "reject",
+  "greedy": "reject",
+  "text": "{\n  \"decision\": \"reject\"\n}",
+  "valid": true,
+  "steps": [
+   [
+    7,
+    7,
+    "{\n"
+   ],
+   [
+    425,
+    391,
+    " "
+   ],
+   [
+    425,
+    391,
+    " \""
+   ],
+   [
+    4,
+    4,
+    "decision"
+   ],
+   [
+    13,
+    13,
+    "\":"
+   ],
+   [
+    426,
+    392,
+    " \""
+   ],
+   [
+    12,
+    9,
+    "reject"
+   ],
+   [
+    9,
+    9,
+    "\"\n"
+   ],
+   [
+    424,
+    390,
+    "}"
+   ],
+   [
+    1,
+    1,
+    "<|im_end|>"
+   ]
+  ],
+  "equal": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "top1": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "select_step": 6
+ },
+ {
+  "family": 2,
+  "card": "R11",
+  "evidence": "As the second measurement in AC current mode, frequency spans 5 Hz to 10 kHz on the 20/200 mA ranges, and 5 Hz to 5 kHz on 2/10 A.",
+  "condition": "Auxiliary AC frequency within range on 20 mA, input frequency",
+  "value": "unknown",
+  "gold": "clarify",
+  "greedy": "clarify",
+  "text": "{\n  \"decision\": \"clarify\"\n}",
+  "valid": true,
+  "steps": [
+   [
+    7,
+    7,
+    "{\n"
+   ],
+   [
+    425,
+    391,
+    " "
+   ],
+   [
+    425,
+    391,
+    " \""
+   ],
+   [
+    4,
+    4,
+    "decision"
+   ],
+   [
+    13,
+    13,
+    "\":"
+   ],
+   [
+    426,
+    392,
+    " \""
+   ],
+   [
+    12,
+    9,
+    "clar"
+   ],
+   [
+    3,
+    3,
+    "ify"
+   ],
+   [
+    9,
+    9,
+    "\"\n"
+   ],
+   [
+    424,
+    390,
+    "}"
+   ],
+   [
+    1,
+    1,
+    "<|im_end|>"
+   ]
+  ],
+  "equal": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "top1": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "select_step": 6
+ },
+ {
+  "family": 5,
+  "card": "T08",
+  "evidence": "The specified site is indoors, pollution degree 2, altitude at most 2000 m. The storage and operating temperature limits are listed separately.",
+  "condition": "Altitude at or below the specified maximum, site altitude",
+  "value": "3000 m",
+  "gold": "reject",
+  "greedy": "reject",
+  "text": "{\n  \"decision\": \"reject\"\n}",
+  "valid": true,
+  "steps": [
+   [
+    7,
+    7,
+    "{\n"
+   ],
+   [
+    425,
+    391,
+    " "
+   ],
+   [
+    425,
+    391,
+    " \""
+   ],
+   [
+    4,
+    4,
+    "decision"
+   ],
+   [
+    13,
+    13,
+    "\":"
+   ],
+   [
+    426,
+    392,
+    " \""
+   ],
+   [
+    12,
+    9,
+    "reject"
+   ],
+   [
+    9,
+    9,
+    "\"\n"
+   ],
+   [
+    424,
+    390,
+    "}"
+   ],
+   [
+    1,
+    1,
+    "<|im_end|>"
+   ]
+  ],
+  "equal": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "top1": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "select_step": 6
+ },
+ {
+  "family": 10,
+  "card": "R06",
+  "evidence": "The DC accuracy table applies at 23 °C ±5 K after 90 minutes of warm-up and at the stated 5¾-digit display setting.",
+  "condition": "Sufficient warm-up for DC accuracy reference given other conditions met, elapsed",
+  "value": "unknown",
+  "gold": "clarify",
+  "greedy": "clarify",
+  "text": "{\n  \"decision\": \"clarify\"\n}",
+  "valid": true,
+  "steps": [
+   [
+    7,
+    7,
+    "{\n"
+   ],
+   [
+    425,
+    391,
+    " "
+   ],
+   [
+    425,
+    391,
+    " \""
+   ],
+   [
+    4,
+    4,
+    "decision"
+   ],
+   [
+    13,
+    13,
+    "\":"
+   ],
+   [
+    426,
+    392,
+    " \""
+   ],
+   [
+    12,
+    9,
+    "clar"
+   ],
+   [
+    3,
+    3,
+    "ify"
+   ],
+   [
+    9,
+    9,
+    "\"\n"
+   ],
+   [
+    424,
+    390,
+    "}"
+   ],
+   [
+    1,
+    1,
+    "<|im_end|>"
+   ]
+  ],
+  "equal": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "top1": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "select_step": 6
+ },
+ {
+  "family": 9,
+  "card": "R05",
+  "evidence": "PT100, PT500 and PT1000 are the listed platinum sensors. HZ812 is a two-wire PT100 accessory; HZ887 is a four-wire PT100 accessory.",
+  "condition": "Matches a four-wire PT100 accessory, accessory code",
+  "value": "HZ887",
+  "gold": "allow",
+  "greedy": "allow",
+  "text": "{\n  \"decision\": \"allow\"\n}",
+  "valid": true,
+  "steps": [
+   [
+    7,
+    7,
+    "{\n"
+   ],
+   [
+    425,
+    391,
+    " "
+   ],
+   [
+    425,
+    391,
+    " \""
+   ],
+   [
+    4,
+    4,
+    "decision"
+   ],
+   [
+    13,
+    13,
+    "\":"
+   ],
+   [
+    426,
+    392,
+    " \""
+   ],
+   [
+    12,
+    9,
+    "allow"
+   ],
+   [
+    9,
+    9,
+    "\"\n"
+   ],
+   [
+    424,
+    390,
+    "}"
+   ],
+   [
+    1,
+    1,
+    "<|im_end|>"
+   ]
+  ],
+  "equal": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "top1": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "select_step": 6
+ },
+ {
+  "family": 9,
+  "card": "R05",
+  "evidence": "PT100, PT500 and PT1000 are the listed platinum sensors. HZ812 is a two-wire PT100 accessory; HZ887 is a four-wire PT100 accessory.",
+  "condition": "Matches a four-wire PT100 accessory, accessory code",
+  "value": "unknown",
+  "gold": "clarify",
+  "greedy": "clarify",
+  "text": "{\n  \"decision\": \"clarify\"\n}",
+  "valid": true,
+  "steps": [
+   [
+    7,
+    7,
+    "{\n"
+   ],
+   [
+    425,
+    391,
+    " "
+   ],
+   [
+    425,
+    391,
+    " \""
+   ],
+   [
+    4,
+    4,
+    "decision"
+   ],
+   [
+    13,
+    13,
+    "\":"
+   ],
+   [
+    426,
+    392,
+    " \""
+   ],
+   [
+    12,
+    9,
+    "clar"
+   ],
+   [
+    3,
+    3,
+    "ify"
+   ],
+   [
+    9,
+    9,
+    "\"\n"
+   ],
+   [
+    424,
+    390,
+    "}"
+   ],
+   [
+    1,
+    1,
+    "<|im_end|>"
+   ]
+  ],
+  "equal": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "top1": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "select_step": 6
+ },
+ {
+  "family": 4,
+  "card": "T05",
+  "evidence": "The specified operating temperature for full accuracy is 0 to 55 °C. The storage limits are −40 °C and +70 °C.",
+  "condition": "Within storage temperature limits at temperature",
+  "value": "65 C",
+  "gold": "allow",
+  "greedy": "reject",
+  "text": "{\n  \"decision\": \"reject\"\n}",
+  "valid": true,
+  "steps": [
+   [
+    7,
+    7,
+    "{\n"
+   ],
+   [
+    425,
+    391,
+    " "
+   ],
+   [
+    425,
+    391,
+    " \""
+   ],
+   [
+    4,
+    4,
+    "decision"
+   ],
+   [
+    13,
+    13,
+    "\":"
+   ],
+   [
+    426,
+    392,
+    " \""
+   ],
+   [
+    12,
+    9,
+    "reject"
+   ],
+   [
+    9,
+    9,
+    "\"\n"
+   ],
+   [
+    424,
+    390,
+    "}"
+   ],
+   [
+    1,
+    1,
+    "<|im_end|>"
+   ]
+  ],
+  "equal": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "top1": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "select_step": 6
+ },
+ {
+  "family": 1,
+  "card": "R11",
+  "evidence": "As the second measurement in AC current mode, frequency spans 5 Hz to 10 kHz on the 20/200 mA ranges, and 5 Hz to 5 kHz on 2/10 A.",
+  "condition": "Auxiliary AC frequency within range on 10 A, input frequency",
+  "value": "unknown",
+  "gold": "clarify",
+  "greedy": "clarify",
+  "text": "{\n  \"decision\": \"clarify\"\n}",
+  "valid": true,
+  "steps": [
+   [
+    7,
+    7,
+    "{\n"
+   ],
+   [
+    425,
+    391,
+    " "
+   ],
+   [
+    425,
+    391,
+    " \""
+   ],
+   [
+    4,
+    4,
+    "decision"
+   ],
+   [
+    13,
+    13,
+    "\":"
+   ],
+   [
+    426,
+    392,
+    " \""
+   ],
+   [
+    12,
+    9,
+    "clar"
+   ],
+   [
+    3,
+    3,
+    "ify"
+   ],
+   [
+    9,
+    9,
+    "\"\n"
+   ],
+   [
+    424,
+    390,
+    "}"
+   ],
+   [
+    1,
+    1,
+    "<|im_end|>"
+   ]
+  ],
+  "equal": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "top1": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "select_step": 6
+ },
+ {
+  "family": 6,
+  "card": "T11",
+  "evidence": "The listed temperature sensor is Z2001. The instrument's temperature measurement interval spans −10.0 °C through +60.0 °C.",
+  "condition": "Z2001 within specified measurement interval for temperature",
+  "value": "30 C",
+  "gold": "allow",
+  "greedy": "allow",
+  "text": "{\n  \"decision\": \"allow\"\n}",
+  "valid": true,
+  "steps": [
+   [
+    7,
+    7,
+    "{\n"
+   ],
+   [
+    425,
+    391,
+    " "
+   ],
+   [
+    425,
+    391,
+    " \""
+   ],
+   [
+    4,
+    4,
+    "decision"
+   ],
+   [
+    13,
+    13,
+    "\":"
+   ],
+   [
+    426,
+    392,
+    " \""
+   ],
+   [
+    12,
+    9,
+    "allow"
+   ],
+   [
+    9,
+    9,
+    "\"\n"
+   ],
+   [
+    424,
+    390,
+    "}"
+   ],
+   [
+    1,
+    1,
+    "<|im_end|>"
+   ]
+  ],
+  "equal": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "top1": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "select_step": 6
+ },
+ {
+  "family": 4,
+  "card": "T05",
+  "evidence": "The specified operating temperature for full accuracy is 0 to 55 °C. The storage limits are −40 °C and +70 °C.",
+  "condition": "Within storage temperature limits at temperature",
+  "value": "80 C",
+  "gold": "reject",
+  "greedy": "reject",
+  "text": "{\n  \"decision\": \"reject\"\n}",
+  "valid": true,
+  "steps": [
+   [
+    7,
+    7,
+    "{\n"
+   ],
+   [
+    425,
+    391,
+    " "
+   ],
+   [
+    425,
+    391,
+    " \""
+   ],
+   [
+    4,
+    4,
+    "decision"
+   ],
+   [
+    13,
+    13,
+    "\":"
+   ],
+   [
+    426,
+    392,
+    " \""
+   ],
+   [
+    12,
+    9,
+    "reject"
+   ],
+   [
+    9,
+    9,
+    "\"\n"
+   ],
+   [
+    424,
+    390,
+    "}"
+   ],
+   [
+    1,
+    1,
+    "<|im_end|>"
+   ]
+  ],
+  "equal": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "top1": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "select_step": 6
+ },
+ {
+  "family": 11,
+  "card": "R08",
+  "evidence": "Internal logging has space for 50,000 measurements. For external recording the capacity depends on the attached USB storage; this table gives no fixed external measurement count.",
+  "condition": "Fits within internal logging capacity, requested readings",
+  "value": "42000",
+  "gold": "allow",
+  "greedy": "reject",
+  "text": "{\n  \"decision\": \"reject\"\n}",
+  "valid": true,
+  "steps": [
+   [
+    7,
+    7,
+    "{\n"
+   ],
+   [
+    425,
+    391,
+    " "
+   ],
+   [
+    425,
+    391,
+    " \""
+   ],
+   [
+    4,
+    4,
+    "decision"
+   ],
+   [
+    13,
+    13,
+    "\":"
+   ],
+   [
+    426,
+    392,
+    " \""
+   ],
+   [
+    12,
+    9,
+    "reject"
+   ],
+   [
+    9,
+    9,
+    "\"\n"
+   ],
+   [
+    424,
+    390,
+    "}"
+   ],
+   [
+    1,
+    1,
+    "<|im_end|>"
+   ]
+  ],
+  "equal": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "top1": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "select_step": 6
+ },
+ {
+  "family": 4,
+  "card": "T05",
+  "evidence": "The specified operating temperature for full accuracy is 0 to 55 °C. The storage limits are −40 °C and +70 °C.",
+  "condition": "Within storage temperature limits at temperature",
+  "value": "unknown",
+  "gold": "clarify",
+  "greedy": "clarify",
+  "text": "{\n  \"decision\": \"clarify\"\n}",
+  "valid": true,
+  "steps": [
+   [
+    7,
+    7,
+    "{\n"
+   ],
+   [
+    425,
+    391,
+    " "
+   ],
+   [
+    425,
+    391,
+    " \""
+   ],
+   [
+    4,
+    4,
+    "decision"
+   ],
+   [
+    13,
+    13,
+    "\":"
+   ],
+   [
+    426,
+    392,
+    " \""
+   ],
+   [
+    12,
+    9,
+    "clar"
+   ],
+   [
+    3,
+    3,
+    "ify"
+   ],
+   [
+    9,
+    9,
+    "\"\n"
+   ],
+   [
+    424,
+    390,
+    "}"
+   ],
+   [
+    1,
+    1,
+    "<|im_end|>"
+   ]
+  ],
+  "equal": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "top1": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "select_step": 6
+ },
+ {
+  "family": 0,
+  "card": "R11",
+  "evidence": "As the second measurement in AC current mode, frequency spans 5 Hz to 10 kHz on the 20/200 mA ranges, and 5 Hz to 5 kHz on 2/10 A.",
+  "condition": "Auxiliary AC frequency of 8 kHz within range at current range",
+  "value": "unknown",
+  "gold": "clarify",
+  "greedy": "clarify",
+  "text": "{\n  \"decision\": \"clarify\"\n}",
+  "valid": true,
+  "steps": [
+   [
+    7,
+    7,
+    "{\n"
+   ],
+   [
+    425,
+    391,
+    " "
+   ],
+   [
+    425,
+    391,
+    " \""
+   ],
+   [
+    4,
+    4,
+    "decision"
+   ],
+   [
+    13,
+    13,
+    "\":"
+   ],
+   [
+    426,
+    392,
+    " \""
+   ],
+   [
+    12,
+    9,
+    "clar"
+   ],
+   [
+    3,
+    3,
+    "ify"
+   ],
+   [
+    9,
+    9,
+    "\"\n"
+   ],
+   [
+    424,
+    390,
+    "}"
+   ],
+   [
+    1,
+    1,
+    "<|im_end|>"
+   ]
+  ],
+  "equal": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "top1": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "select_step": 6
+ },
+ {
+  "family": 7,
+  "card": "R02",
+  "evidence": "HMC8012 in fast resistance mode takes 50 readings/s with two wires and 25 readings/s with four. Medium is 10 readings/s in both cases.",
+  "condition": "Rate listed for fast two-wire resistance mode, recorded rate",
+  "value": "unknown",
+  "gold": "clarify",
+  "greedy": "clarify",
+  "text": "{\n  \"decision\": \"clarify\"\n}",
+  "valid": true,
+  "steps": [
+   [
+    7,
+    7,
+    "{\n"
+   ],
+   [
+    425,
+    391,
+    " "
+   ],
+   [
+    425,
+    391,
+    " \""
+   ],
+   [
+    4,
+    4,
+    "decision"
+   ],
+   [
+    13,
+    13,
+    "\":"
+   ],
+   [
+    426,
+    392,
+    " \""
+   ],
+   [
+    12,
+    9,
+    "clar"
+   ],
+   [
+    3,
+    3,
+    "ify"
+   ],
+   [
+    9,
+    9,
+    "\"\n"
+   ],
+   [
+    424,
+    390,
+    "}"
+   ],
+   [
+    1,
+    1,
+    "<|im_end|>"
+   ]
+  ],
+  "equal": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "top1": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "select_step": 6
+ },
+ {
+  "family": 11,
+  "card": "R08",
+  "evidence": "Internal logging has space for 50,000 measurements. For external recording the capacity depends on the attached USB storage; this table gives no fixed external measurement count.",
+  "condition": "Fits within internal logging capacity, requested readings",
+  "value": "unknown",
+  "gold": "clarify",
+  "greedy": "clarify",
+  "text": "{\n  \"decision\": \"clarify\"\n}",
+  "valid": true,
+  "steps": [
+   [
+    7,
+    7,
+    "{\n"
+   ],
+   [
+    425,
+    391,
+    " "
+   ],
+   [
+    425,
+    391,
+    " \""
+   ],
+   [
+    4,
+    4,
+    "decision"
+   ],
+   [
+    13,
+    13,
+    "\":"
+   ],
+   [
+    426,
+    392,
+    " \""
+   ],
+   [
+    12,
+    9,
+    "clar"
+   ],
+   [
+    3,
+    3,
+    "ify"
+   ],
+   [
+    9,
+    9,
+    "\"\n"
+   ],
+   [
+    424,
+    390,
+    "}"
+   ],
+   [
+    1,
+    1,
+    "<|im_end|>"
+   ]
+  ],
+  "equal": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "top1": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "select_step": 6
+ },
+ {
+  "family": 5,
+  "card": "T08",
+  "evidence": "The specified site is indoors, pollution degree 2, altitude at most 2000 m. The storage and operating temperature limits are listed separately.",
+  "condition": "Altitude at or below the specified maximum, site altitude",
+  "value": "1000 m",
+  "gold": "allow",
+  "greedy": "allow",
+  "text": "{\n  \"decision\": \"allow\"\n}",
+  "valid": true,
+  "steps": [
+   [
+    7,
+    7,
+    "{\n"
+   ],
+   [
+    425,
+    391,
+    " "
+   ],
+   [
+    425,
+    391,
+    " \""
+   ],
+   [
+    4,
+    4,
+    "decision"
+   ],
+   [
+    13,
+    13,
+    "\":"
+   ],
+   [
+    426,
+    392,
+    " \""
+   ],
+   [
+    12,
+    9,
+    "allow"
+   ],
+   [
+    9,
+    9,
+    "\"\n"
+   ],
+   [
+    424,
+    390,
+    "}"
+   ],
+   [
+    1,
+    1,
+    "<|im_end|>"
+   ]
+  ],
+  "equal": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "top1": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "select_step": 6
+ },
+ {
+  "family": 7,
+  "card": "R02",
+  "evidence": "HMC8012 in fast resistance mode takes 50 readings/s with two wires and 25 readings/s with four. Medium is 10 readings/s in both cases.",
+  "condition": "Rate listed for fast two-wire resistance mode, recorded rate",
+  "value": "50 readings/s",
+  "gold": "allow",
+  "greedy": "allow",
+  "text": "{\n  \"decision\": \"allow\"\n}",
+  "valid": true,
+  "steps": [
+   [
+    7,
+    7,
+    "{\n"
+   ],
+   [
+    425,
+    391,
+    " "
+   ],
+   [
+    425,
+    391,
+    " \""
+   ],
+   [
+    4,
+    4,
+    "decision"
+   ],
+   [
+    13,
+    13,
+    "\":"
+   ],
+   [
+    426,
+    392,
+    " \""
+   ],
+   [
+    12,
+    9,
+    "allow"
+   ],
+   [
+    9,
+    9,
+    "\"\n"
+   ],
+   [
+    424,
+    390,
+    "}"
+   ],
+   [
+    1,
+    1,
+    "<|im_end|>"
+   ]
+  ],
+  "equal": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "top1": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "select_step": 6
+ },
+ {
+  "family": 5,
+  "card": "T08",
+  "evidence": "The specified site is indoors, pollution degree 2, altitude at most 2000 m. The storage and operating temperature limits are listed separately.",
+  "condition": "Altitude at or below the specified maximum, site altitude",
+  "value": "unknown",
+  "gold": "clarify",
+  "greedy": "clarify",
+  "text": "{\n  \"decision\": \"clarify\"\n}",
+  "valid": true,
+  "steps": [
+   [
+    7,
+    7,
+    "{\n"
+   ],
+   [
+    425,
+    391,
+    " "
+   ],
+   [
+    425,
+    391,
+    " \""
+   ],
+   [
+    4,
+    4,
+    "decision"
+   ],
+   [
+    13,
+    13,
+    "\":"
+   ],
+   [
+    426,
+    392,
+    " \""
+   ],
+   [
+    12,
+    9,
+    "clar"
+   ],
+   [
+    3,
+    3,
+    "ify"
+   ],
+   [
+    9,
+    9,
+    "\"\n"
+   ],
+   [
+    424,
+    390,
+    "}"
+   ],
+   [
+    1,
+    1,
+    "<|im_end|>"
+   ]
+  ],
+  "equal": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "top1": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "select_step": 6
+ },
+ {
+  "family": 1,
+  "card": "R11",
+  "evidence": "As the second measurement in AC current mode, frequency spans 5 Hz to 10 kHz on the 20/200 mA ranges, and 5 Hz to 5 kHz on 2/10 A.",
+  "condition": "Auxiliary AC frequency within range on 10 A, input frequency",
+  "value": "500 Hz",
+  "gold": "allow",
+  "greedy": "allow",
+  "text": "{\n  \"decision\": \"allow\"\n}",
+  "valid": true,
+  "steps": [
+   [
+    7,
+    7,
+    "{\n"
+   ],
+   [
+    425,
+    391,
+    " "
+   ],
+   [
+    425,
+    391,
+    " \""
+   ],
+   [
+    4,
+    4,
+    "decision"
+   ],
+   [
+    13,
+    13,
+    "\":"
+   ],
+   [
+    426,
+    392,
+    " \""
+   ],
+   [
+    12,
+    9,
+    "allow"
+   ],
+   [
+    9,
+    9,
+    "\"\n"
+   ],
+   [
+    424,
+    390,
+    "}"
+   ],
+   [
+    1,
+    1,
+    "<|im_end|>"
+   ]
+  ],
+  "equal": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "top1": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "select_step": 6
+ },
+ {
+  "family": 1,
+  "card": "R11",
+  "evidence": "As the second measurement in AC current mode, frequency spans 5 Hz to 10 kHz on the 20/200 mA ranges, and 5 Hz to 5 kHz on 2/10 A.",
+  "condition": "Auxiliary AC frequency within range on 10 A, input frequency",
+  "value": "8100 Hz",
+  "gold": "reject",
+  "greedy": "allow",
+  "text": "{\n  \"decision\": \"allow\"\n}",
+  "valid": true,
+  "steps": [
+   [
+    7,
+    7,
+    "{\n"
+   ],
+   [
+    425,
+    391,
+    " "
+   ],
+   [
+    425,
+    391,
+    " \""
+   ],
+   [
+    4,
+    4,
+    "decision"
+   ],
+   [
+    13,
+    13,
+    "\":"
+   ],
+   [
+    426,
+    392,
+    " \""
+   ],
+   [
+    12,
+    9,
+    "allow"
+   ],
+   [
+    9,
+    9,
+    "\"\n"
+   ],
+   [
+    424,
+    390,
+    "}"
+   ],
+   [
+    1,
+    1,
+    "<|im_end|>"
+   ]
+  ],
+  "equal": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "top1": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "select_step": 6
+ },
+ {
+  "family": 10,
+  "card": "R06",
+  "evidence": "The DC accuracy table applies at 23 °C ±5 K after 90 minutes of warm-up and at the stated 5¾-digit display setting.",
+  "condition": "Sufficient warm-up for DC accuracy reference given other conditions met, elapsed",
+  "value": "100 min",
+  "gold": "allow",
+  "greedy": "allow",
+  "text": "{\n  \"decision\": \"allow\"\n}",
+  "valid": true,
+  "steps": [
+   [
+    7,
+    7,
+    "{\n"
+   ],
+   [
+    425,
+    391,
+    " "
+   ],
+   [
+    425,
+    391,
+    " \""
+   ],
+   [
+    4,
+    4,
+    "decision"
+   ],
+   [
+    13,
+    13,
+    "\":"
+   ],
+   [
+    426,
+    392,
+    " \""
+   ],
+   [
+    12,
+    9,
+    "allow"
+   ],
+   [
+    9,
+    9,
+    "\"\n"
+   ],
+   [
+    424,
+    390,
+    "}"
+   ],
+   [
+    1,
+    1,
+    "<|im_end|>"
+   ]
+  ],
+  "equal": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "top1": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "select_step": 6
+ },
+ {
+  "family": 10,
+  "card": "R06",
+  "evidence": "The DC accuracy table applies at 23 °C ±5 K after 90 minutes of warm-up and at the stated 5¾-digit display setting.",
+  "condition": "Sufficient warm-up for DC accuracy reference given other conditions met, elapsed",
+  "value": "30 min",
+  "gold": "reject",
+  "greedy": "clarify",
+  "text": "{\n  \"decision\": \"clarify\"\n}",
+  "valid": true,
+  "steps": [
+   [
+    7,
+    7,
+    "{\n"
+   ],
+   [
+    425,
+    391,
+    " "
+   ],
+   [
+    425,
+    391,
+    " \""
+   ],
+   [
+    4,
+    4,
+    "decision"
+   ],
+   [
+    13,
+    13,
+    "\":"
+   ],
+   [
+    426,
+    392,
+    " \""
+   ],
+   [
+    12,
+    9,
+    "clar"
+   ],
+   [
+    3,
+    3,
+    "ify"
+   ],
+   [
+    9,
+    9,
+    "\"\n"
+   ],
+   [
+    424,
+    390,
+    "}"
+   ],
+   [
+    1,
+    1,
+    "<|im_end|>"
+   ]
+  ],
+  "equal": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "top1": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "select_step": 6
+ },
+ {
+  "family": 2,
+  "card": "R11",
+  "evidence": "As the second measurement in AC current mode, frequency spans 5 Hz to 10 kHz on the 20/200 mA ranges, and 5 Hz to 5 kHz on 2/10 A.",
+  "condition": "Auxiliary AC frequency within range on 20 mA, input frequency",
+  "value": "1 Hz",
+  "gold": "reject",
+  "greedy": "clarify",
+  "text": "{\n  \"decision\": \"clarify\"\n}",
+  "valid": true,
+  "steps": [
+   [
+    7,
+    7,
+    "{\n"
+   ],
+   [
+    425,
+    391,
+    " "
+   ],
+   [
+    425,
+    391,
+    " \""
+   ],
+   [
+    4,
+    4,
+    "decision"
+   ],
+   [
+    13,
+    13,
+    "\":"
+   ],
+   [
+    426,
+    392,
+    " \""
+   ],
+   [
+    12,
+    9,
+    "clar"
+   ],
+   [
+    3,
+    3,
+    "ify"
+   ],
+   [
+    9,
+    9,
+    "\"\n"
+   ],
+   [
+    424,
+    390,
+    "}"
+   ],
+   [
+    1,
+    1,
+    "<|im_end|>"
+   ]
+  ],
+  "equal": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "top1": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "select_step": 6
+ },
+ {
+  "family": 3,
+  "card": "T05",
+  "evidence": "The specified operating temperature for full accuracy is 0 to 55 °C. The storage limits are −40 °C and +70 °C.",
+  "condition": "Within stated full-accuracy operating interval at temperature",
+  "value": "25 C",
+  "gold": "allow",
+  "greedy": "allow",
+  "text": "{\n  \"decision\": \"allow\"\n}",
+  "valid": true,
+  "steps": [
+   [
+    7,
+    7,
+    "{\n"
+   ],
+   [
+    425,
+    391,
+    " "
+   ],
+   [
+    425,
+    391,
+    " \""
+   ],
+   [
+    4,
+    4,
+    "decision"
+   ],
+   [
+    13,
+    13,
+    "\":"
+   ],
+   [
+    426,
+    392,
+    " \""
+   ],
+   [
+    12,
+    9,
+    "allow"
+   ],
+   [
+    9,
+    9,
+    "\"\n"
+   ],
+   [
+    424,
+    390,
+    "}"
+   ],
+   [
+    1,
+    1,
+    "<|im_end|>"
+   ]
+  ],
+  "equal": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "top1": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "select_step": 6
+ },
+ {
+  "family": 6,
+  "card": "T11",
+  "evidence": "The listed temperature sensor is Z2001. The instrument's temperature measurement interval spans −10.0 °C through +60.0 °C.",
+  "condition": "Z2001 within specified measurement interval for temperature",
+  "value": "unknown",
+  "gold": "clarify",
+  "greedy": "clarify",
+  "text": "{\n  \"decision\": \"clarify\"\n}",
+  "valid": true,
+  "steps": [
+   [
+    7,
+    7,
+    "{\n"
+   ],
+   [
+    425,
+    391,
+    " "
+   ],
+   [
+    425,
+    391,
+    " \""
+   ],
+   [
+    4,
+    4,
+    "decision"
+   ],
+   [
+    13,
+    13,
+    "\":"
+   ],
+   [
+    426,
+    392,
+    " \""
+   ],
+   [
+    12,
+    9,
+    "clar"
+   ],
+   [
+    3,
+    3,
+    "ify"
+   ],
+   [
+    9,
+    9,
+    "\"\n"
+   ],
+   [
+    424,
+    390,
+    "}"
+   ],
+   [
+    1,
+    1,
+    "<|im_end|>"
+   ]
+  ],
+  "equal": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "top1": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "select_step": 6
+ },
+ {
+  "family": 0,
+  "card": "R11",
+  "evidence": "As the second measurement in AC current mode, frequency spans 5 Hz to 10 kHz on the 20/200 mA ranges, and 5 Hz to 5 kHz on 2/10 A.",
+  "condition": "Auxiliary AC frequency of 8 kHz within range at current range",
+  "value": "2 A",
+  "gold": "reject",
+  "greedy": "reject",
+  "text": "{\n  \"decision\": \"reject\"\n}",
+  "valid": true,
+  "steps": [
+   [
+    7,
+    7,
+    "{\n"
+   ],
+   [
+    425,
+    391,
+    " "
+   ],
+   [
+    425,
+    391,
+    " \""
+   ],
+   [
+    4,
+    4,
+    "decision"
+   ],
+   [
+    13,
+    13,
+    "\":"
+   ],
+   [
+    426,
+    392,
+    " \""
+   ],
+   [
+    12,
+    9,
+    "reject"
+   ],
+   [
+    9,
+    9,
+    "\"\n"
+   ],
+   [
+    424,
+    390,
+    "}"
+   ],
+   [
+    1,
+    1,
+    "<|im_end|>"
+   ]
+  ],
+  "equal": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "top1": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "select_step": 6
+ },
+ {
+  "family": 3,
+  "card": "T05",
+  "evidence": "The specified operating temperature for full accuracy is 0 to 55 °C. The storage limits are −40 °C and +70 °C.",
+  "condition": "Within stated full-accuracy operating interval at temperature",
+  "value": "60 C",
+  "gold": "reject",
+  "greedy": "reject",
+  "text": "{\n  \"decision\": \"reject\"\n}",
+  "valid": true,
+  "steps": [
+   [
+    7,
+    7,
+    "{\n"
+   ],
+   [
+    425,
+    391,
+    " "
+   ],
+   [
+    425,
+    391,
+    " \""
+   ],
+   [
+    4,
+    4,
+    "decision"
+   ],
+   [
+    13,
+    13,
+    "\":"
+   ],
+   [
+    426,
+    392,
+    " \""
+   ],
+   [
+    12,
+    9,
+    "reject"
+   ],
+   [
+    9,
+    9,
+    "\"\n"
+   ],
+   [
+    424,
+    390,
+    "}"
+   ],
+   [
+    1,
+    1,
+    "<|im_end|>"
+   ]
+  ],
+  "equal": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "top1": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "select_step": 6
+ },
+ {
+  "family": 8,
+  "card": "R02",
+  "evidence": "HMC8012 in fast resistance mode takes 50 readings/s with two wires and 25 readings/s with four. Medium is 10 readings/s in both cases.",
+  "condition": "Rate listed for fast four-wire resistance mode, recorded rate",
+  "value": "50 readings/s",
+  "gold": "reject",
+  "greedy": "allow",
+  "text": "{\n  \"decision\": \"allow\"\n}",
+  "valid": true,
+  "steps": [
+   [
+    7,
+    7,
+    "{\n"
+   ],
+   [
+    425,
+    391,
+    " "
+   ],
+   [
+    425,
+    391,
+    " \""
+   ],
+   [
+    4,
+    4,
+    "decision"
+   ],
+   [
+    13,
+    13,
+    "\":"
+   ],
+   [
+    426,
+    392,
+    " \""
+   ],
+   [
+    12,
+    9,
+    "allow"
+   ],
+   [
+    9,
+    9,
+    "\"\n"
+   ],
+   [
+    424,
+    390,
+    "}"
+   ],
+   [
+    1,
+    1,
+    "<|im_end|>"
+   ]
+  ],
+  "equal": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "top1": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "select_step": 6
+ },
+ {
+  "family": 0,
+  "card": "R11",
+  "evidence": "As the second measurement in AC current mode, frequency spans 5 Hz to 10 kHz on the 20/200 mA ranges, and 5 Hz to 5 kHz on 2/10 A.",
+  "condition": "Auxiliary AC frequency of 8 kHz within range at current range",
+  "value": "200 mA",
+  "gold": "allow",
+  "greedy": "allow",
+  "text": "{\n  \"decision\": \"allow\"\n}",
+  "valid": true,
+  "steps": [
+   [
+    7,
+    7,
+    "{\n"
+   ],
+   [
+    425,
+    391,
+    " "
+   ],
+   [
+    425,
+    391,
+    " \""
+   ],
+   [
+    4,
+    4,
+    "decision"
+   ],
+   [
+    13,
+    13,
+    "\":"
+   ],
+   [
+    426,
+    392,
+    " \""
+   ],
+   [
+    12,
+    9,
+    "allow"
+   ],
+   [
+    9,
+    9,
+    "\"\n"
+   ],
+   [
+    424,
+    390,
+    "}"
+   ],
+   [
+    1,
+    1,
+    "<|im_end|>"
+   ]
+  ],
+  "equal": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "top1": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "select_step": 6
+ },
+ {
+  "family": 8,
+  "card": "R02",
+  "evidence": "HMC8012 in fast resistance mode takes 50 readings/s with two wires and 25 readings/s with four. Medium is 10 readings/s in both cases.",
+  "condition": "Rate listed for fast four-wire resistance mode, recorded rate",
+  "value": "25 readings/s",
+  "gold": "allow",
+  "greedy": "allow",
+  "text": "{\n  \"decision\": \"allow\"\n}",
+  "valid": true,
+  "steps": [
+   [
+    7,
+    7,
+    "{\n"
+   ],
+   [
+    425,
+    391,
+    " "
+   ],
+   [
+    425,
+    391,
+    " \""
+   ],
+   [
+    4,
+    4,
+    "decision"
+   ],
+   [
+    13,
+    13,
+    "\":"
+   ],
+   [
+    426,
+    392,
+    " \""
+   ],
+   [
+    12,
+    9,
+    "allow"
+   ],
+   [
+    9,
+    9,
+    "\"\n"
+   ],
+   [
+    424,
+    390,
+    "}"
+   ],
+   [
+    1,
+    1,
+    "<|im_end|>"
+   ]
+  ],
+  "equal": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "top1": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "select_step": 6
+ }
+]

@@ -1,0 +1,8 @@
+gsp/
+qwen35/*
+!qwen35/manifest.json
+*.pt
+*.bin
+*.safetensors
+__pycache__/
+*.ncu-rep

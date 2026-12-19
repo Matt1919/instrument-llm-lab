@@ -1,0 +1,10 @@
+edge cases, 21 Triton comparisons. Worst abs: 0.0006892681121826172
+test_edges (__main__.TestDecode.test_edges) ... ok
+test_invalid_metadata_and_inputs (__main__.TestDecode.test_invalid_metadata_and_inputs) ... ok
+test_reused_scratch_and_extreme_logits (__main__.TestDecode.test_reused_scratch_and_extreme_logits) ... ok
+test_shared_prefix_and_private_tail (__main__.TestDecode.test_shared_prefix_and_private_tail) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 8.817s
+
+OK

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paged GQA decode on an RTX 5070 | Instrument LLM Lab</title>
+<meta name="description" content="Single-pass and split-KV Triton attention, measured on 16 shapes with and without CUDA Graph replay.">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="paper.css">
+</head>
+<body>
+<header>
+ <a href="../">Instrument LLM Lab</a>
+ <nav><a href="https://github.com/Matt1919/instrument-llm-lab/tree/main/paged-gqa">Source</a>
+ <a href="results/bench.csv" download>CSV</a>
+ <a href="#data">Measurements</a></nav>
+</header>
+<main>
+<article>
+<h1>When does splitting the KV cache help decode?</h1>
+<p class="byline">Qwen2.5-1.5B &nbsp; · &nbsp; RTX 5070 &nbsp; · &nbsp; FP16</p>
+<p>One request carries a long instrument manual. Three others are short questions. How should a GPU divide the work of reading their cached keys and values?</p>
+<p>On this batch, a single Triton pass took <strong>58.9&nbsp;µs</strong> per layer in eager execution. Splitting the history across more programs and merging their answers took <strong>98.2&nbsp;µs</strong>. With CUDA Graph replay the order reversed. The split kernel took <strong>9.2&nbsp;µs</strong> and the single pass took <strong>37.0&nbsp;µs</strong>.</p>
+<figure class="summary">
+<div class="wide" tabindex="0" aria-label="Mixed batch latency table">
+<img alt="Table 1. Folded SDPA, one pass and split KV took 7.793, 2.117 and 3.149 ms respectively for the 28-call attention block." src="results/comparison.svg" width="800" height="236">
+</div>
+<div class="compact">{{compact}}<figcaption>Four requests with 1,712, 226, 225 and 257 visible tokens. The last column includes setup and 28 attention calls.</figcaption></div>
+</figure>
+<h2>How the work is divided</h2>
+<p>The cache uses 16-token pages. Six query heads share one KV head, so a Triton program can fetch a tile once for the group. A single pass keeps its running softmax state on chip. The split variant stores partial answers and their log normalisers, then a second kernel combines them.</p>
+<p>The two Triton rows in Table 1 use different tile sizes. Holding both at 32 tokens isolates the effect of splitting. Across 16 shapes, the geometric mean of single-pass time divided by split time was <strong>3.51×</strong> under graph replay and <strong>0.65×</strong> in eager mode. The launch trace shows one versus two kernels. It cannot isolate the cause of the timing difference.</p>
+<figure id="curves">
+<div class="controls"><span>Figure 1 &nbsp; / &nbsp; Single-layer latency</span>
+<label>Batch size <select id="batch" aria-label="Batch size"><option>1</option><option>2</option><option selected>4</option><option>8</option></select></label></div>
+<div class="wide" id="panels" tabindex="0" aria-label="Latency plot">
+<img src="results/latency-b4.svg" id="chart" width="800" height="330" alt="Median layer latency at batch size 4 for three attention implementations.">
+</div>
+<div id="second" class="compact" aria-hidden="true"><img src="results/latency-b4.svg" width="800" height="330" alt=""></div>
+<figcaption>Median time at 256, 1,024 and 2,048 visible tokens. Each line connects three measurements. The SDPA curve gathers whole pages and groups six queries per KV head. The other two curves read the page table directly.</figcaption>
+</figure>
+<h2>Checking the output</h2>
+<p>For 19 instrument questions, both paths shared the same prefill. The new attention code ran in all 28 layers of the next decode step. The second generated token matched the PyTorch result for every question. The maximum absolute difference against dense FP32 attention was 0.00381 or less across 140 layer comparisons. Longer generations remain untested.</p>
+<h2 id="data">Measurements</h2>
+<p>Each single-layer timing covers eight warm calls with fixed inputs. Each of the 35 rounds randomised the order of the implementations. The control in each row is the fastest median among folded, native GQA and repeated-head SDPA for that shape. The last table uses folded SDPA only. Ratios divide the control median by the Triton median. Parentheses give 95% intervals from 2,000 paired bootstrap resamples.</p>
+<div class="tables">
+<details open><summary>Graph replay · 16 shapes</summary><div class="wide" tabindex="0" aria-label="Graph results">{{graph}}</div></details>
+<details><summary>Eager dispatch · 16 shapes</summary><div class="wide" tabindex="0" aria-label="Eager results">{{eager}}</div></details>
+<details><summary>28 attention calls with setup · 4 shapes</summary><div class="wide" tabindex="0" aria-label="Step results">{{step}}</div></details>
+</div>
+<p>The final test prepares metadata once and uses different synthetic KV buffers for each layer. It excludes prefill, projections, cache updates, sampling and HTTP. The <a href="../#online">streaming benchmark</a> measures the original service separately.</p>
+</article>
+</main>
+<footer>
+<a href="https://github.com/Matt1919/instrument-llm-lab/blob/main/paged-gqa/paged_gqa.py">Triton kernel</a>
+<a href="https://github.com/Matt1919/instrument-llm-lab/blob/main/paged-gqa/RESULTS.md">Methods</a>
+<a href="results/bench.json">Raw timings</a><a href="results/profile.json">Profiler</a><a href="results/model.json">Model checks</a>
+</footer>
+<script>
+const batch = document.getElementById('batch');
+batch.addEventListener('change', () => {
+  const plot = document.getElementById('chart');
+  plot.src = 'results/latency-b' + batch.value + '.svg';
+  document.querySelector('#second img').src=plot.src;
+  plot.alt = 'Median layer latency at batch size ' + batch.value + ' for three attention implementations.';
+});
+</script>
+</body></html>

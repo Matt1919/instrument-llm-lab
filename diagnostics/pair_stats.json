@@ -1,0 +1,206 @@
+{
+  "q25": [
+    {
+      "case": "enum_record",
+      "n_steps": 13,
+      "n_pairs": 30,
+      "gpu": [
+        1.00196,
+        0.99146,
+        1.03798
+      ],
+      "gpu_wins": 16,
+      "gpu_dense_adaptive_ms": [
+        27.4421,
+        26.9424
+      ],
+      "wall": [
+        1.00235,
+        0.99176,
+        1.03847
+      ],
+      "wall_wins": 16,
+      "wall_dense_adaptive_ms": [
+        27.6597,
+        27.1378
+      ]
+    },
+    {
+      "case": "tool_call",
+      "n_steps": 22,
+      "n_pairs": 30,
+      "gpu": [
+        1.04868,
+        1.00803,
+        1.07046
+      ],
+      "gpu_wins": 23,
+      "gpu_dense_adaptive_ms": [
+        27.491,
+        26.4622
+      ],
+      "wall": [
+        1.04882,
+        1.00867,
+        1.07067
+      ],
+      "wall_wins": 23,
+      "wall_dense_adaptive_ms": [
+        27.7214,
+        26.678
+      ]
+    },
+    {
+      "case": "nested_array",
+      "n_steps": 20,
+      "n_pairs": 30,
+      "gpu": [
+        1.0344,
+        1.02081,
+        1.04515
+      ],
+      "gpu_wins": 21,
+      "gpu_dense_adaptive_ms": [
+        28.3291,
+        27.5128
+      ],
+      "wall": [
+        1.03516,
+        1.02094,
+        1.04548
+      ],
+      "wall_wins": 21,
+      "wall_dense_adaptive_ms": [
+        28.5479,
+        27.7223
+      ]
+    },
+    {
+      "case": "free_string",
+      "n_steps": 16,
+      "n_pairs": 30,
+      "gpu": [
+        1.01343,
+        0.98444,
+        1.01597
+      ],
+      "gpu_wins": 19,
+      "gpu_dense_adaptive_ms": [
+        27.38,
+        27.6006
+      ],
+      "wall": [
+        1.01321,
+        0.9837,
+        1.01514
+      ],
+      "wall_wins": 19,
+      "wall_dense_adaptive_ms": [
+        27.6383,
+        27.8621
+      ]
+    }
+  ],
+  "q35": [
+    {
+      "case": "enum_record",
+      "n_steps": 13,
+      "n_pairs": 30,
+      "gpu": [
+        1.03056,
+        1.00472,
+        1.056
+      ],
+      "gpu_wins": 23,
+      "gpu_dense_adaptive_ms": [
+        33.8884,
+        33.249
+      ],
+      "wall": [
+        1.03021,
+        1.00561,
+        1.05609
+      ],
+      "wall_wins": 22,
+      "wall_dense_adaptive_ms": [
+        34.1146,
+        33.4607
+      ]
+    },
+    {
+      "case": "tool_call",
+      "n_steps": 22,
+      "n_pairs": 30,
+      "gpu": [
+        1.04405,
+        1.03216,
+        1.06817
+      ],
+      "gpu_wins": 28,
+      "gpu_dense_adaptive_ms": [
+        34.703,
+        33.0513
+      ],
+      "wall": [
+        1.04507,
+        1.03242,
+        1.06876
+      ],
+      "wall_wins": 29,
+      "wall_dense_adaptive_ms": [
+        34.9574,
+        33.249
+      ]
+    },
+    {
+      "case": "nested_array",
+      "n_steps": 20,
+      "n_pairs": 30,
+      "gpu": [
+        1.04152,
+        1.01245,
+        1.05493
+      ],
+      "gpu_wins": 23,
+      "gpu_dense_adaptive_ms": [
+        33.6291,
+        32.5492
+      ],
+      "wall": [
+        1.04293,
+        1.01293,
+        1.05574
+      ],
+      "wall_wins": 23,
+      "wall_dense_adaptive_ms": [
+        33.87,
+        32.7525
+      ]
+    },
+    {
+      "case": "free_string",
+      "n_steps": 16,
+      "n_pairs": 30,
+      "gpu": [
+        1.0041,
+        0.99281,
+        1.02228
+      ],
+      "gpu_wins": 18,
+      "gpu_dense_adaptive_ms": [
+        34.5498,
+        34.6273
+      ],
+      "wall": [
+        1.00509,
+        0.9933,
+        1.022
+      ],
+      "wall_wins": 18,
+      "wall_dense_adaptive_ms": [
+        34.8166,
+        34.9056
+      ]
+    }
+  ]
+}

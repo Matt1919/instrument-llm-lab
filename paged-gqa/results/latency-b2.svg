@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="330" viewBox="0 0 800 330" role="img">
+<title>Median latency for batch 2. All curves use paged KV inputs.</title>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Times New Roman, Liberation Serif, Times, serif" font-size="16" fill="#152632">
+<path d="M91.00 20.00L125.00 20.00" fill="none" stroke="#37495a" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="108" cy="20" r="4.3" fill="#37495a" stroke="white" stroke-width="0.8"/>
+<text x="134" y="25" text-anchor="start" font-size="16" font-weight="400" fill="#152632">Page gather + folded SDPA</text>
+<path d="M354.00 20.00L388.00 20.00" fill="none" stroke="#b05527" stroke-width="2" stroke-dasharray="8 3 2 3"/>
+<rect x="367" y="16" width="8" height="8" fill="#b05527" stroke="white" stroke-width="0.8"/>
+<text x="397" y="25" text-anchor="start" font-size="16" font-weight="400" fill="#152632">One pass · 64</text>
+<path d="M555.00 20.00L589.00 20.00" fill="none" stroke="#00756e" stroke-width="2" stroke-dasharray="none"/>
+<path d="M572 14.5l5.7 9.5h-11.4Z" fill="#00756e" stroke="white" stroke-width="0.8"/>
+<text x="598" y="25" text-anchor="start" font-size="16" font-weight="400" fill="#152632">Split KV · 32</text>
+<text x="208" y="58" text-anchor="middle" font-size="18" font-weight="700" fill="#152632">(a) CUDA Graph replay</text>
+<text x="50" y="61" text-anchor="end" font-size="15" font-weight="400" fill="#152632">µs</text>
+<path d="M54.00 257.00L370.00 257.00" fill="none" stroke="#d1d8dc" stroke-width="0.8" stroke-dasharray="none"/>
+<text x="50" y="262.0" text-anchor="end" font-size="15" font-weight="400" fill="#152632">4</text>
+<path d="M54.00 227.67L370.00 227.67" fill="none" stroke="#d1d8dc" stroke-width="0.8" stroke-dasharray="none"/>
+<text x="50" y="232.66666666666666" text-anchor="end" font-size="15" font-weight="400" fill="#152632">8</text>
+<path d="M54.00 198.33L370.00 198.33" fill="none" stroke="#d1d8dc" stroke-width="0.8" stroke-dasharray="none"/>
+<text x="50" y="203.33333333333334" text-anchor="end" font-size="15" font-weight="400" fill="#152632">16</text>
+<path d="M54.00 169.00L370.00 169.00" fill="none" stroke="#d1d8dc" stroke-width="0.8" stroke-dasharray="none"/>
+<text x="50" y="174.0" text-anchor="end" font-size="15" font-weight="400" fill="#152632">32</text>
+<path d="M54.00 139.67L370.00 139.67" fill="none" stroke="#d1d8dc" stroke-width="0.8" stroke-dasharray="none"/>
+<text x="50" y="144.66666666666669" text-anchor="end" font-size="15" font-weight="400" fill="#152632">64</text>
+<path d="M54.00 110.33L370.00 110.33" fill="none" stroke="#d1d8dc" stroke-width="0.8" stroke-dasharray="none"/>
+<text x="50" y="115.33333333333334" text-anchor="end" font-size="15" font-weight="400" fill="#152632">128</text>
+<path d="M54.00 81.00L370.00 81.00" fill="none" stroke="#d1d8dc" stroke-width="0.8" stroke-dasharray="none"/>
+<text x="50" y="86.0" text-anchor="end" font-size="15" font-weight="400" fill="#152632">256</text>
+<path d="M58.00 81.00L58.00 257.00" fill="none" stroke="#1d2b36" stroke-width="1" stroke-dasharray="none"/>
+<path d="M58.00 257.00L370.00 257.00" fill="none" stroke="#1d2b36" stroke-width="1" stroke-dasharray="none"/>
+<path d="M68.00 257.00L68.00 262.00" fill="none" stroke="#1d2b36" stroke-width="1" stroke-dasharray="none"/>
+<text x="68.0" y="280" text-anchor="middle" font-size="16" font-weight="400" fill="#152632">256</text>
+<path d="M192.29 257.00L192.29 262.00" fill="none" stroke="#1d2b36" stroke-width="1" stroke-dasharray="none"/>
+<text x="192.28571428571428" y="280" text-anchor="middle" font-size="16" font-weight="400" fill="#152632">1024</text>
+<path d="M358.00 257.00L358.00 262.00" fill="none" stroke="#1d2b36" stroke-width="1" stroke-dasharray="none"/>
+<text x="358.0" y="280" text-anchor="middle" font-size="16" font-weight="400" fill="#152632">2048</text>
+<path d="M68.00 184.31L192.29 136.87" fill="none" stroke="#37495a" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M192.29 136.87L358.00 109.10" fill="none" stroke="#37495a" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="68.0" cy="184.30627243378444" r="4.3" fill="#37495a" stroke="white" stroke-width="0.8"/>
+<circle cx="192.28571428571428" cy="136.87268670077526" r="4.3" fill="#37495a" stroke="white" stroke-width="0.8"/>
+<circle cx="358.0" cy="109.09527423645977" r="4.3" fill="#37495a" stroke="white" stroke-width="0.8"/>
+<path d="M68.00 226.99L192.29 183.12" fill="none" stroke="#b05527" stroke-width="2" stroke-dasharray="8 3 2 3"/>
+<path d="M192.29 183.12L358.00 155.58" fill="none" stroke="#b05527" stroke-width="2" stroke-dasharray="8 3 2 3"/>
+<rect x="64.0" y="222.99492153810434" width="8" height="8" fill="#b05527" stroke="white" stroke-width="0.8"/>
+<rect x="188.28571428571428" y="179.1229692565227" width="8" height="8" fill="#b05527" stroke="white" stroke-width="0.8"/>
+<rect x="354.0" y="151.58108637030915" width="8" height="8" fill="#b05527" stroke="white" stroke-width="0.8"/>
+<path d="M68.00 245.12L192.29 234.37" fill="none" stroke="#00756e" stroke-width="2" stroke-dasharray="none"/>
+<path d="M192.29 234.37L358.00 225.58" fill="none" stroke="#00756e" stroke-width="2" stroke-dasharray="none"/>
+<path d="M68.0 239.6228417504095l5.7 9.5h-11.4Z" fill="#00756e" stroke="white" stroke-width="0.8"/>
+<path d="M192.28571428571428 228.87041695460758l5.7 9.5h-11.4Z" fill="#00756e" stroke="white" stroke-width="0.8"/>
+<path d="M358.0 220.0817659143452l5.7 9.5h-11.4Z" fill="#00756e" stroke="white" stroke-width="0.8"/>
+<text x="601" y="58" text-anchor="middle" font-size="18" font-weight="700" fill="#152632">(b) Eager dispatch</text>
+<text x="443" y="61" text-anchor="end" font-size="15" font-weight="400" fill="#152632">µs</text>
+<path d="M447.00 257.00L763.00 257.00" fill="none" stroke="#d1d8dc" stroke-width="0.8" stroke-dasharray="none"/>
+<text x="443" y="262.0" text-anchor="end" font-size="15" font-weight="400" fill="#152632">4</text>
+<path d="M447.00 227.67L763.00 227.67" fill="none" stroke="#d1d8dc" stroke-width="0.8" stroke-dasharray="none"/>
+<text x="443" y="232.66666666666666" text-anchor="end" font-size="15" font-weight="400" fill="#152632">8</text>
+<path d="M447.00 198.33L763.00 198.33" fill="none" stroke="#d1d8dc" stroke-width="0.8" stroke-dasharray="none"/>
+<text x="443" y="203.33333333333334" text-anchor="end" font-size="15" font-weight="400" fill="#152632">16</text>
+<path d="M447.00 169.00L763.00 169.00" fill="none" stroke="#d1d8dc" stroke-width="0.8" stroke-dasharray="none"/>
+<text x="443" y="174.0" text-anchor="end" font-size="15" font-weight="400" fill="#152632">32</text>
+<path d="M447.00 139.67L763.00 139.67" fill="none" stroke="#d1d8dc" stroke-width="0.8" stroke-dasharray="none"/>
+<text x="443" y="144.66666666666669" text-anchor="end" font-size="15" font-weight="400" fill="#152632">64</text>
+<path d="M447.00 110.33L763.00 110.33" fill="none" stroke="#d1d8dc" stroke-width="0.8" stroke-dasharray="none"/>
+<text x="443" y="115.33333333333334" text-anchor="end" font-size="15" font-weight="400" fill="#152632">128</text>
+<path d="M447.00 81.00L763.00 81.00" fill="none" stroke="#d1d8dc" stroke-width="0.8" stroke-dasharray="none"/>
+<text x="443" y="86.0" text-anchor="end" font-size="15" font-weight="400" fill="#152632">256</text>
+<path d="M451.00 81.00L451.00 257.00" fill="none" stroke="#1d2b36" stroke-width="1" stroke-dasharray="none"/>
+<path d="M451.00 257.00L763.00 257.00" fill="none" stroke="#1d2b36" stroke-width="1" stroke-dasharray="none"/>
+<path d="M461.00 257.00L461.00 262.00" fill="none" stroke="#1d2b36" stroke-width="1" stroke-dasharray="none"/>
+<text x="461.0" y="280" text-anchor="middle" font-size="16" font-weight="400" fill="#152632">256</text>
+<path d="M585.29 257.00L585.29 262.00" fill="none" stroke="#1d2b36" stroke-width="1" stroke-dasharray="none"/>
+<text x="585.2857142857143" y="280" text-anchor="middle" font-size="16" font-weight="400" fill="#152632">1024</text>
+<path d="M751.00 257.00L751.00 262.00" fill="none" stroke="#1d2b36" stroke-width="1" stroke-dasharray="none"/>
+<text x="751.0" y="280" text-anchor="middle" font-size="16" font-weight="400" fill="#152632">2048</text>
+<path d="M461.00 96.11L585.29 115.49" fill="none" stroke="#37495a" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M585.29 115.49L751.00 95.35" fill="none" stroke="#37495a" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="461.0" cy="96.10926305061574" r="4.3" fill="#37495a" stroke="white" stroke-width="0.8"/>
+<circle cx="585.2857142857143" cy="115.49438714588351" r="4.3" fill="#37495a" stroke="white" stroke-width="0.8"/>
+<circle cx="751.0" cy="95.3525420814012" r="4.3" fill="#37495a" stroke="white" stroke-width="0.8"/>
+<path d="M461.00 150.43L585.29 146.24" fill="none" stroke="#b05527" stroke-width="2" stroke-dasharray="8 3 2 3"/>
+<path d="M585.29 146.24L751.00 139.90" fill="none" stroke="#b05527" stroke-width="2" stroke-dasharray="8 3 2 3"/>
+<rect x="457.0" y="146.43299366931643" width="8" height="8" fill="#b05527" stroke="white" stroke-width="0.8"/>
+<rect x="581.2857142857143" y="142.24046143167607" width="8" height="8" fill="#b05527" stroke="white" stroke-width="0.8"/>
+<rect x="747.0" y="135.90272355107464" width="8" height="8" fill="#b05527" stroke="white" stroke-width="0.8"/>
+<path d="M461.00 122.21L585.29 130.82" fill="none" stroke="#00756e" stroke-width="2" stroke-dasharray="none"/>
+<path d="M585.29 130.82L751.00 120.67" fill="none" stroke="#00756e" stroke-width="2" stroke-dasharray="none"/>
+<path d="M461.0 116.70556170023087l5.7 9.5h-11.4Z" fill="#00756e" stroke="white" stroke-width="0.8"/>
+<path d="M585.2857142857143 125.31794975736955l5.7 9.5h-11.4Z" fill="#00756e" stroke="white" stroke-width="0.8"/>
+<path d="M751.0 115.17370856199594l5.7 9.5h-11.4Z" fill="#00756e" stroke="white" stroke-width="0.8"/>
+<text x="400" y="313" text-anchor="middle" font-size="16" font-weight="400" fill="#152632">Visible tokens per request  ·  batch size 2  ·  log₂ latency scale</text>
+</g></svg>

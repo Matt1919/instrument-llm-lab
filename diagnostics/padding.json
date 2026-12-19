@@ -1,0 +1,402 @@
+[
+ {
+  "seed": 211,
+  "rep": 0,
+  "keys": [
+   "R07",
+   "T08",
+   "T01",
+   "T12-manual"
+  ],
+  "lengths": [
+   225,
+   224,
+   256,
+   1711
+  ],
+  "slots_mixed": 6844,
+  "slots_grouped": 2479,
+  "mixed": {
+   "prefill": 501.8203,
+   "complete": 1063.8719,
+   "counts": [
+    12,
+    12,
+    12,
+    2
+   ],
+   "verified": 4
+  },
+  "grouped": {
+   "prefill": 169.8257,
+   "complete": 839.8993,
+   "counts": [
+    12,
+    12,
+    12,
+    2
+   ],
+   "verified": 4
+  }
+ },
+ {
+  "seed": 211,
+  "rep": 1,
+  "keys": [
+   "R07",
+   "T08",
+   "T01",
+   "T12-manual"
+  ],
+  "lengths": [
+   225,
+   224,
+   256,
+   1711
+  ],
+  "slots_mixed": 6844,
+  "slots_grouped": 2479,
+  "grouped": {
+   "prefill": 188.5473,
+   "complete": 737.6076,
+   "counts": [
+    12,
+    12,
+    12,
+    2
+   ],
+   "verified": 4
+  },
+  "mixed": {
+   "prefill": 480.3131,
+   "complete": 1028.5663,
+   "counts": [
+    12,
+    12,
+    12,
+    2
+   ],
+   "verified": 4
+  }
+ },
+ {
+  "seed": 212,
+  "rep": 0,
+  "keys": [
+   "R01",
+   "T02",
+   "R07",
+   "R08-manual"
+  ],
+  "lengths": [
+   235,
+   240,
+   225,
+   1720
+  ],
+  "slots_mixed": 6880,
+  "slots_grouped": 2440,
+  "grouped": {
+   "prefill": 188.9721,
+   "complete": 845.1002,
+   "counts": [
+    12,
+    12,
+    12,
+    12
+   ],
+   "verified": 4
+  },
+  "mixed": {
+   "prefill": 508.5375,
+   "complete": 1051.8762,
+   "counts": [
+    12,
+    12,
+    12,
+    12
+   ],
+   "verified": 4
+  }
+ },
+ {
+  "seed": 212,
+  "rep": 1,
+  "keys": [
+   "R01",
+   "T02",
+   "R07",
+   "R08-manual"
+  ],
+  "lengths": [
+   235,
+   240,
+   225,
+   1720
+  ],
+  "slots_mixed": 6880,
+  "slots_grouped": 2440,
+  "mixed": {
+   "prefill": 513.3183,
+   "complete": 1047.988,
+   "counts": [
+    12,
+    12,
+    12,
+    12
+   ],
+   "verified": 4
+  },
+  "grouped": {
+   "prefill": 186.552,
+   "complete": 791.6749,
+   "counts": [
+    12,
+    12,
+    12,
+    12
+   ],
+   "verified": 4
+  }
+ },
+ {
+  "seed": 213,
+  "rep": 0,
+  "keys": [
+   "T05",
+   "T08",
+   "T10",
+   "R02-manual"
+  ],
+  "lengths": [
+   254,
+   224,
+   273,
+   1720
+  ],
+  "slots_mixed": 6880,
+  "slots_grouped": 2539,
+  "mixed": {
+   "prefill": 510.6545,
+   "complete": 1048.4694,
+   "counts": [
+    12,
+    12,
+    12,
+    12
+   ],
+   "verified": 4
+  },
+  "grouped": {
+   "prefill": 185.9932,
+   "complete": 661.5407,
+   "counts": [
+    12,
+    12,
+    12,
+    12
+   ],
+   "verified": 4
+  }
+ },
+ {
+  "seed": 213,
+  "rep": 1,
+  "keys": [
+   "T05",
+   "T08",
+   "T10",
+   "R02-manual"
+  ],
+  "lengths": [
+   254,
+   224,
+   273,
+   1720
+  ],
+  "slots_mixed": 6880,
+  "slots_grouped": 2539,
+  "grouped": {
+   "prefill": 184.7847,
+   "complete": 757.6473,
+   "counts": [
+    12,
+    12,
+    12,
+    12
+   ],
+   "verified": 4
+  },
+  "mixed": {
+   "prefill": 509.2786,
+   "complete": 1245.8371,
+   "counts": [
+    12,
+    12,
+    12,
+    12
+   ],
+   "verified": 4
+  }
+ },
+ {
+  "seed": 214,
+  "rep": 0,
+  "keys": [
+   "R05",
+   "R02",
+   "T10",
+   "T12-manual"
+  ],
+  "lengths": [
+   241,
+   256,
+   273,
+   1711
+  ],
+  "slots_mixed": 6844,
+  "slots_grouped": 2530,
+  "grouped": {
+   "prefill": 184.0126,
+   "complete": 698.3793,
+   "counts": [
+    12,
+    12,
+    12,
+    2
+   ],
+   "verified": 4
+  },
+  "mixed": {
+   "prefill": 514.7128,
+   "complete": 1184.5531,
+   "counts": [
+    12,
+    12,
+    12,
+    2
+   ],
+   "verified": 4
+  }
+ },
+ {
+  "seed": 214,
+  "rep": 1,
+  "keys": [
+   "R05",
+   "R02",
+   "T10",
+   "T12-manual"
+  ],
+  "lengths": [
+   241,
+   256,
+   273,
+   1711
+  ],
+  "slots_mixed": 6844,
+  "slots_grouped": 2530,
+  "mixed": {
+   "prefill": 515.5959,
+   "complete": 1186.1776,
+   "counts": [
+    12,
+    12,
+    12,
+    2
+   ],
+   "verified": 4
+  },
+  "grouped": {
+   "prefill": 186.1609,
+   "complete": 631.8969,
+   "counts": [
+    12,
+    12,
+    12,
+    2
+   ],
+   "verified": 4
+  }
+ },
+ {
+  "seed": 215,
+  "rep": 0,
+  "keys": [
+   "T02",
+   "T11",
+   "T04",
+   "R09-manual"
+  ],
+  "lengths": [
+   240,
+   224,
+   264,
+   1721
+  ],
+  "slots_mixed": 6884,
+  "slots_grouped": 2513,
+  "mixed": {
+   "prefill": 527.9588,
+   "complete": 1166.8112,
+   "counts": [
+    12,
+    12,
+    12,
+    12
+   ],
+   "verified": 4
+  },
+  "grouped": {
+   "prefill": 188.9588,
+   "complete": 818.4004,
+   "counts": [
+    12,
+    12,
+    12,
+    12
+   ],
+   "verified": 4
+  }
+ },
+ {
+  "seed": 215,
+  "rep": 1,
+  "keys": [
+   "T02",
+   "T11",
+   "T04",
+   "R09-manual"
+  ],
+  "lengths": [
+   240,
+   224,
+   264,
+   1721
+  ],
+  "slots_mixed": 6884,
+  "slots_grouped": 2513,
+  "grouped": {
+   "prefill": 185.83,
+   "complete": 805.2113,
+   "counts": [
+    12,
+    12,
+    12,
+    12
+   ],
+   "verified": 4
+  },
+  "mixed": {
+   "prefill": 516.7101,
+   "complete": 1113.7279,
+   "counts": [
+    12,
+    12,
+    12,
+    12
+   ],
+   "verified": 4
+  }
+ }
+]

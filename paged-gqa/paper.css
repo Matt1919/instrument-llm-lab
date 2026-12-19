@@ -1,0 +1,63 @@
+* {box-sizing:border-box}
+body {margin:0 auto;max-width:1080px;padding:0 28px 48px;background:#fff;color:#152632;font: 13.5pt/1.55 "Times New Roman","Liberation Serif",Times,serif}
+a {color:#00685e;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover {color:#14365b}
+header,footer,nav,.controls {display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+header,footer,.controls,summary,.byline {font: 10.5pt/1.5 Arial,sans-serif}
+header {min-height:68px;justify-content:space-between;border-bottom:1px solid #293d45}
+header>a {font-weight:bold;color:#152632;text-decoration:none}
+footer {border-top:1px solid #293d45;padding:18px 0;margin-top:48px;justify-content:center}
+h1,h2,p,figure {max-width:800px;margin:0 auto}
+h1 {font-size:24pt;line-height:1.15;margin-top:38px;text-align:center}
+.byline {text-align:center;margin-top:12px;margin-bottom:24px;color:#42545a}
+p+p {margin-top:12px}
+h2 {font-size:16pt;margin-top:28px;margin-bottom:10px}
+figure {margin-top:23px;break-inside:avoid}
+.wide {overflow-x:auto}
+img {display:block;max-width:100%;min-width:620px;height:auto;margin:0 auto}
+.controls {justify-content:space-between;color:#314850}
+select {font:inherit;color:#163441;background:white;margin-left:6px;padding:3px 9px;border:1px solid #7c9092;border-radius:3px}
+figcaption {font-size:11pt;color:#334952;margin-top:4px}
+.tables {margin:24px auto}
+summary {cursor:pointer;font-weight:bold;margin:16px auto 7px;max-width:800px;color:#00685e}
+table {font-size:11pt;line-height:1.6;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums;border-top:1.5pt solid #152632;border-bottom:1.5pt solid #152632;width:100%;margin-bottom:6px}
+caption {padding:2px 0 6px;font-size:12pt}
+thead {border-bottom:.75pt solid #152632}
+th,td {text-align:right;padding:4px 6px}
+th:first-child,td:nth-child(2),td:nth-child(3),th:nth-child(2),th:nth-child(3) {text-align:left}
+tbody th {font-weight:400}
+tbody tr:hover {background:#eef5f3}
+.compact {display:none}
+@media screen and (max-width:700px){
+ .summary .wide {display:none}
+ .compact {display:block}
+ .compact table {font-size:11pt}
+ .compact td:nth-child(n+2),.compact th:nth-child(n+2) {text-align:right}
+ .compact th,.compact td {padding:4px}
+ #second,#panels {overflow:hidden}
+ #second img,#panels img {width:200%;max-width:none;min-width:0}
+ #second img {margin-left:-100%;margin-top:-9%}
+ #panels img {margin-bottom:-10%}
+ #panels::before {content:"Dashed: folded SDPA · Dash-dot: one pass · Solid: split KV";display:block;font-size:10pt;margin-top:6px}
+ #panels img {margin-top:-9%}
+ #panels {padding-top:9%;position:relative}
+ #panels::before {position:absolute;top:0;left:0;right:0;background:white;line-height:1.1;margin:0;padding-bottom:5px}
+ .tables::before {content:"Scroll each table horizontally to see the intervals.";font-size:11pt}
+
+ body {padding:0 16px 28px;font-size:12pt}
+ header,nav,footer,.controls {gap:10px}
+ header {padding:12px 0}
+ h1 {font-size:21pt;margin-top:24px}
+ .byline {font-size:10pt}
+}
+@media print {
+ @page {size:A4;margin:17mm}
+ body {padding:0;font-size:12pt}
+ header,footer,select {display:none}
+ h1 {font-size:18pt;margin-top:0}
+ h2 {font-size:14pt;break-after:avoid}
+ table {font-size:8pt}
+ td,th {padding:2px}
+ .wide {overflow:visible}
+ img {min-width:0}
+}

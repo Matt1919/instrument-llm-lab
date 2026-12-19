@@ -1,0 +1,1406 @@
+[
+ {
+  "work": "short1",
+  "phase": "prefill",
+  "steps": 1,
+  "kernel_us": {
+   "prepare": 5.181999999999334,
+   "other": 2056.7670000000944,
+   "qkvo": 1837.849000000033,
+   "cache": 109.08300000002419,
+   "index_select": 60.82800000002317,
+   "sdpa": 916.7470000000376,
+   "mlp": 9679.601000000055,
+   "head": 781.7850000000035,
+   "argmax": 5.18399999999383
+  },
+  "counts": {
+   "prepare": 8,
+   "other": 887,
+   "qkvo": 196,
+   "cache": 56,
+   "index_select": 56,
+   "sdpa": 168,
+   "mlp": 168,
+   "head": 1,
+   "argmax": 2
+  },
+  "device_event_us": 46779.443000000334,
+  "attributed_us": 15453.026000000264,
+  "ops": [
+   [
+    "aten::mm",
+    10772.462000000052
+   ],
+   [
+    "aten::addmm",
+    1264.558000000021
+   ],
+   [
+    "aten::_efficient_attention_forward",
+    745.6609999999764
+   ],
+   [
+    "aten::mul",
+    723.6349999999966
+   ],
+   [
+    "aten::copy_",
+    557.679000000096
+   ],
+   [
+    "aten::add",
+    290.56500000004235
+   ],
+   [
+    "aten::cat",
+    213.64700000000448
+   ],
+   [
+    "aten::mean",
+    180.7180000000062
+   ],
+   [
+    "aten::silu",
+    153.4880000000012
+   ],
+   [
+    "aten::index_copy_",
+    109.08300000002419
+   ],
+   [
+    "aten::pow",
+    89.85200000003715
+   ],
+   [
+    "aten::neg",
+    86.96599999997306
+   ],
+   [
+    "aten::where",
+    69.50199999997494
+   ],
+   [
+    "aten::gather",
+    63.29200000002311
+   ],
+   [
+    "aten::fill_",
+    61.654000000064116
+   ],
+   [
+    "aten::rsqrt",
+    57.27299999997922
+   ],
+   [
+    "aten::argmax",
+    5.18399999999383
+   ],
+   [
+    "aten::le",
+    1.66399999999976
+   ],
+   [
+    "aten::cos",
+    1.6000000000003638
+   ],
+   [
+    "aten::sin",
+    1.407999999999447
+   ],
+   [
+    "aten::arange",
+    1.3439999999991414
+   ],
+   [
+    "aten::bmm",
+    1.183999999999287
+   ],
+   [
+    "Activity Buffer Request",
+    0.6069999999999709
+   ]
+  ],
+  "names": [
+   [
+    "_ZN7cutlass7Kernel2I64cutlass_80_tensorop_f16_s16816gemm_relu_f16_64x64_32x6_tn_align8EEvNT_6ParamsE",
+    10612.828000000045
+   ],
+   [
+    "_ZN8internal5gemvx6kernelIii6__halfS2_S2_fLb0ELb1ELb1ELb0ELi6ELb0E18cublasGemvParamsExIi30cublasGemvTensorStridedBatchedIKS2_ES6_S4_IS2_EfEEENSt9enable_ifIXntT5_EvE4typeET11_",
+    781.7850000000035
+   ],
+   [
+    "_Z40fmha_cutlassF_f16_aligned_64x128_rf_sm80N22PyTorchMemEffAttention15AttentionKernelIN7cutlass6half_tENS1_4arch4Sm80ELb1ELi64ELi128ELi128ELb1ELb1EE6ParamsE",
+    745.6609999999764
+   ],
+   [
+    "_ZN7cutlass7Kernel2I65cutlass_80_tensorop_f16_s16816gemm_relu_f16_64x64_32x10_tn_align8EEvNT_6ParamsE",
+    482.0419999999831
+   ],
+   [
+    "_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_22gpu_kernel_impl_nocastINS0_13BinaryFunctorIN3c104HalfES5_S5_NS0_15binary_internal10MulFunctorIfEEEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_",
+    461.3559999999907
+   ],
+   [
+    "_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_22gpu_kernel_impl_nocastIZZZNS0_23direct_copy_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE1_clEvENKUlvE8_clEvEUlN3c104HalfEE_EEvS4_RKT_EUliE_EEviT1_",
+    288.0650000000187
+   ],
+   [
+    "_ZN2at6native40_GLOBAL__N__0b46c3ea_8_Shape_cu_85d9f36c19CatArrayBatchedCopyINS1_10OpaqueTypeILj2EEEjLi4ELi64ELi64EEEvPT_NS1_25CatArrInputTensorMetadataIS5_T0_XT2_EXT3_EEENS1_16TensorSizeStrideIS8_Lj4EEEiS8_",
+    212.20800000000418
+   ],
+   [
+    "_ZN2at6native27unrolled_elementwise_kernelIZZZNS0_23direct_copy_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE1_clEvENKUlvE5_clEvEUlfE_St5arrayIPcLy2EELi4E23TrivialOffsetCalculatorILi1EjESB_NS0_6memory12LoadWithCastILi1EEENSC_13StoreWithCastILi1EEEEEviT_T0_T2_T3_T4_T5_",
+    189.35700000002907
+   ],
+   [
+    "_ZN2at6native13reduce_kernelILi512ELi1ENS0_8ReduceOpIfNS0_7MeanOpsIffffEEjfLi4ELi4EEEEEvT1_",
+    180.7180000000062
+   ],
+   [
+    "_ZN2at6native29vectorized_elementwise_kernelILi4EZZZNS0_61_GLOBAL__N__bd18916b_23_ActivationSiluKernel_cu_b5be07b8_454011silu_kernelERNS_18TensorIteratorBaseEENKUlvE_clEvENKUlvE3_clEvEUlN3c104HalfEE_St5arrayIPcLy2EEEEviT0_T1_",
+    153.4880000000012
+   ],
+   [
+    "_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_22gpu_kernel_impl_nocastINS0_13BinaryFunctorIfffNS0_15binary_internal10MulFunctorIfEEEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_",
+    151.6319999999905
+   ],
+   [
+    "_ZN8cublasLt19splitKreduce_kernelILi32ELi16Ei6__halfS1_fS1_Lb0ES1_S1_S1_Lb1ELb1ELb0EEEvNS_18cublasSplitKParamsIT4_EEPKT2_PKT8_PT7_PT3_PKS3_SG_PKT9_S7_PSH_PvxPS3_PiSM_SM_SG_SG_SG_SG_SG_",
+    142.0660000000189
+   ]
+  ]
+ },
+ {
+  "work": "short1",
+  "phase": "decode",
+  "steps": 1,
+  "kernel_us": {
+   "prepare": 3.903999999999769,
+   "other": 1084.40500000009,
+   "qkvo": 792.5379999999827,
+   "cache": 66.94000000005008,
+   "index_select": 74.87299999997504,
+   "sdpa": 616.0079999999916,
+   "mlp": 4313.786999999975,
+   "head": 776.9220000000059,
+   "argmax": 5.56699999999546
+  },
+  "counts": {
+   "prepare": 8,
+   "other": 859,
+   "qkvo": 112,
+   "cache": 56,
+   "index_select": 56,
+   "sdpa": 168,
+   "mlp": 140,
+   "head": 1,
+   "argmax": 2
+  },
+  "device_event_us": 26636.051000000083,
+  "attributed_us": 7734.944000000065,
+  "ops": [
+   [
+    "aten::mm",
+    5327.808000000007
+   ],
+   [
+    "aten::_efficient_attention_forward",
+    505.36000000001786
+   ],
+   [
+    "aten::addmm",
+    492.49799999997094
+   ],
+   [
+    "aten::copy_",
+    355.50900000006277
+   ],
+   [
+    "aten::mul",
+    290.280000000007
+   ],
+   [
+    "aten::add",
+    146.1309999999894
+   ],
+   [
+    "aten::mean",
+    90.16800000001285
+   ],
+   [
+    "aten::cat",
+    83.1630000000182
+   ],
+   [
+    "aten::gather",
+    74.87299999997504
+   ],
+   [
+    "aten::index_copy_",
+    66.94000000005008
+   ],
+   [
+    "aten::neg",
+    64.08700000000226
+   ],
+   [
+    "aten::fill_",
+    60.06099999996832
+   ],
+   [
+    "aten::rsqrt",
+    50.68499999997448
+   ],
+   [
+    "aten::pow",
+    47.482999999999265
+   ],
+   [
+    "aten::silu",
+    36.47800000000461
+   ],
+   [
+    "aten::where",
+    30.01300000000947
+   ],
+   [
+    "aten::argmax",
+    5.56699999999546
+   ],
+   [
+    "aten::index_select",
+    1.4080000000001291
+   ],
+   [
+    "aten::arange",
+    1.3439999999998236
+   ],
+   [
+    "aten::le",
+    1.2799999999999727
+   ],
+   [
+    "aten::cos",
+    1.2480000000000473
+   ],
+   [
+    "aten::sin",
+    1.2480000000000473
+   ],
+   [
+    "aten::bmm",
+    1.05600000000004
+   ],
+   [
+    "Activity Buffer Request",
+    0.2560000000000855
+   ]
+  ],
+  "names": [
+   [
+    "_ZN8internal5gemvx6kernelIii6__halfS2_S2_fLb0ELb1ELb1ELb0ELi6ELb0E18cublasGemvParamsExIi30cublasGemvTensorStridedBatchedIKS2_ES6_S4_IS2_EfEEENSt9enable_ifIXntT5_EvE4typeET11_",
+    4226.436000000009
+   ],
+   [
+    "_ZN8internal5gemvx6kernelIii6__halfS2_S2_fLb0ELb1ELb1ELb0ELi7ELb0E18cublasGemvParamsExIi30cublasGemvTensorStridedBatchedIKS2_ES6_S4_IS2_EfEEENSt9enable_ifIXntT5_EvE4typeET11_",
+    1593.8699999999694
+   ],
+   [
+    "_Z40fmha_cutlassF_f16_aligned_64x128_rf_sm80N22PyTorchMemEffAttention15AttentionKernelIN7cutlass6half_tENS1_4arch4Sm80ELb1ELi64ELi128ELi128ELb1ELb1EE6ParamsE",
+    505.36000000001786
+   ],
+   [
+    "_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_22gpu_kernel_impl_nocastIZZZNS0_23direct_copy_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE1_clEvENKUlvE8_clEvEUlN3c104HalfEE_EEvS4_RKT_EUliE_EEviT1_",
+    170.88700000001018
+   ],
+   [
+    "_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_22gpu_kernel_impl_nocastINS0_13BinaryFunctorIN3c104HalfES5_S5_NS0_15binary_internal10MulFunctorIfEEEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_",
+    141.23599999997896
+   ],
+   [
+    "_ZN2at6native27unrolled_elementwise_kernelIZZZNS0_23direct_copy_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE1_clEvENKUlvE5_clEvEUlfE_St5arrayIPcLy2EELi4E23TrivialOffsetCalculatorILi1EjESB_NS0_6memory12LoadWithCastILi1EEENSC_13StoreWithCastILi1EEEEEviT_T0_T2_T3_T4_T5_",
+    112.59500000002936
+   ],
+   [
+    "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_15CUDAFunctor_addIN3c104HalfEEESt5arrayIPcLy3EEEEviT0_T1_",
+    96.21700000000101
+   ],
+   [
+    "_ZN2at6native13reduce_kernelILi512ELi1ENS0_8ReduceOpIfNS0_7MeanOpsIffffEEjfLi4ELi4EEEEEvT1_",
+    90.16800000001285
+   ],
+   [
+    "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_13BinaryFunctorIN3c104HalfES4_S4_NS0_15binary_internal10MulFunctorIfEEEESt5arrayIPcLy3EEEEviT0_T1_",
+    87.9930000000154
+   ],
+   [
+    "_ZN2at6native40_GLOBAL__N__0b46c3ea_8_Shape_cu_85d9f36c19CatArrayBatchedCopyINS1_10OpaqueTypeILj2EEEjLi4ELi64ELi64EEEvPT_NS1_25CatArrInputTensorMetadataIS5_T0_XT2_EXT3_EEENS1_16TensorSizeStrideIS8_Lj4EEEiS8_",
+    82.26700000001802
+   ],
+   [
+    "_ZN2at6native24vectorized_gather_kernelILi16ExEEvPcS2_PT0_ixxxxb",
+    74.87299999997504
+   ],
+   [
+    "_ZN2at6native24index_elementwise_kernelILi128ELi4EZNS0_22index_copy_kernel_implINS0_10OpaqueTypeILi2EEEEEvRNS_14TensorIteratorExxxEUliE_EEvxT1_",
+    66.94000000005008
+   ]
+  ]
+ },
+ {
+  "work": "long1",
+  "phase": "prefill",
+  "steps": 1,
+  "kernel_us": {
+   "prepare": 19.48700000000008,
+   "other": 8427.690999999959,
+   "qkvo": 9266.694000000029,
+   "cache": 234.1499999999569,
+   "index_select": 125.17400000002363,
+   "sdpa": 25497.23200000003,
+   "mlp": 69033.31899999999,
+   "head": 778.6180000000022,
+   "argmax": 5.279999999984284
+  },
+  "counts": {
+   "prepare": 8,
+   "other": 887,
+   "qkvo": 168,
+   "cache": 56,
+   "index_select": 56,
+   "sdpa": 168,
+   "mlp": 140,
+   "head": 1,
+   "argmax": 2
+  },
+  "device_event_us": 220342.42199999923,
+  "attributed_us": 113387.64499999997,
+  "ops": [
+   [
+    "aten::mm",
+    68246.63999999996
+   ],
+   [
+    "aten::_efficient_attention_forward",
+    24382.960999999996
+   ],
+   [
+    "aten::mul",
+    5879.097000000047
+   ],
+   [
+    "aten::addmm",
+    5657.768000000017
+   ],
+   [
+    "aten::copy_",
+    2630.2940000000904
+   ],
+   [
+    "aten::silu",
+    2085.6990000000515
+   ],
+   [
+    "aten::add",
+    1290.8039999999664
+   ],
+   [
+    "aten::cat",
+    1023.852999999951
+   ],
+   [
+    "aten::where",
+    626.181999999988
+   ],
+   [
+    "aten::pow",
+    430.93999999996504
+   ],
+   [
+    "aten::mean",
+    311.5599999999504
+   ],
+   [
+    "aten::index_copy_",
+    234.1499999999569
+   ],
+   [
+    "aten::neg",
+    215.9459999999981
+   ],
+   [
+    "aten::fill_",
+    146.67700000001423
+   ],
+   [
+    "aten::gather",
+    130.86900000002333
+   ],
+   [
+    "aten::rsqrt",
+    66.65400000001591
+   ],
+   [
+    "aten::le",
+    14.302999999999884
+   ],
+   [
+    "aten::argmax",
+    5.279999999984284
+   ],
+   [
+    "aten::sin",
+    2.11200000000008
+   ],
+   [
+    "aten::cos",
+    1.9839999999999236
+   ],
+   [
+    "aten::bmm",
+    1.5679999999997563
+   ],
+   [
+    "aten::arange",
+    1.344000000000051
+   ],
+   [
+    "Activity Buffer Request",
+    0.9600000000000364
+   ]
+  ],
+  "names": [
+   [
+    "_ZN7cutlass7Kernel2I64cutlass_80_tensorop_f16_s16816gemm_relu_f16_64x64_32x6_tn_align8EEvNT_6ParamsE",
+    73082.40299999998
+   ],
+   [
+    "_Z40fmha_cutlassF_f16_aligned_64x128_rf_sm80N22PyTorchMemEffAttention15AttentionKernelIN7cutlass6half_tENS1_4arch4Sm80ELb1ELi64ELi128ELi128ELb1ELb1EE6ParamsE",
+    24382.960999999996
+   ],
+   [
+    "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_13BinaryFunctorIN3c104HalfES4_S4_NS0_15binary_internal10MulFunctorIfEEEESt5arrayIPcLy3EEEEviT0_T1_",
+    3088.5239999999903
+   ],
+   [
+    "_ZN2at6native29vectorized_elementwise_kernelILi4EZZZNS0_61_GLOBAL__N__bd18916b_23_ActivationSiluKernel_cu_b5be07b8_454011silu_kernelERNS_18TensorIteratorBaseEENKUlvE_clEvENKUlvE3_clEvEUlN3c104HalfEE_St5arrayIPcLy2EEEEviT0_T1_",
+    2085.6990000000515
+   ],
+   [
+    "_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_22gpu_kernel_impl_nocastINS0_13BinaryFunctorIN3c104HalfES5_S5_NS0_15binary_internal10MulFunctorIfEEEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_",
+    2029.4210000000467
+   ],
+   [
+    "_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_22gpu_kernel_impl_nocastIZZZNS0_23direct_copy_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE1_clEvENKUlvE8_clEvEUlN3c104HalfEE_EEvS4_RKT_EUliE_EEviT1_",
+    1514.4280000000635
+   ],
+   [
+    "_ZN2at6native40_GLOBAL__N__0b46c3ea_8_Shape_cu_85d9f36c19CatArrayBatchedCopyINS1_10OpaqueTypeILj2EEEjLi4ELi64ELi64EEEvPT_NS1_25CatArrInputTensorMetadataIS5_T0_XT2_EXT3_EEENS1_16TensorSizeStrideIS8_Lj4EEEiS8_",
+    1020.3339999999507
+   ],
+   [
+    "_ZN2at6native27unrolled_elementwise_kernelIZZZNS0_23direct_copy_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE1_clEvENKUlvE5_clEvEUlfE_St5arrayIPcLy2EELi4E23TrivialOffsetCalculatorILi1EjESB_NS0_6memory12LoadWithCastILi1EEENSC_13StoreWithCastILi1EEEEEviT_T0_T2_T3_T4_T5_",
+    848.7220000000384
+   ],
+   [
+    "_ZN8internal5gemvx6kernelIii6__halfS2_S2_fLb0ELb1ELb1ELb0ELi6ELb0E18cublasGemvParamsExIi30cublasGemvTensorStridedBatchedIKS2_ES6_S4_IS2_EfEEENSt9enable_ifIXntT5_EvE4typeET11_",
+    778.6180000000022
+   ],
+   [
+    "_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_22gpu_kernel_impl_nocastINS0_13BinaryFunctorIfffNS0_15binary_internal10MulFunctorIfEEEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_",
+    758.4970000000094
+   ],
+   [
+    "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_15CUDAFunctor_addIN3c104HalfEEESt5arrayIPcLy3EEEEviT0_T1_",
+    695.8449999999539
+   ],
+   [
+    "_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_22gpu_kernel_impl_nocastIZZZNS0_49_GLOBAL__N__97375e57_16_TensorCompare_cu_71e06f4e17where_kernel_implERNS_14TensorIteratorEENKUlvE_clEvENKUlvE0_clEvEUlbN3c104HalfES9_E_EEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_",
+    626.181999999988
+   ]
+  ]
+ },
+ {
+  "work": "long1",
+  "phase": "decode",
+  "steps": 1,
+  "kernel_us": {
+   "prepare": 4.543999999999642,
+   "other": 1743.9929999999208,
+   "qkvo": 792.7930000000433,
+   "cache": 67.09699999998884,
+   "index_select": 148.56399999999758,
+   "sdpa": 3683.3849999999693,
+   "mlp": 4303.550999999986,
+   "head": 776.9550000000017,
+   "argmax": 5.536000000007334
+  },
+  "counts": {
+   "prepare": 8,
+   "other": 859,
+   "qkvo": 112,
+   "cache": 56,
+   "index_select": 56,
+   "sdpa": 112,
+   "mlp": 140,
+   "head": 1,
+   "argmax": 2
+  },
+  "device_event_us": 30347.22999999993,
+  "attributed_us": 11526.417999999914,
+  "ops": [
+   [
+    "aten::mm",
+    5317.632000000008
+   ],
+   [
+    "aten::_efficient_attention_forward",
+    3599.584999999999
+   ],
+   [
+    "aten::copy_",
+    995.0710000000049
+   ],
+   [
+    "aten::addmm",
+    492.7890000000116
+   ],
+   [
+    "aten::mul",
+    291.7799999999561
+   ],
+   [
+    "aten::gather",
+    148.56399999999758
+   ],
+   [
+    "aten::add",
+    146.0329999999899
+   ],
+   [
+    "aten::mean",
+    89.88000000000147
+   ],
+   [
+    "aten::cat",
+    82.93899999998303
+   ],
+   [
+    "aten::index_copy_",
+    67.09699999998884
+   ],
+   [
+    "aten::neg",
+    63.86800000000267
+   ],
+   [
+    "aten::rsqrt",
+    49.68999999996913
+   ],
+   [
+    "aten::pow",
+    47.42000000002463
+   ],
+   [
+    "aten::where",
+    43.7720000000063
+   ],
+   [
+    "aten::fill_",
+    40.02799999996387
+   ],
+   [
+    "aten::silu",
+    36.51000000000022
+   ],
+   [
+    "aten::argmax",
+    5.536000000007334
+   ],
+   [
+    "aten::le",
+    1.6320000000000618
+   ],
+   [
+    "aten::index_select",
+    1.4719999999997526
+   ],
+   [
+    "aten::cos",
+    1.2800000000002
+   ],
+   [
+    "aten::arange",
+    1.2799999999997453
+   ],
+   [
+    "aten::sin",
+    1.2480000000000473
+   ],
+   [
+    "aten::bmm",
+    1.05600000000004
+   ],
+   [
+    "Activity Buffer Request",
+    0.2560000000000855
+   ]
+  ],
+  "names": [
+   [
+    "_ZN8internal5gemvx6kernelIii6__halfS2_S2_fLb0ELb1ELb1ELb0ELi6ELb0E18cublasGemvParamsExIi30cublasGemvTensorStridedBatchedIKS2_ES6_S4_IS2_EfEEENSt9enable_ifIXntT5_EvE4typeET11_",
+    4218.405000000053
+   ],
+   [
+    "_Z40fmha_cutlassF_f16_aligned_64x128_rf_sm80N22PyTorchMemEffAttention15AttentionKernelIN7cutlass6half_tENS1_4arch4Sm80ELb1ELi64ELi128ELi128ELb1ELb1EE6ParamsE",
+    3599.584999999999
+   ],
+   [
+    "_ZN8internal5gemvx6kernelIii6__halfS2_S2_fLb0ELb1ELb1ELb0ELi7ELb0E18cublasGemvParamsExIi30cublasGemvTensorStridedBatchedIKS2_ES6_S4_IS2_EfEEENSt9enable_ifIXntT5_EvE4typeET11_",
+    1592.0159999999655
+   ],
+   [
+    "_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_22gpu_kernel_impl_nocastIZZZNS0_23direct_copy_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE1_clEvENKUlvE8_clEvEUlN3c104HalfEE_EEvS4_RKT_EUliE_EEviT1_",
+    829.651999999991
+   ],
+   [
+    "_ZN2at6native24vectorized_gather_kernelILi16ExEEvPcS2_PT0_ixxxxb",
+    148.56399999999758
+   ],
+   [
+    "_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_22gpu_kernel_impl_nocastINS0_13BinaryFunctorIN3c104HalfES5_S5_NS0_15binary_internal10MulFunctorIfEEEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_",
+    141.9059999999913
+   ],
+   [
+    "_ZN2at6native27unrolled_elementwise_kernelIZZZNS0_23direct_copy_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE1_clEvENKUlvE5_clEvEUlfE_St5arrayIPcLy2EELi4E23TrivialOffsetCalculatorILi1EjESB_NS0_6memory12LoadWithCastILi1EEENSC_13StoreWithCastILi1EEEEEviT_T0_T2_T3_T4_T5_",
+    113.36000000001923
+   ],
+   [
+    "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_15CUDAFunctor_addIN3c104HalfEEESt5arrayIPcLy3EEEEviT0_T1_",
+    96.8219999999983
+   ],
+   [
+    "_ZN2at6native13reduce_kernelILi512ELi1ENS0_8ReduceOpIfNS0_7MeanOpsIffffEEjfLi4ELi4EEEEEvT1_",
+    89.88000000000147
+   ],
+   [
+    "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_13BinaryFunctorIN3c104HalfES4_S4_NS0_15binary_internal10MulFunctorIfEEEESt5arrayIPcLy3EEEEviT0_T1_",
+    88.59899999997242
+   ],
+   [
+    "_ZN2at6native40_GLOBAL__N__0b46c3ea_8_Shape_cu_85d9f36c19CatArrayBatchedCopyINS1_10OpaqueTypeILj2EEEjLi4ELi64ELi64EEEvPT_NS1_25CatArrInputTensorMetadataIS5_T0_XT2_EXT3_EEENS1_16TensorSizeStrideIS8_Lj4EEEiS8_",
+    82.01099999998314
+   ],
+   [
+    "_ZN2at6native24index_elementwise_kernelILi128ELi4EZNS0_22index_copy_kernel_implINS0_10OpaqueTypeILi2EEEEEvRNS_14TensorIteratorExxxEUliE_EEvxT1_",
+    67.09699999998884
+   ]
+  ]
+ },
+ {
+  "work": "short4",
+  "phase": "prefill",
+  "steps": 1,
+  "kernel_us": {
+   "prepare": 6.369000000000597,
+   "other": 5537.553000000055,
+   "qkvo": 5286.682000000042,
+   "index_select": 151.60799999996289,
+   "cache": 146.83499999998912,
+   "sdpa": 2330.191999999968,
+   "mlp": 37932.85999999999,
+   "head": 765.051999999996,
+   "argmax": 7.134999999994761
+  },
+  "counts": {
+   "prepare": 9,
+   "other": 887,
+   "qkvo": 168,
+   "index_select": 112,
+   "cache": 56,
+   "sdpa": 112,
+   "mlp": 140,
+   "head": 1,
+   "argmax": 2
+  },
+  "device_event_us": 103738.4799999998,
+  "attributed_us": 52164.286,
+  "ops": [
+   [
+    "aten::mm",
+    38929.37899999997
+   ],
+   [
+    "aten::addmm",
+    3191.928000000041
+   ],
+   [
+    "aten::mul",
+    3111.2089999999935
+   ],
+   [
+    "aten::_efficient_attention_forward",
+    2215.8339999999735
+   ],
+   [
+    "aten::copy_",
+    1574.5180000000455
+   ],
+   [
+    "aten::add",
+    728.670000000061
+   ],
+   [
+    "aten::cat",
+    657.4759999999796
+   ],
+   [
+    "aten::silu",
+    612.0400000000136
+   ],
+   [
+    "aten::pow",
+    274.69800000003215
+   ],
+   [
+    "aten::mean",
+    228.3899999999694
+   ],
+   [
+    "aten::neg",
+    156.78699999999935
+   ],
+   [
+    "aten::gather",
+    155.25599999996302
+   ],
+   [
+    "aten::index_copy_",
+    146.83499999998912
+   ],
+   [
+    "aten::where",
+    74.00700000000325
+   ],
+   [
+    "aten::rsqrt",
+    50.9729999999754
+   ],
+   [
+    "aten::fill_",
+    40.35099999999147
+   ],
+   [
+    "aten::argmax",
+    7.134999999994761
+   ],
+   [
+    "aten::le",
+    2.1760000000003856
+   ],
+   [
+    "aten::sin",
+    1.8239999999996144
+   ],
+   [
+    "aten::cos",
+    1.792000000000371
+   ],
+   [
+    "aten::arange",
+    1.3440000000005057
+   ],
+   [
+    "aten::bmm",
+    1.1840000000001965
+   ],
+   [
+    "Activity Buffer Request",
+    0.4800000000000182
+   ]
+  ],
+  "names": [
+   [
+    "_ZN7cutlass7Kernel2I64cutlass_80_tensorop_f16_s16816gemm_relu_f16_64x64_32x6_tn_align8EEvNT_6ParamsE",
+    41303.43099999998
+   ],
+   [
+    "_Z40fmha_cutlassF_f16_aligned_64x128_rf_sm80N22PyTorchMemEffAttention15AttentionKernelIN7cutlass6half_tENS1_4arch4Sm80ELb1ELi64ELi128ELi128ELb1ELb1EE6ParamsE",
+    2215.8339999999735
+   ],
+   [
+    "_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_22gpu_kernel_impl_nocastINS0_13BinaryFunctorIN3c104HalfES5_S5_NS0_15binary_internal10MulFunctorIfEEEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_",
+    1383.1720000000123
+   ],
+   [
+    "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_13BinaryFunctorIN3c104HalfES4_S4_NS0_15binary_internal10MulFunctorIfEEEESt5arrayIPcLy3EEEEviT0_T1_",
+    1251.2470000000012
+   ],
+   [
+    "_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_22gpu_kernel_impl_nocastIZZZNS0_23direct_copy_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE1_clEvENKUlvE8_clEvEUlN3c104HalfEE_EEvS4_RKT_EUliE_EEviT1_",
+    860.8830000000216
+   ],
+   [
+    "_ZN7cutlass7Kernel2I66cutlass_80_wmma_tensorop_f16_s161616gemm_f16_16x16_128x2_tn_align8EEvNT_6ParamsE",
+    765.051999999996
+   ],
+   [
+    "_ZN2at6native40_GLOBAL__N__0b46c3ea_8_Shape_cu_85d9f36c19CatArrayBatchedCopyINS1_10OpaqueTypeILj2EEEjLi4ELi64ELi64EEEvPT_NS1_25CatArrInputTensorMetadataIS5_T0_XT2_EXT3_EEENS1_16TensorSizeStrideIS8_Lj4EEEiS8_",
+    654.3079999999791
+   ],
+   [
+    "_ZN2at6native29vectorized_elementwise_kernelILi4EZZZNS0_61_GLOBAL__N__bd18916b_23_ActivationSiluKernel_cu_b5be07b8_454011silu_kernelERNS_18TensorIteratorBaseEENKUlvE_clEvENKUlvE3_clEvEUlN3c104HalfEE_St5arrayIPcLy2EEEEviT0_T1_",
+    612.0400000000136
+   ],
+   [
+    "_ZN2at6native27unrolled_elementwise_kernelIZZZNS0_23direct_copy_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE1_clEvENKUlvE5_clEvEUlfE_St5arrayIPcLy2EELi4E23TrivialOffsetCalculatorILi1EjESB_NS0_6memory12LoadWithCastILi1EEENSC_13StoreWithCastILi1EEEEEviT_T0_T2_T3_T4_T5_",
+    531.827000000003
+   ],
+   [
+    "_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_22gpu_kernel_impl_nocastINS0_13BinaryFunctorIfffNS0_15binary_internal10MulFunctorIfEEEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_",
+    474.58299999998053
+   ],
+   [
+    "_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_22gpu_kernel_impl_nocastINS0_15CUDAFunctor_addIN3c104HalfEEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_",
+    394.5550000000512
+   ],
+   [
+    "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_15CUDAFunctor_addIN3c104HalfEEESt5arrayIPcLy3EEEEviT0_T1_",
+    282.98400000000765
+   ]
+  ]
+ },
+ {
+  "work": "short4",
+  "phase": "decode",
+  "steps": 1,
+  "kernel_us": {
+   "prepare": 4.256000000001222,
+   "other": 1685.8820000000296,
+   "qkvo": 1060.2239999999802,
+   "cache": 99.28399999999101,
+   "index_select": 111.06499999998687,
+   "sdpa": 842.6709999999875,
+   "mlp": 4600.1690000000435,
+   "head": 735.6450000000041,
+   "argmax": 6.751000000003842
+  },
+  "counts": {
+   "prepare": 8,
+   "other": 859,
+   "qkvo": 112,
+   "cache": 56,
+   "index_select": 56,
+   "sdpa": 168,
+   "mlp": 140,
+   "head": 1,
+   "argmax": 2
+  },
+  "device_event_us": 24546.16000000004,
+  "attributed_us": 9145.947000000027,
+  "ops": [
+   [
+    "aten::mm",
+    5558.828000000043
+   ],
+   [
+    "aten::copy_",
+    804.1190000000211
+   ],
+   [
+    "aten::addmm",
+    779.2279999999773
+   ],
+   [
+    "aten::_efficient_attention_forward",
+    684.5450000000037
+   ],
+   [
+    "aten::mul",
+    393.8289999999961
+   ],
+   [
+    "aten::add",
+    156.49600000004284
+   ],
+   [
+    "aten::gather",
+    111.06499999998687
+   ],
+   [
+    "aten::mean",
+    103.95899999998892
+   ],
+   [
+    "aten::index_copy_",
+    99.28399999999101
+   ],
+   [
+    "aten::cat",
+    97.90900000001284
+   ],
+   [
+    "aten::neg",
+    81.81999999999198
+   ],
+   [
+    "aten::where",
+    61.72200000000976
+   ],
+   [
+    "aten::fill_",
+    58.26699999998709
+   ],
+   [
+    "aten::rsqrt",
+    56.12799999997969
+   ],
+   [
+    "aten::pow",
+    50.14299999999321
+   ],
+   [
+    "aten::silu",
+    32.83099999999831
+   ],
+   [
+    "aten::argmax",
+    6.751000000003842
+   ],
+   [
+    "aten::index_select",
+    1.9839999999999236
+   ],
+   [
+    "aten::cos",
+    1.4720000000002074
+   ],
+   [
+    "aten::sin",
+    1.4710000000000036
+   ],
+   [
+    "aten::le",
+    1.4400000000000546
+   ],
+   [
+    "aten::arange",
+    1.344000000000051
+   ],
+   [
+    "aten::bmm",
+    1.0559999999995853
+   ],
+   [
+    "Activity Buffer Request",
+    0.25600000000031287
+   ]
+  ],
+  "names": [
+   [
+    "_ZN7cutlass7Kernel2I66cutlass_80_wmma_tensorop_f16_s161616gemm_f16_16x16_128x2_tn_align8EEvNT_6ParamsE",
+    5840.277000000024
+   ],
+   [
+    "_Z40fmha_cutlassF_f16_aligned_64x128_rf_sm80N22PyTorchMemEffAttention15AttentionKernelIN7cutlass6half_tENS1_4arch4Sm80ELb1ELi64ELi128ELi128ELb1ELb1EE6ParamsE",
+    684.5450000000037
+   ],
+   [
+    "_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_22gpu_kernel_impl_nocastIZZZNS0_23direct_copy_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE1_clEvENKUlvE8_clEvEUlN3c104HalfEE_EEvS4_RKT_EUliE_EEviT1_",
+    645.1880000000124
+   ],
+   [
+    "_ZN7cutlass7Kernel2I66cutlass_80_wmma_tensorop_f16_s161616gemm_f16_16x16_128x1_tn_align8EEvNT_6ParamsE",
+    497.77899999999636
+   ],
+   [
+    "_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_22gpu_kernel_impl_nocastINS0_13BinaryFunctorIN3c104HalfES5_S5_NS0_15binary_internal10MulFunctorIfEEEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_",
+    302.28299999999126
+   ],
+   [
+    "_ZN2at6native24vectorized_gather_kernelILi16ExEEvPcS2_PT0_ixxxxb",
+    111.06499999998687
+   ],
+   [
+    "_ZN2at6native27unrolled_elementwise_kernelIZZZNS0_23direct_copy_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE1_clEvENKUlvE5_clEvEUlfE_St5arrayIPcLy2EELi4E23TrivialOffsetCalculatorILi1EjESB_NS0_6memory12LoadWithCastILi1EEENSC_13StoreWithCastILi1EEEEEviT_T0_T2_T3_T4_T5_",
+    106.03999999999678
+   ],
+   [
+    "_ZN2at6native13reduce_kernelILi512ELi1ENS0_8ReduceOpIfNS0_7MeanOpsIffffEEjfLi4ELi4EEEEEvT1_",
+    103.95899999998892
+   ],
+   [
+    "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_15CUDAFunctor_addIN3c104HalfEEESt5arrayIPcLy3EEEEviT0_T1_",
+    101.91100000000779
+   ],
+   [
+    "_ZN2at6native24index_elementwise_kernelILi128ELi4EZNS0_22index_copy_kernel_implINS0_10OpaqueTypeILi2EEEEEvRNS_14TensorIteratorExxxEUliE_EEvxT1_",
+    99.28399999999101
+   ],
+   [
+    "_ZN2at6native40_GLOBAL__N__0b46c3ea_8_Shape_cu_85d9f36c19CatArrayBatchedCopyINS1_10OpaqueTypeILj2EEEjLi4ELi64ELi64EEEvPT_NS1_25CatArrInputTensorMetadataIS5_T0_XT2_EXT3_EEENS1_16TensorSizeStrideIS8_Lj4EEEiS8_",
+    97.0450000000128
+   ],
+   [
+    "_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_22gpu_kernel_impl_nocastIZZZNS0_15neg_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE0_clEvENKUlvE6_clEvEUlN3c104HalfEE_EEvS4_RKT_EUliE_EEviT1_",
+    81.81999999999198
+   ]
+  ]
+ },
+ {
+  "work": "mixed4",
+  "phase": "prefill",
+  "steps": 1,
+  "kernel_us": {
+   "prepare": 62.779000000000906,
+   "other": 55011.77400000121,
+   "qkvo": 34757.717999999775,
+   "index_select": 540.9459999999244,
+   "cache": 291.33700000010504,
+   "sdpa": 106183.29099999991,
+   "mlp": 278075.2060000003,
+   "head": 765.6269999999786,
+   "argmax": 6.559000000008382
+  },
+  "counts": {
+   "prepare": 9,
+   "other": 893,
+   "qkvo": 168,
+   "index_select": 112,
+   "cache": 56,
+   "sdpa": 170,
+   "mlp": 141,
+   "head": 1,
+   "argmax": 2
+  },
+  "device_event_us": 891632.0930000024,
+  "attributed_us": 475695.23700000125,
+  "ops": [
+   [
+    "aten::mm",
+    260729.29100000026
+   ],
+   [
+    "aten::_efficient_attention_forward",
+    100432.8390000001
+   ],
+   [
+    "aten::mul",
+    34085.20300000023
+   ],
+   [
+    "aten::addmm",
+    20606.09999999985
+   ],
+   [
+    "aten::copy_",
+    18125.18100000036
+   ],
+   [
+    "aten::silu",
+    11376.347000000007
+   ],
+   [
+    "aten::pow",
+    7915.992000000059
+   ],
+   [
+    "aten::add",
+    7059.939000000296
+   ],
+   [
+    "aten::cat",
+    4332.662999999814
+   ],
+   [
+    "Command Buffer Full",
+    3873.250999999931
+   ],
+   [
+    "aten::where",
+    3128.515000000053
+   ],
+   [
+    "aten::mean",
+    1625.263000000231
+   ],
+   [
+    "aten::neg",
+    899.0270000001647
+   ],
+   [
+    "aten::gather",
+    558.7039999999242
+   ],
+   [
+    "aten::fill_",
+    515.1499999998696
+   ],
+   [
+    "aten::index_copy_",
+    291.33700000010504
+   ],
+   [
+    "aten::rsqrt",
+    67.48099999998522
+   ],
+   [
+    "aten::le",
+    53.53200000000015
+   ],
+   [
+    "aten::argmax",
+    6.559000000008382
+   ],
+   [
+    "aten::sin",
+    4.096000000000458
+   ],
+   [
+    "aten::cos",
+    3.8079999999999927
+   ],
+   [
+    "aten::bmm",
+    2.8469999999997526
+   ],
+   [
+    "aten::arange",
+    1.3119999999998981
+   ],
+   [
+    "Activity Buffer Request",
+    0.8000000000001819
+   ]
+  ],
+  "names": [
+   [
+    "_ZN7cutlass7Kernel2I64cutlass_80_tensorop_f16_s16816gemm_relu_f16_64x64_32x6_tn_align8EEvNT_6ParamsE",
+    268363.06400000013
+   ],
+   [
+    "_Z40fmha_cutlassF_f16_aligned_64x128_rf_sm80N22PyTorchMemEffAttention15AttentionKernelIN7cutlass6half_tENS1_4arch4Sm80ELb1ELi64ELi128ELi128ELb1ELb1EE6ParamsE",
+    100432.8390000001
+   ],
+   [
+    "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_13BinaryFunctorIN3c104HalfES4_S4_NS0_15binary_internal10MulFunctorIfEEEESt5arrayIPcLy3EEEEviT0_T1_",
+    17669.151999999944
+   ],
+   [
+    "_ZN7cutlass7Kernel2I66cutlass_80_tensorop_f16_s16816gemm_relu_f16_128x256_32x3_tn_align8EEvNT_6ParamsE",
+    15387.470999999972
+   ],
+   [
+    "_ZN2at6native29vectorized_elementwise_kernelILi4EZZZNS0_61_GLOBAL__N__bd18916b_23_ActivationSiluKernel_cu_b5be07b8_454011silu_kernelERNS_18TensorIteratorBaseEENKUlvE_clEvENKUlvE3_clEvEUlN3c104HalfEE_St5arrayIPcLy2EEEEviT0_T1_",
+    11376.347000000007
+   ],
+   [
+    "_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_22gpu_kernel_impl_nocastIZZZNS0_23direct_copy_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE1_clEvENKUlvE8_clEvEUlN3c104HalfEE_EEvS4_RKT_EUliE_EEviT1_",
+    8838.434000000074
+   ],
+   [
+    "_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_22gpu_kernel_impl_nocastINS0_13BinaryFunctorIfffNS0_15binary_internal10MulFunctorIfEEEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_",
+    8806.119000000013
+   ],
+   [
+    "_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_22gpu_kernel_impl_nocastINS0_13BinaryFunctorIN3c104HalfES5_S5_NS0_15binary_internal10MulFunctorIfEEEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_",
+    8189.8800000002475
+   ],
+   [
+    "_ZN2at6native29vectorized_elementwise_kernelILi4EZNS0_50_GLOBAL__N__f7789698_12_PowKernel_cu_31bb9268_646829pow_tensor_scalar_kernel_implIffEEvRNS_18TensorIteratorBaseET0_EUlfE_St5arrayIPcLy2EEEEviS6_T1_",
+    7915.992000000059
+   ],
+   [
+    "_ZN2at6native27unrolled_elementwise_kernelIZZZNS0_23direct_copy_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE1_clEvENKUlvE5_clEvEUlfE_St5arrayIPcLy2EELi4E23TrivialOffsetCalculatorILi1EjESB_NS0_6memory12LoadWithCastILi1EEENSC_13StoreWithCastILi1EEEEEviT_T0_T2_T3_T4_T5_",
+    5395.290000000128
+   ],
+   [
+    "_ZN2at6native40_GLOBAL__N__0b46c3ea_8_Shape_cu_85d9f36c19CatArrayBatchedCopyINS1_10OpaqueTypeILj2EEEjLi4ELi64ELi64EEEvPT_NS1_25CatArrInputTensorMetadataIS5_T0_XT2_EXT3_EEENS1_16TensorSizeStrideIS8_Lj4EEEiS8_",
+    4323.639999999814
+   ],
+   [
+    "_ZN2at6native29vectorized_elementwise_kernelILi4EZNS0_24float16_copy_kernel_cudaERNS_18TensorIteratorBaseEEUlfE_St5arrayIPcLy2EEEEviT0_T1_",
+    3950.2680000001556
+   ]
+  ]
+ },
+ {
+  "work": "mixed4",
+  "phase": "decode",
+  "steps": 1,
+  "kernel_us": {
+   "prepare": 5.821999999999207,
+   "other": 4868.0529999999635,
+   "qkvo": 1072.6070000000018,
+   "cache": 100.0539999999969,
+   "index_select": 372.9919999999888,
+   "sdpa": 3400.8440000000232,
+   "mlp": 5341.60299999999,
+   "head": 739.1979999999967,
+   "argmax": 6.687000000005355
+  },
+  "counts": {
+   "prepare": 8,
+   "other": 859,
+   "qkvo": 112,
+   "cache": 56,
+   "index_select": 56,
+   "sdpa": 112,
+   "mlp": 140,
+   "head": 1,
+   "argmax": 2
+  },
+  "device_event_us": 34542.802999999985,
+  "attributed_us": 15907.859999999966,
+  "ops": [
+   [
+    "aten::mm",
+    6305.900999999996
+   ],
+   [
+    "aten::copy_",
+    3943.30000000003
+   ],
+   [
+    "aten::_efficient_attention_forward",
+    3285.0799999999745
+   ],
+   [
+    "aten::addmm",
+    789.3670000000102
+   ],
+   [
+    "aten::mul",
+    394.04899999999134
+   ],
+   [
+    "aten::gather",
+    372.9919999999888
+   ],
+   [
+    "aten::add",
+    163.09199999999055
+   ],
+   [
+    "aten::mean",
+    103.987999999968
+   ],
+   [
+    "aten::index_copy_",
+    100.0539999999969
+   ],
+   [
+    "aten::cat",
+    97.68999999996458
+   ],
+   [
+    "aten::neg",
+    81.30200000000195
+   ],
+   [
+    "aten::where",
+    75.41600000000744
+   ],
+   [
+    "aten::rsqrt",
+    55.89900000002717
+   ],
+   [
+    "aten::pow",
+    50.201999999982945
+   ],
+   [
+    "aten::fill_",
+    40.34800000004134
+   ],
+   [
+    "aten::silu",
+    33.02199999998902
+   ],
+   [
+    "aten::argmax",
+    6.687000000005355
+   ],
+   [
+    "aten::index_select",
+    2.2400000000002365
+   ],
+   [
+    "aten::le",
+    1.6320000000000618
+   ],
+   [
+    "aten::cos",
+    1.4719999999997526
+   ],
+   [
+    "aten::sin",
+    1.4719999999997526
+   ],
+   [
+    "aten::arange",
+    1.3439999999991414
+   ],
+   [
+    "aten::bmm",
+    1.0880000000001928
+   ],
+   [
+    "Activity Buffer Request",
+    0.22299999999995634
+   ]
+  ],
+  "names": [
+   [
+    "_ZN7cutlass7Kernel2I66cutlass_80_wmma_tensorop_f16_s161616gemm_f16_16x16_128x2_tn_align8EEvNT_6ParamsE",
+    6593.842000000004
+   ],
+   [
+    "_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_22gpu_kernel_impl_nocastIZZZNS0_23direct_copy_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE1_clEvENKUlvE8_clEvEUlN3c104HalfEE_EEvS4_RKT_EUliE_EEviT1_",
+    3782.320999999987
+   ],
+   [
+    "_Z40fmha_cutlassF_f16_aligned_64x128_rf_sm80N22PyTorchMemEffAttention15AttentionKernelIN7cutlass6half_tENS1_4arch4Sm80ELb1ELi64ELi128ELi128ELb1ELb1EE6ParamsE",
+    3285.0799999999745
+   ],
+   [
+    "_ZN7cutlass7Kernel2I66cutlass_80_wmma_tensorop_f16_s161616gemm_f16_16x16_128x1_tn_align8EEvNT_6ParamsE",
+    501.42600000000175
+   ],
+   [
+    "_ZN2at6native24vectorized_gather_kernelILi16ExEEvPcS2_PT0_ixxxxb",
+    372.9919999999888
+   ],
+   [
+    "_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_22gpu_kernel_impl_nocastINS0_13BinaryFunctorIN3c104HalfES5_S5_NS0_15binary_internal10MulFunctorIfEEEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_",
+    300.808999999992
+   ],
+   [
+    "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_15CUDAFunctor_addIN3c104HalfEEESt5arrayIPcLy3EEEEviT0_T1_",
+    108.6300000000042
+   ],
+   [
+    "_ZN2at6native27unrolled_elementwise_kernelIZZZNS0_23direct_copy_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE1_clEvENKUlvE5_clEvEUlfE_St5arrayIPcLy2EELi4E23TrivialOffsetCalculatorILi1EjESB_NS0_6memory12LoadWithCastILi1EEENSC_13StoreWithCastILi1EEEEEviT_T0_T2_T3_T4_T5_",
+    106.55300000000125
+   ],
+   [
+    "_ZN2at6native13reduce_kernelILi512ELi1ENS0_8ReduceOpIfNS0_7MeanOpsIffffEEjfLi4ELi4EEEEEvT1_",
+    103.987999999968
+   ],
+   [
+    "_ZN2at6native24index_elementwise_kernelILi128ELi4EZNS0_22index_copy_kernel_implINS0_10OpaqueTypeILi2EEEEEvRNS_14TensorIteratorExxxEUliE_EEvxT1_",
+    100.0539999999969
+   ],
+   [
+    "_ZN2at6native40_GLOBAL__N__0b46c3ea_8_Shape_cu_85d9f36c19CatArrayBatchedCopyINS1_10OpaqueTypeILj2EEEjLi4ELi64ELi64EEEvPT_NS1_25CatArrInputTensorMetadataIS5_T0_XT2_EXT3_EEENS1_16TensorSizeStrideIS8_Lj4EEEiS8_",
+    96.8579999999647
+   ],
+   [
+    "_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_22gpu_kernel_impl_nocastIZZZNS0_15neg_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE0_clEvENKUlvE6_clEvEUlN3c104HalfEE_EEvS4_RKT_EUliE_EEviT1_",
+    81.30200000000195
+   ]
+  ]
+ }
+]

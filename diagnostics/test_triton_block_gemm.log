@@ -1,0 +1,5 @@
+{'batch': 2, 'finite_match': True, 'top1_match': True, 'max_abs': 0.0}
+{'batch': 4, 'finite_match': True, 'top1_match': True, 'max_abs': 0.0}
+{'batch': 8, 'finite_match': True, 'top1_match': True, 'max_abs': 0.0}
+{'batch': 16, 'finite_match': True, 'top1_match': True, 'max_abs': 0.0}
+{'batch': 32, 'finite_match': True, 'top1_match': True, 'max_abs': 0.0}

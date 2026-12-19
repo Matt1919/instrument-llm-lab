@@ -1,0 +1,4 @@
+PASS 28 correctness cases, 142 forced steps, 240 pairs in AB/BA order, 15 Q35 block scenarios
+PASS 36 probes, 374 steps, 90 batch comparisons, 225 head trials
+PASS 30 traces, 180 responses, 19 unique job IDs, 10 matched grouping trials, 32 timings and 16 operator profiles
+PASS local source hashes 11 original token oracle, two Git commits and model weight digests

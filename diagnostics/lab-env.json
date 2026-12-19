@@ -1,0 +1,31 @@
+{
+ "env": {
+  "seed": 211,
+  "torch": "2.11.0+cu128",
+  "transformers": "4.55.4",
+  "gpu": "NVIDIA GeForce RTX 5070",
+  "cuda": "12.8",
+  "dtype": "FP16",
+  "python": "3.11.15",
+  "model": [
+   "Qwen/Qwen2.5-1.5B-Instruct",
+   "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+  ],
+  "weights": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+  "tokenizer": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+  "template": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+  "hashes": {
+   "serving/common.py": "3d6869c97b6b8128e6137666c4efb4ac9a607a824e4d8fb998da152be507770a",
+   "tasks.py": "fdc913b8f49190239ee33f5cc3c875d99a213c5b92a99f706b78838e2711ca8e",
+   "data/cases.jsonl": "b107a20ab77144326e5596701013ef4163b3826e49dc09698f84c75f32607a66",
+   "experiments/data/fresh.jsonl": "87dee471f7f69d9d949397e068e22c201392f5c1996d4fe6a7a8a4c48c73b7ea",
+   "online/engine.py": "b3092d7e283737f517cabfd3dc6097ef60fdecfefdd24df651359fd5e5293d72",
+   "serving/runtime.py": "1bb190cd9ef5bcabed159a26e969268cec78acb847e35aadc92b75e8a9705ae5",
+   "online/design.py": "61b675ac789665b6479868d31de5ca94cf0dbc99d411c565ddfbb184aef77c18",
+   "online/bench.py": "51b690c1233d00092ec6f74972e04e380a97a1eadfffd3aae98f2f053d97991c",
+   "online/transport.py": "784ce9c53b7639656dc7d5c0fba52b8db7c450173d4f55f41c5aff91b3ec392b"
+  }
+ },
+ "source": "original offline checkpoint checked by serving.common.load",
+ "gpu": "36.11, 7 %, 6108 MiB, 2625 MHz"
+}
