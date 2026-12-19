@@ -1,0 +1,66 @@
+{
+  "local": {
+    "arrival": {
+      "none": {
+        "existing": 8.5661,
+        "new": null,
+        "single_step": 12
+      },
+      "short": {
+        "existing": 38.0001,
+        "new": 28.8373,
+        "single_step": 0
+      },
+      "long": {
+        "existing": 122.8942,
+        "new": 113.4514,
+        "single_step": 0
+      }
+    },
+    "gaps": 2452,
+    "over25": 302,
+    "over100": 45,
+    "mixed": 0
+  },
+  "vllm": {
+    "arrival": {
+      "none": {
+        "existing": 8.5614,
+        "new": null,
+        "single_step": 12
+      },
+      "short": {
+        "existing": 19.9244,
+        "new": 19.9244,
+        "single_step": 12
+      },
+      "long": {
+        "existing": 102.7275,
+        "new": 102.7275,
+        "single_step": 12
+      }
+    },
+    "gaps": 2452,
+    "over25": 82,
+    "over100": 41,
+    "mixed": 157
+  },
+  "capture": {
+    "short1": {
+      "graph": 16.5166,
+      "eager": 26.0822
+    },
+    "long1": {
+      "graph": 110.2255,
+      "eager": 113.3337
+    },
+    "short4": {
+      "graph": 59.3424,
+      "eager": 63.2113
+    },
+    "mixed4": {
+      "graph": 158.0029,
+      "eager": 161.3728
+    }
+  }
+}

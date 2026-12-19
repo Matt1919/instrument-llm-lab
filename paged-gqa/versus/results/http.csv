@@ -1,0 +1,5 @@
+load,worker,requests,output_tokens,tokens_s,p95_first_ms,p50_gap_ms,p95_gap_ms,p95_finish_ms,p95_queue_ms,mixed_steps,decode_graph_replays,rate_pass_1,rate_pass_2
+high,local,120,1346,140.945,128.26,8.82,49.2,337.77,75.74,0,493,137.822,151.918
+high,vllm,120,1346,160.048,113.47,8.82,23.68,258.64,51.5,98,519,156.234,166.149
+burst,local,120,1346,155.6,356.3,8.86,40.62,453.27,313.22,0,451,153.477,162.71
+burst,vllm,120,1346,175.633,298.3,8.87,22.81,397.62,259.32,59,415,173.031,184.726

@@ -1,5 +1,7 @@
 # Paged GQA decode in Triton
 
+[Same-environment vLLM comparison](versus/) · [HTTP data](versus/results/http.csv) · [Controlled request arrivals](versus/results/diagnostics.json)
+
 **[Multi-step inference and HTTP measurements](streaming/)** · [Packed prefill](streaming/packed.py) · [Run the service](streaming/README.md#run-the-service)
 
 [Interactive latency plots](https://matt1919.github.io/instrument-llm-lab/paged-gqa/) · [Kernel](paged_gqa.py) · [All timings](results/bench.csv) · [Measurement notes](RESULTS.md)
