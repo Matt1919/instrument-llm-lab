@@ -1,5 +1,7 @@
 # Paged GQA decode in Triton
 
+[Mixed scheduling and dynamic prefill](mixed/) · [Three-engine benchmark](mixed/results/http.csv) · [Offline report](mixed/index.html)
+
 [Same-environment vLLM comparison](versus/) · [HTTP data](versus/results/http.csv) · [Controlled request arrivals](versus/results/diagnostics.json)
 
 **[Multi-step inference and HTTP measurements](streaming/)** · [Packed prefill](streaming/packed.py) · [Run the service](streaming/README.md#run-the-service)

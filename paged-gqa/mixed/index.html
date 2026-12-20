@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>混合调度与动态预填充 | Qwen2.5 · RTX 5070</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#18272a;background:#fdfdfb;font:16px/1.75 "Times New Roman","Microsoft YaHei",sans-serif}
+main{max-width:946px;padding:42px 28px 66px;margin:auto}
+header{border-top:3px solid #153e40;padding-top:16px}
+.small,small,footer{color:#526469;font-size:14px}
+h1,h2,b,strong{color:#104e4c}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.32;margin:18px 0 12px}
+h2{font-size:21px;margin:34px 0 9px}
+p{margin:10px 0 15px}.lead{font-size:18px}
+.scroll{overflow-x:auto;margin:16px 0 12px}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums;border-block:1.5pt solid #273e40}
+th,td{text-align:right;padding:6px 11px}
+th{font:600 14px "Microsoft YaHei",sans-serif;padding-block:11px;border-bottom:.75pt solid #506365}
+td:first-child,th:first-child{text-align:left}
+#primary tr:nth-child(3n) td{color:#005953;font-weight:bold}
+#primary tr:nth-child(4) td{padding-top:14px}
+footer{margin-top:34px;padding-top:12px;border-top:1px solid #abc0ba}
+@media(max-width:600px){main{padding:24px 16px}th,td{padding:6px 8px}}
+@media print{@page{size:A4;margin:16mm}main{padding:0}body{font-size:11pt;line-height:1.5}h1{font-size:22pt}h2{font-size:14pt;margin-top:15px}th{font-size:10pt}th,td{padding:5px 6px}.scroll{overflow:visible}section{break-inside:avoid}#details{break-before:page}}
+</style></head><body><main>
+<header><div class="small">INSTRUMENT LLM LAB　/　服务端推理实验　·　Qwen2.5-1.5B-Instruct　·　RTX 5070</div>
+<h1>新请求到来时，如何让已有请求继续生成？</h1>
+<p class="lead">将新提示词和已有请求的下一个词元放入同一次前向计算，并为短输入回放 CUDA 图。与本轮 vLLM 相比，配对输出吞吐在错峰到达时为 <b>+9.31%</b>，突发到达时为 <b>+12.79%</b>。</p></header>
+<section id="primary"><h2>01　客户端实际等待时间</h2>
+<div class="scroll"><table><thead><tr><th>到达</th><th>引擎</th><th>输出 tok/s ↑</th><th>首词 ↓</th><th>词间隔 ↓</th><th>完成 ↓</th><th>排队 ↓</th></tr></thead><tbody><tr><td>错峰</td><td>原版</td><td>118.02</td><td>189.77</td><td>73.19</td><td>401.39</td><td>130.61</td></tr><tr><td>错峰</td><td>vLLM</td><td>143.28</td><td>111.03</td><td>36.98</td><td>305.79</td><td>51.45</td></tr><tr><td>错峰</td><td>优化版</td><td>163.07</td><td>117.08</td><td>22.10</td><td>250.10</td><td>57.91</td></tr><tr><td>突发</td><td>原版</td><td>138.88</td><td>413.37</td><td>65.15</td><td>512.87</td><td>352.16</td></tr><tr><td>突发</td><td>vLLM</td><td>164.25</td><td>320.21</td><td>35.01</td><td>427.65</td><td>278.86</td></tr><tr><td>突发</td><td>优化版</td><td>185.31</td><td>283.09</td><td>20.88</td><td>376.26</td><td>254.56</td></tr></tbody></table></div>
+<p class="small">每行 20 组，每组 6 个请求，包含 1 份长手册与 5 条短问题。错峰按每秒 16 个请求加抖动发送，突发为同时发出。吞吐取各组中位数，延迟为合并样本的 P95，单位均为毫秒。完成时间从每条请求发出算起，包含排队。词间隔取逐个输出事件之间的时间。</p></section>
+<section><h2>02　换一次运行顺序，结果是否保持？</h2>
+<div class="scroll"><table><thead><tr><th>到达</th><th>对照</th><th>配对增幅</th><th>胜出组数</th><th>第一轮</th><th>第二轮</th></tr></thead><tbody><tr><td>错峰</td><td>原版</td><td>+31.23%</td><td>10 / 10</td><td>+33.03%</td><td>+29.96%</td></tr><tr><td>错峰</td><td>vLLM</td><td>+9.31%</td><td>10 / 10</td><td>+7.60%</td><td>+10.33%</td></tr><tr><td>突发</td><td>原版</td><td>+32.46%</td><td>10 / 10</td><td>+34.66%</td><td>+33.90%</td></tr><tr><td>突发</td><td>vLLM</td><td>+12.79%</td><td>10 / 10</td><td>+11.12%</td><td>+15.56%</td></tr></tbody></table></div>
+<p>首轮依次跑原版、vLLM、优化版，次轮顺序相反。相同种子对应相同输入和计划到达时间。先为每个种子平均两次吞吐，再计算优化版相对对照的比值，取 10 个比值的中位数。两轮各列单独配对，表中增幅与直接相除的吞吐中位数可能不同。</p>
+<p><b>跨轮复核</b>　上次存档的 vLLM 在相同配置下跑得更快。以其为参照，错峰与突发的配对差距分别为 +0.80% 和 +2.35%。系统负载和频率未锁定，无法将两次测试的差异归因于某一硬件或软件因素。</p></section>
+<section id="details"><h2>03　固定输入拆分耗时</h2>
+<div class="scroll"><table><thead><tr><th>输入</th><th>原版首词</th><th>vLLM 首词</th><th>新版首词</th><th>原版解码</th><th>vLLM 解码</th><th>新版解码</th></tr></thead><tbody><tr><td>单短</td><td>48.92</td><td>35.64</td><td>16.85</td><td>7.62</td><td>8.28</td><td>7.62</td></tr><tr><td>单长</td><td>113.07</td><td>101.11</td><td>106.09</td><td>7.77</td><td>8.60</td><td>7.81</td></tr><tr><td>四短</td><td>65.91</td><td>55.84</td><td>56.68</td><td>8.67</td><td>9.09</td><td>8.63</td></tr><tr><td>一长三短</td><td>160.31</td><td>141.72</td><td>150.91</td><td>8.78</td><td>9.27</td><td>8.76</td></tr></tbody></table></div>
+<p class="small">首词含接收请求和首次前向，解码为随后 10 步平均每步时间。每格取 14 次中位数，单位为毫秒。单短 254 词元，单长 1,720 词元。另有每格 6 次 CUDA 探针，计时范围有差异，未混入表中。</p></section>
+<section><h2>04　插入一条新请求的代价</h2>
+<div class="scroll"><table><thead><tr><th>新请求</th><th>两项关闭</th><th>只混合</th><th>只回放</th><th>两项开启</th></tr></thead><tbody><tr><td>无插入</td><td>8.68</td><td>8.65</td><td>8.85</td><td>8.94</td></tr><tr><td>224 tokens</td><td>64.62</td><td>59.35</td><td>26.14</td><td>17.65</td></tr><tr><td>1,720 tokens</td><td>116.37</td><td>107.19</td><td>116.27</td><td>107.15</td></tr></tbody></table></div>
+<p>三条请求各生成两个词元后，测它们等到下一次输出的时间。每格为 12 次中位数，单位为毫秒。四组都使用新内核，分别切换混合调度和预填充图。长输入超过图上限，仍需执行完整预填充。</p>
+<div class="scroll"><table><thead><tr><th>到达</th><th>混合步</th><th>含新请求步</th><th>命中图</th><th>回退</th><th>填充比例</th></tr></thead><tbody><tr><td>错峰</td><td>96</td><td>116</td><td>96</td><td>20</td><td>3.1%</td></tr><tr><td>突发</td><td>59</td><td>79</td><td>59</td><td>20</td><td>2.4%</td></tr></tbody></table></div>
+<p>实际 HTTP 测试中，仅含短提示词的预填充步中位耗时为 18.10 ms，vLLM 为 33.51 ms。包含长手册的步骤用时 108.58 ms，vLLM 为 101.68 ms。不同引擎的每步组合会变化，固定输入对照见上表。</p>
+<p class="small">混合步同时输出新旧请求的词元。图容量按总输入长度取整，最多 1,088 词元。每次替换位置、页表、写入地址及输出索引。填充比例只统计含新请求的步骤。</p></section>
+<section><h2>05　显存与验证范围</h2>
+<div class="scroll"><table><thead><tr><th>引擎</th><th>预热后分配</th><th>HTTP 峰值</th><th>预留峰值</th><th>启动 1 (s)</th><th>启动 2 (s)</th></tr></thead><tbody><tr><td>原版</td><td>3309</td><td>3452</td><td>4048</td><td>25.18</td><td>9.92</td></tr><tr><td>vLLM</td><td>3324</td><td>3464</td><td>3598</td><td>61.12</td><td>28.92</td></tr><tr><td>优化版</td><td>3318</td><td>3460</td><td>5000</td><td>28.73</td><td>29.20</td></tr></tbody></table></div>
+<p class="small">显存单位为 MiB，取两轮较大值。PyTorch 预留峰值覆盖预热后的 HTTP 与固定批次测试，包含缓存分配器的空闲块。启动列为进程内模型和引擎准备时间，未计入 HTTP 吞吐。</p>
+<p>720 条 HTTP 请求的 8076 个输出词元与参考序列逐一相符。另验 19 条题库输入、4 条较长生成、取消、页回收及 144 次受控插入。7 个注意力样例相对 FP32 参考的最大绝对误差为 0.001155。</p></section>
+<footer>Windows 11　·　FP16　·　单 GPU　·　并发上限 4　·　上下文 2,048　·　KV 224 MiB　·　禁用前缀复用<br>
+vLLM 0.22.1+cu132 Windows 社区版，Triton Attention，同步引擎仅解码回放。三组共用本机 HTTP 传输和已有题库，贪心生成至 EOS 或 12 词元。结果限于此配置，未覆盖 Linux 生产服务、长输出或持续饱和负载。</footer>
+</main></body></html>

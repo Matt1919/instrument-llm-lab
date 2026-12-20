@@ -1,0 +1,78 @@
+{
+ "engine": "vllm",
+ "run": 1,
+ "env": {
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.14",
+  "gpu": "NVIDIA GeForce RTX 5070",
+  "cuda": "13.0",
+  "driver": "621.24",
+  "packages": {
+   "torch": "2.11.0+cu130",
+   "triton-windows": "3.6.0.post26",
+   "transformers": "5.7.0",
+   "vllm": "0.22.1+cu132"
+  },
+  "trace": "b72d4084c6db80cd3eb189b559d4a28aceb4538a51124c1ab808beb44b265be9",
+  "sources": {
+   "online/transport.py": "784ce9c53b7639656dc7d5c0fba52b8db7c450173d4f55f41c5aff91b3ec392b",
+   "online/engine.py": "b3092d7e283737f517cabfd3dc6097ef60fdecfefdd24df651359fd5e5293d72",
+   "online/compare.py": "da811465bbe68e9d93605628c710a288704dd8dbed0b911efc9a75e5286d4107",
+   "serving/pages.py": "52794f4c6fdb8794aea8cdee287934c76570abac332bf8ea6d52d7e47b334060",
+   "serving/runtime.py": "1bb190cd9ef5bcabed159a26e969268cec78acb847e35aadc92b75e8a9705ae5",
+   "paged-gqa/paged_gqa.py": "91a87024b5c8d457a71a0f3b8565c5dd476176a265fa2176e84aebb3b305cc32",
+   "paged-gqa/streaming/backend.py": "1c8dc8f91808525cc439d3872a6a931d0cfa88d9e0efda0bd56927ab007e21e8",
+   "paged-gqa/streaming/packed.py": "94e70ee2b28d45d710540b859f9dfa8f9733a6f08422599b185f49883b173493",
+   "paged-gqa/streaming/workload.py": "648d85c9c66dddc5055df8d9e1e442b4ca357f35abe09534fc414070c677ee43",
+   "paged-gqa/versus/design.py": "7db123c1bb48aa01e57f735ae5bcacd3bef5227399ba5773608800872bac136a",
+   "paged-gqa/versus/runner.py": "a4da9f1d6d617d994e620f1cace947948aeddd125df45a1144b8c63091fbe69f"
+  },
+  "weights": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+  "tokenizer": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+  "template": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583"
+ },
+ "config": {
+  "args": {
+   "dtype": "float16",
+   "max_model_len": 2048,
+   "max_num_seqs": 4,
+   "max_num_batched_tokens": 8192,
+   "enable_chunked_prefill": true,
+   "enable_prefix_caching": false,
+   "enforce_eager": false,
+   "async_scheduling": false,
+   "disable_log_stats": true,
+   "tensor_parallel_size": 1,
+   "seed": 211,
+   "gpu_memory_utilization": 0.48,
+   "kv_cache_memory_bytes": 234881024,
+   "generation_config": "vllm",
+   "attention_backend": "TRITON_ATTN",
+   "block_size": 16,
+   "compilation_config": {
+    "mode": 0,
+    "cudagraph_mode": "FULL_DECODE_ONLY",
+    "cudagraph_capture_sizes": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  "pages": 512,
+  "kv_bytes": 234881024,
+  "mode": "FULL_DECODE_ONLY",
+  "captures": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "budget": 8192
+ },
+ "setup_s": 61.11606140001095,
+ "allocated": 3485348864,
+ "warm_replays": 81,
+ "peak_http": 3632306176
+}

@@ -16,7 +16,7 @@ def read(path):
     return json.loads(path.read_text(encoding="utf8"))
 
 
-def validate(folder, name, run, first):
+def validate(folder, name, run, first, *, validate_config=None):
     meta = read(folder / "meta.json")
     env, cfg = meta["env"], meta["config"]
     require((meta["engine"], meta["run"]) == (name, run), "wrong metadata")
@@ -29,7 +29,9 @@ def validate(folder, name, run, first):
     for k in ("weights", "tokenizer", "template"):
         require(env[k] == first["env"][k], k)
     require(cfg["pages"] == 512 and cfg["kv_bytes"] == 224 * 2**20, "KV budget")
-    if name == "local":
+    if validate_config is not None:
+        validate_config(meta)
+    elif name == "local":
         require(
             cfg["method"] == "graph-packed-split" and len(cfg["captures"]) == 12,
             "local",
