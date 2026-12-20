@@ -1,0 +1,2085 @@
+{
+ "env": {
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.14",
+  "gpu": "NVIDIA GeForce RTX 5070",
+  "cuda": "13.0",
+  "driver": "621.24",
+  "packages": {
+   "torch": "2.11.0+cu130",
+   "triton-windows": "3.6.0.post26",
+   "transformers": "5.7.0",
+   "vllm": "0.22.1+cu132"
+  },
+  "trace": "b72d4084c6db80cd3eb189b559d4a28aceb4538a51124c1ab808beb44b265be9",
+  "sources": {
+   "online/transport.py": "784ce9c53b7639656dc7d5c0fba52b8db7c450173d4f55f41c5aff91b3ec392b",
+   "online/engine.py": "b3092d7e283737f517cabfd3dc6097ef60fdecfefdd24df651359fd5e5293d72",
+   "online/compare.py": "da811465bbe68e9d93605628c710a288704dd8dbed0b911efc9a75e5286d4107",
+   "serving/pages.py": "52794f4c6fdb8794aea8cdee287934c76570abac332bf8ea6d52d7e47b334060",
+   "serving/runtime.py": "1bb190cd9ef5bcabed159a26e969268cec78acb847e35aadc92b75e8a9705ae5",
+   "paged-gqa/paged_gqa.py": "91a87024b5c8d457a71a0f3b8565c5dd476176a265fa2176e84aebb3b305cc32",
+   "paged-gqa/streaming/backend.py": "1c8dc8f91808525cc439d3872a6a931d0cfa88d9e0efda0bd56927ab007e21e8",
+   "paged-gqa/streaming/packed.py": "94e70ee2b28d45d710540b859f9dfa8f9733a6f08422599b185f49883b173493",
+   "paged-gqa/streaming/workload.py": "648d85c9c66dddc5055df8d9e1e442b4ca357f35abe09534fc414070c677ee43",
+   "paged-gqa/versus/design.py": "7db123c1bb48aa01e57f735ae5bcacd3bef5227399ba5773608800872bac136a",
+   "paged-gqa/versus/runner.py": "a4da9f1d6d617d994e620f1cace947948aeddd125df45a1144b8c63091fbe69f"
+  },
+  "weights": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+  "tokenizer": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+  "template": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583"
+ },
+ "code": "0ca8a1331afcd94478c00621c8696d633d2d19a8405c194b4a2c17ad00cf0573",
+ "trials": [
+  {
+   "rep": 0,
+   "single": {
+    "mixed": {
+     "shape": "long1",
+     "rep": 0,
+     "add_ms": 0.0068,
+     "first_ms": 116.0079,
+     "decode_ms": 80.3076,
+     "steps": 10,
+     "initial": [
+      1
+     ],
+     "prefills": 1,
+     "replays": 10,
+     "errors": []
+    },
+    "chunked": {
+     "shape": "long1",
+     "rep": 0,
+     "add_ms": 0.0014,
+     "first_ms": 114.5811,
+     "decode_ms": 78.1797,
+     "steps": 10,
+     "initial": [
+      1
+     ],
+     "prefills": 1,
+     "replays": 10,
+     "errors": []
+    }
+   },
+   "inject": {
+    "chunked": {
+     "kind": "long",
+     "rep": 0,
+     "steps": [
+      [
+       53.5199,
+       [
+        1,
+        1,
+        1
+       ],
+       0
+      ],
+      [
+       116.1909,
+       [
+        2,
+        2,
+        2
+       ],
+       1
+      ]
+     ],
+     "replays": 2,
+     "existing_ms": 53.5199,
+     "new_ms": 116.1909,
+     "correct": true
+    },
+    "mixed": {
+     "kind": "long",
+     "rep": 0,
+     "steps": [
+      [
+       117.4447,
+       [
+        1,
+        1,
+        1
+       ],
+       1
+      ]
+     ],
+     "replays": 0,
+     "existing_ms": 117.4447,
+     "new_ms": 117.4447,
+     "correct": true
+    },
+    "whole": {
+     "kind": "long",
+     "rep": 0,
+     "steps": [
+      [
+       113.2151,
+       [
+        1,
+        1,
+        1
+       ],
+       1
+      ]
+     ],
+     "replays": 1,
+     "existing_ms": 113.2151,
+     "new_ms": 113.2151,
+     "correct": true
+    }
+   }
+  },
+  {
+   "rep": 1,
+   "single": {
+    "chunked": {
+     "shape": "long1",
+     "rep": 1,
+     "add_ms": 0.0011,
+     "first_ms": 114.9146,
+     "decode_ms": 84.901,
+     "steps": 10,
+     "initial": [
+      1
+     ],
+     "prefills": 1,
+     "replays": 10,
+     "errors": []
+    },
+    "mixed": {
+     "shape": "long1",
+     "rep": 1,
+     "add_ms": 0.002,
+     "first_ms": 115.8633,
+     "decode_ms": 80.1888,
+     "steps": 10,
+     "initial": [
+      1
+     ],
+     "prefills": 1,
+     "replays": 10,
+     "errors": []
+    }
+   },
+   "inject": {
+    "whole": {
+     "kind": "long",
+     "rep": 1,
+     "steps": [
+      [
+       112.1204,
+       [
+        1,
+        1,
+        1
+       ],
+       1
+      ]
+     ],
+     "replays": 1,
+     "existing_ms": 112.1204,
+     "new_ms": 112.1204,
+     "correct": true
+    },
+    "chunked": {
+     "kind": "long",
+     "rep": 1,
+     "steps": [
+      [
+       59.9965,
+       [
+        1,
+        1,
+        1
+       ],
+       0
+      ],
+      [
+       116.7155,
+       [
+        2,
+        2,
+        2
+       ],
+       1
+      ]
+     ],
+     "replays": 2,
+     "existing_ms": 59.9965,
+     "new_ms": 116.7155,
+     "correct": true
+    },
+    "mixed": {
+     "kind": "long",
+     "rep": 1,
+     "steps": [
+      [
+       118.1472,
+       [
+        1,
+        1,
+        1
+       ],
+       1
+      ]
+     ],
+     "replays": 0,
+     "existing_ms": 118.1472,
+     "new_ms": 118.1472,
+     "correct": true
+    }
+   }
+  },
+  {
+   "rep": 2,
+   "single": {
+    "mixed": {
+     "shape": "long1",
+     "rep": 2,
+     "add_ms": 0.0031,
+     "first_ms": 117.4543,
+     "decode_ms": 84.7967,
+     "steps": 10,
+     "initial": [
+      1
+     ],
+     "prefills": 1,
+     "replays": 10,
+     "errors": []
+    },
+    "chunked": {
+     "shape": "long1",
+     "rep": 2,
+     "add_ms": 0.0026,
+     "first_ms": 114.4961,
+     "decode_ms": 84.0413,
+     "steps": 10,
+     "initial": [
+      1
+     ],
+     "prefills": 1,
+     "replays": 10,
+     "errors": []
+    }
+   },
+   "inject": {
+    "chunked": {
+     "kind": "long",
+     "rep": 2,
+     "steps": [
+      [
+       60.8859,
+       [
+        1,
+        1,
+        1
+       ],
+       0
+      ],
+      [
+       122.8516,
+       [
+        2,
+        2,
+        2
+       ],
+       1
+      ]
+     ],
+     "replays": 2,
+     "existing_ms": 60.8859,
+     "new_ms": 122.8516,
+     "correct": true
+    },
+    "whole": {
+     "kind": "long",
+     "rep": 2,
+     "steps": [
+      [
+       124.1322,
+       [
+        1,
+        1,
+        1
+       ],
+       1
+      ]
+     ],
+     "replays": 1,
+     "existing_ms": 124.1322,
+     "new_ms": 124.1322,
+     "correct": true
+    },
+    "mixed": {
+     "kind": "long",
+     "rep": 2,
+     "steps": [
+      [
+       125.1893,
+       [
+        1,
+        1,
+        1
+       ],
+       1
+      ]
+     ],
+     "replays": 0,
+     "existing_ms": 125.1893,
+     "new_ms": 125.1893,
+     "correct": true
+    }
+   }
+  },
+  {
+   "rep": 3,
+   "single": {
+    "chunked": {
+     "shape": "long1",
+     "rep": 3,
+     "add_ms": 0.0051,
+     "first_ms": 119.4038,
+     "decode_ms": 89.0814,
+     "steps": 10,
+     "initial": [
+      1
+     ],
+     "prefills": 1,
+     "replays": 10,
+     "errors": []
+    },
+    "mixed": {
+     "shape": "long1",
+     "rep": 3,
+     "add_ms": 0.0026,
+     "first_ms": 123.5407,
+     "decode_ms": 90.642,
+     "steps": 10,
+     "initial": [
+      1
+     ],
+     "prefills": 1,
+     "replays": 10,
+     "errors": []
+    }
+   },
+   "inject": {
+    "whole": {
+     "kind": "long",
+     "rep": 3,
+     "steps": [
+      [
+       117.0789,
+       [
+        1,
+        1,
+        1
+       ],
+       1
+      ]
+     ],
+     "replays": 1,
+     "existing_ms": 117.0789,
+     "new_ms": 117.0789,
+     "correct": true
+    },
+    "mixed": {
+     "kind": "long",
+     "rep": 3,
+     "steps": [
+      [
+       111.476,
+       [
+        1,
+        1,
+        1
+       ],
+       1
+      ]
+     ],
+     "replays": 0,
+     "existing_ms": 111.476,
+     "new_ms": 111.476,
+     "correct": true
+    },
+    "chunked": {
+     "kind": "long",
+     "rep": 3,
+     "steps": [
+      [
+       58.7581,
+       [
+        1,
+        1,
+        1
+       ],
+       0
+      ],
+      [
+       119.1953,
+       [
+        2,
+        2,
+        2
+       ],
+       1
+      ]
+     ],
+     "replays": 2,
+     "existing_ms": 58.7581,
+     "new_ms": 119.1953,
+     "correct": true
+    }
+   }
+  },
+  {
+   "rep": 4,
+   "single": {
+    "chunked": {
+     "shape": "long1",
+     "rep": 4,
+     "add_ms": 0.0018,
+     "first_ms": 111.1249,
+     "decode_ms": 80.0899,
+     "steps": 10,
+     "initial": [
+      1
+     ],
+     "prefills": 1,
+     "replays": 10,
+     "errors": []
+    },
+    "mixed": {
+     "shape": "long1",
+     "rep": 4,
+     "add_ms": 0.0023,
+     "first_ms": 118.3196,
+     "decode_ms": 85.5177,
+     "steps": 10,
+     "initial": [
+      1
+     ],
+     "prefills": 1,
+     "replays": 10,
+     "errors": []
+    }
+   },
+   "inject": {
+    "mixed": {
+     "kind": "long",
+     "rep": 4,
+     "steps": [
+      [
+       120.7037,
+       [
+        1,
+        1,
+        1
+       ],
+       1
+      ]
+     ],
+     "replays": 0,
+     "existing_ms": 120.7037,
+     "new_ms": 120.7037,
+     "correct": true
+    },
+    "whole": {
+     "kind": "long",
+     "rep": 4,
+     "steps": [
+      [
+       120.0021,
+       [
+        1,
+        1,
+        1
+       ],
+       1
+      ]
+     ],
+     "replays": 1,
+     "existing_ms": 120.0021,
+     "new_ms": 120.0021,
+     "correct": true
+    },
+    "chunked": {
+     "kind": "long",
+     "rep": 4,
+     "steps": [
+      [
+       58.8521,
+       [
+        1,
+        1,
+        1
+       ],
+       0
+      ],
+      [
+       116.1531,
+       [
+        2,
+        2,
+        2
+       ],
+       1
+      ]
+     ],
+     "replays": 2,
+     "existing_ms": 58.8521,
+     "new_ms": 116.1531,
+     "correct": true
+    }
+   }
+  },
+  {
+   "rep": 5,
+   "single": {
+    "mixed": {
+     "shape": "long1",
+     "rep": 5,
+     "add_ms": 0.0028,
+     "first_ms": 116.3356,
+     "decode_ms": 83.6309,
+     "steps": 10,
+     "initial": [
+      1
+     ],
+     "prefills": 1,
+     "replays": 10,
+     "errors": []
+    },
+    "chunked": {
+     "shape": "long1",
+     "rep": 5,
+     "add_ms": 0.0017,
+     "first_ms": 115.1001,
+     "decode_ms": 82.3032,
+     "steps": 10,
+     "initial": [
+      1
+     ],
+     "prefills": 1,
+     "replays": 10,
+     "errors": []
+    }
+   },
+   "inject": {
+    "chunked": {
+     "kind": "long",
+     "rep": 5,
+     "steps": [
+      [
+       58.3208,
+       [
+        1,
+        1,
+        1
+       ],
+       0
+      ],
+      [
+       116.8509,
+       [
+        2,
+        2,
+        2
+       ],
+       1
+      ]
+     ],
+     "replays": 2,
+     "existing_ms": 58.3208,
+     "new_ms": 116.8509,
+     "correct": true
+    },
+    "whole": {
+     "kind": "long",
+     "rep": 5,
+     "steps": [
+      [
+       114.3346,
+       [
+        1,
+        1,
+        1
+       ],
+       1
+      ]
+     ],
+     "replays": 1,
+     "existing_ms": 114.3346,
+     "new_ms": 114.3346,
+     "correct": true
+    },
+    "mixed": {
+     "kind": "long",
+     "rep": 5,
+     "steps": [
+      [
+       121.3532,
+       [
+        1,
+        1,
+        1
+       ],
+       1
+      ]
+     ],
+     "replays": 0,
+     "existing_ms": 121.3532,
+     "new_ms": 121.3532,
+     "correct": true
+    }
+   }
+  },
+  {
+   "rep": 6,
+   "single": {
+    "chunked": {
+     "shape": "long1",
+     "rep": 6,
+     "add_ms": 0.0022,
+     "first_ms": 117.6191,
+     "decode_ms": 81.7974,
+     "steps": 10,
+     "initial": [
+      1
+     ],
+     "prefills": 1,
+     "replays": 10,
+     "errors": []
+    },
+    "mixed": {
+     "shape": "long1",
+     "rep": 6,
+     "add_ms": 0.005,
+     "first_ms": 122.4155,
+     "decode_ms": 91.2031,
+     "steps": 10,
+     "initial": [
+      1
+     ],
+     "prefills": 1,
+     "replays": 10,
+     "errors": []
+    }
+   },
+   "inject": {
+    "mixed": {
+     "kind": "long",
+     "rep": 6,
+     "steps": [
+      [
+       124.127,
+       [
+        1,
+        1,
+        1
+       ],
+       1
+      ]
+     ],
+     "replays": 0,
+     "existing_ms": 124.127,
+     "new_ms": 124.127,
+     "correct": true
+    },
+    "whole": {
+     "kind": "long",
+     "rep": 6,
+     "steps": [
+      [
+       116.4353,
+       [
+        1,
+        1,
+        1
+       ],
+       1
+      ]
+     ],
+     "replays": 1,
+     "existing_ms": 116.4353,
+     "new_ms": 116.4353,
+     "correct": true
+    },
+    "chunked": {
+     "kind": "long",
+     "rep": 6,
+     "steps": [
+      [
+       59.4246,
+       [
+        1,
+        1,
+        1
+       ],
+       0
+      ],
+      [
+       118.9361,
+       [
+        2,
+        2,
+        2
+       ],
+       1
+      ]
+     ],
+     "replays": 2,
+     "existing_ms": 59.4246,
+     "new_ms": 118.9361,
+     "correct": true
+    }
+   }
+  },
+  {
+   "rep": 7,
+   "single": {
+    "mixed": {
+     "shape": "long1",
+     "rep": 7,
+     "add_ms": 0.0031,
+     "first_ms": 114.94,
+     "decode_ms": 83.4438,
+     "steps": 10,
+     "initial": [
+      1
+     ],
+     "prefills": 1,
+     "replays": 10,
+     "errors": []
+    },
+    "chunked": {
+     "shape": "long1",
+     "rep": 7,
+     "add_ms": 0.0018,
+     "first_ms": 112.1674,
+     "decode_ms": 80.5685,
+     "steps": 10,
+     "initial": [
+      1
+     ],
+     "prefills": 1,
+     "replays": 10,
+     "errors": []
+    }
+   },
+   "inject": {
+    "chunked": {
+     "kind": "long",
+     "rep": 7,
+     "steps": [
+      [
+       59.0907,
+       [
+        1,
+        1,
+        1
+       ],
+       0
+      ],
+      [
+       118.0473,
+       [
+        2,
+        2,
+        2
+       ],
+       1
+      ]
+     ],
+     "replays": 2,
+     "existing_ms": 59.0907,
+     "new_ms": 118.0473,
+     "correct": true
+    },
+    "mixed": {
+     "kind": "long",
+     "rep": 7,
+     "steps": [
+      [
+       113.8219,
+       [
+        1,
+        1,
+        1
+       ],
+       1
+      ]
+     ],
+     "replays": 0,
+     "existing_ms": 113.8219,
+     "new_ms": 113.8219,
+     "correct": true
+    },
+    "whole": {
+     "kind": "long",
+     "rep": 7,
+     "steps": [
+      [
+       119.0035,
+       [
+        1,
+        1,
+        1
+       ],
+       1
+      ]
+     ],
+     "replays": 1,
+     "existing_ms": 119.0035,
+     "new_ms": 119.0035,
+     "correct": true
+    }
+   }
+  },
+  {
+   "rep": 8,
+   "single": {
+    "mixed": {
+     "shape": "long1",
+     "rep": 8,
+     "add_ms": 0.0044,
+     "first_ms": 121.376,
+     "decode_ms": 82.871,
+     "steps": 10,
+     "initial": [
+      1
+     ],
+     "prefills": 1,
+     "replays": 10,
+     "errors": []
+    },
+    "chunked": {
+     "shape": "long1",
+     "rep": 8,
+     "add_ms": 0.0066,
+     "first_ms": 117.4743,
+     "decode_ms": 83.1692,
+     "steps": 10,
+     "initial": [
+      1
+     ],
+     "prefills": 1,
+     "replays": 10,
+     "errors": []
+    }
+   },
+   "inject": {
+    "mixed": {
+     "kind": "long",
+     "rep": 8,
+     "steps": [
+      [
+       123.1668,
+       [
+        1,
+        1,
+        1
+       ],
+       1
+      ]
+     ],
+     "replays": 0,
+     "existing_ms": 123.1668,
+     "new_ms": 123.1668,
+     "correct": true
+    },
+    "whole": {
+     "kind": "long",
+     "rep": 8,
+     "steps": [
+      [
+       122.3562,
+       [
+        1,
+        1,
+        1
+       ],
+       1
+      ]
+     ],
+     "replays": 1,
+     "existing_ms": 122.3562,
+     "new_ms": 122.3562,
+     "correct": true
+    },
+    "chunked": {
+     "kind": "long",
+     "rep": 8,
+     "steps": [
+      [
+       59.7339,
+       [
+        1,
+        1,
+        1
+       ],
+       0
+      ],
+      [
+       123.4997,
+       [
+        2,
+        2,
+        2
+       ],
+       1
+      ]
+     ],
+     "replays": 2,
+     "existing_ms": 59.7339,
+     "new_ms": 123.4997,
+     "correct": true
+    }
+   }
+  },
+  {
+   "rep": 9,
+   "single": {
+    "chunked": {
+     "shape": "long1",
+     "rep": 9,
+     "add_ms": 0.0025,
+     "first_ms": 117.7491,
+     "decode_ms": 85.5746,
+     "steps": 10,
+     "initial": [
+      1
+     ],
+     "prefills": 1,
+     "replays": 10,
+     "errors": []
+    },
+    "mixed": {
+     "shape": "long1",
+     "rep": 9,
+     "add_ms": 0.0022,
+     "first_ms": 123.5654,
+     "decode_ms": 87.0327,
+     "steps": 10,
+     "initial": [
+      1
+     ],
+     "prefills": 1,
+     "replays": 10,
+     "errors": []
+    }
+   },
+   "inject": {
+    "mixed": {
+     "kind": "long",
+     "rep": 9,
+     "steps": [
+      [
+       121.8919,
+       [
+        1,
+        1,
+        1
+       ],
+       1
+      ]
+     ],
+     "replays": 0,
+     "existing_ms": 121.8919,
+     "new_ms": 121.8919,
+     "correct": true
+    },
+    "chunked": {
+     "kind": "long",
+     "rep": 9,
+     "steps": [
+      [
+       57.8839,
+       [
+        1,
+        1,
+        1
+       ],
+       0
+      ],
+      [
+       120.5514,
+       [
+        2,
+        2,
+        2
+       ],
+       1
+      ]
+     ],
+     "replays": 2,
+     "existing_ms": 57.8839,
+     "new_ms": 120.5514,
+     "correct": true
+    },
+    "whole": {
+     "kind": "long",
+     "rep": 9,
+     "steps": [
+      [
+       119.9703,
+       [
+        1,
+        1,
+        1
+       ],
+       1
+      ]
+     ],
+     "replays": 1,
+     "existing_ms": 119.9703,
+     "new_ms": 119.9703,
+     "correct": true
+    }
+   }
+  },
+  {
+   "rep": 10,
+   "single": {
+    "mixed": {
+     "shape": "long1",
+     "rep": 10,
+     "add_ms": 0.002,
+     "first_ms": 128.2452,
+     "decode_ms": 85.9771,
+     "steps": 10,
+     "initial": [
+      1
+     ],
+     "prefills": 1,
+     "replays": 10,
+     "errors": []
+    },
+    "chunked": {
+     "shape": "long1",
+     "rep": 10,
+     "add_ms": 0.0016,
+     "first_ms": 118.6047,
+     "decode_ms": 84.7859,
+     "steps": 10,
+     "initial": [
+      1
+     ],
+     "prefills": 1,
+     "replays": 10,
+     "errors": []
+    }
+   },
+   "inject": {
+    "mixed": {
+     "kind": "long",
+     "rep": 10,
+     "steps": [
+      [
+       122.6644,
+       [
+        1,
+        1,
+        1
+       ],
+       1
+      ]
+     ],
+     "replays": 0,
+     "existing_ms": 122.6644,
+     "new_ms": 122.6644,
+     "correct": true
+    },
+    "whole": {
+     "kind": "long",
+     "rep": 10,
+     "steps": [
+      [
+       118.4941,
+       [
+        1,
+        1,
+        1
+       ],
+       1
+      ]
+     ],
+     "replays": 1,
+     "existing_ms": 118.4941,
+     "new_ms": 118.4941,
+     "correct": true
+    },
+    "chunked": {
+     "kind": "long",
+     "rep": 10,
+     "steps": [
+      [
+       60.9932,
+       [
+        1,
+        1,
+        1
+       ],
+       0
+      ],
+      [
+       121.5588,
+       [
+        2,
+        2,
+        2
+       ],
+       1
+      ]
+     ],
+     "replays": 2,
+     "existing_ms": 60.9932,
+     "new_ms": 121.5588,
+     "correct": true
+    }
+   }
+  },
+  {
+   "rep": 11,
+   "single": {
+    "chunked": {
+     "shape": "long1",
+     "rep": 11,
+     "add_ms": 0.0016,
+     "first_ms": 120.0485,
+     "decode_ms": 89.0639,
+     "steps": 10,
+     "initial": [
+      1
+     ],
+     "prefills": 1,
+     "replays": 10,
+     "errors": []
+    },
+    "mixed": {
+     "shape": "long1",
+     "rep": 11,
+     "add_ms": 0.0047,
+     "first_ms": 130.5467,
+     "decode_ms": 91.2009,
+     "steps": 10,
+     "initial": [
+      1
+     ],
+     "prefills": 1,
+     "replays": 10,
+     "errors": []
+    }
+   },
+   "inject": {
+    "chunked": {
+     "kind": "long",
+     "rep": 11,
+     "steps": [
+      [
+       61.2668,
+       [
+        1,
+        1,
+        1
+       ],
+       0
+      ],
+      [
+       126.7172,
+       [
+        2,
+        2,
+        2
+       ],
+       1
+      ]
+     ],
+     "replays": 2,
+     "existing_ms": 61.2668,
+     "new_ms": 126.7172,
+     "correct": true
+    },
+    "whole": {
+     "kind": "long",
+     "rep": 11,
+     "steps": [
+      [
+       126.2603,
+       [
+        1,
+        1,
+        1
+       ],
+       1
+      ]
+     ],
+     "replays": 1,
+     "existing_ms": 126.2603,
+     "new_ms": 126.2603,
+     "correct": true
+    },
+    "mixed": {
+     "kind": "long",
+     "rep": 11,
+     "steps": [
+      [
+       126.5815,
+       [
+        1,
+        1,
+        1
+       ],
+       1
+      ]
+     ],
+     "replays": 0,
+     "existing_ms": 126.5815,
+     "new_ms": 126.5815,
+     "correct": true
+    }
+   }
+  },
+  {
+   "rep": 12,
+   "single": {
+    "mixed": {
+     "shape": "long1",
+     "rep": 12,
+     "add_ms": 0.0033,
+     "first_ms": 122.399,
+     "decode_ms": 85.4025,
+     "steps": 10,
+     "initial": [
+      1
+     ],
+     "prefills": 1,
+     "replays": 10,
+     "errors": []
+    },
+    "chunked": {
+     "shape": "long1",
+     "rep": 12,
+     "add_ms": 0.0028,
+     "first_ms": 110.1879,
+     "decode_ms": 87.7133,
+     "steps": 10,
+     "initial": [
+      1
+     ],
+     "prefills": 1,
+     "replays": 10,
+     "errors": []
+    }
+   },
+   "inject": {
+    "whole": {
+     "kind": "long",
+     "rep": 12,
+     "steps": [
+      [
+       114.9027,
+       [
+        1,
+        1,
+        1
+       ],
+       1
+      ]
+     ],
+     "replays": 1,
+     "existing_ms": 114.9027,
+     "new_ms": 114.9027,
+     "correct": true
+    },
+    "mixed": {
+     "kind": "long",
+     "rep": 12,
+     "steps": [
+      [
+       120.7703,
+       [
+        1,
+        1,
+        1
+       ],
+       1
+      ]
+     ],
+     "replays": 0,
+     "existing_ms": 120.7703,
+     "new_ms": 120.7703,
+     "correct": true
+    },
+    "chunked": {
+     "kind": "long",
+     "rep": 12,
+     "steps": [
+      [
+       57.6568,
+       [
+        1,
+        1,
+        1
+       ],
+       0
+      ],
+      [
+       113.4565,
+       [
+        2,
+        2,
+        2
+       ],
+       1
+      ]
+     ],
+     "replays": 2,
+     "existing_ms": 57.6568,
+     "new_ms": 113.4565,
+     "correct": true
+    }
+   }
+  },
+  {
+   "rep": 13,
+   "single": {
+    "chunked": {
+     "shape": "long1",
+     "rep": 13,
+     "add_ms": 0.0025,
+     "first_ms": 109.462,
+     "decode_ms": 89.646,
+     "steps": 10,
+     "initial": [
+      1
+     ],
+     "prefills": 1,
+     "replays": 10,
+     "errors": []
+    },
+    "mixed": {
+     "shape": "long1",
+     "rep": 13,
+     "add_ms": 0.0047,
+     "first_ms": 117.2555,
+     "decode_ms": 85.166,
+     "steps": 10,
+     "initial": [
+      1
+     ],
+     "prefills": 1,
+     "replays": 10,
+     "errors": []
+    }
+   },
+   "inject": {
+    "whole": {
+     "kind": "long",
+     "rep": 13,
+     "steps": [
+      [
+       117.2623,
+       [
+        1,
+        1,
+        1
+       ],
+       1
+      ]
+     ],
+     "replays": 1,
+     "existing_ms": 117.2623,
+     "new_ms": 117.2623,
+     "correct": true
+    },
+    "mixed": {
+     "kind": "long",
+     "rep": 13,
+     "steps": [
+      [
+       120.151,
+       [
+        1,
+        1,
+        1
+       ],
+       1
+      ]
+     ],
+     "replays": 0,
+     "existing_ms": 120.151,
+     "new_ms": 120.151,
+     "correct": true
+    },
+    "chunked": {
+     "kind": "long",
+     "rep": 13,
+     "steps": [
+      [
+       58.3096,
+       [
+        1,
+        1,
+        1
+       ],
+       0
+      ],
+      [
+       117.2829,
+       [
+        2,
+        2,
+        2
+       ],
+       1
+      ]
+     ],
+     "replays": 2,
+     "existing_ms": 58.3096,
+     "new_ms": 117.2829,
+     "correct": true
+    }
+   }
+  },
+  {
+   "rep": 14,
+   "single": {
+    "mixed": {
+     "shape": "long1",
+     "rep": 14,
+     "add_ms": 0.0059,
+     "first_ms": 121.2604,
+     "decode_ms": 87.9153,
+     "steps": 10,
+     "initial": [
+      1
+     ],
+     "prefills": 1,
+     "replays": 10,
+     "errors": []
+    },
+    "chunked": {
+     "shape": "long1",
+     "rep": 14,
+     "add_ms": 0.0026,
+     "first_ms": 111.0955,
+     "decode_ms": 86.3755,
+     "steps": 10,
+     "initial": [
+      1
+     ],
+     "prefills": 1,
+     "replays": 10,
+     "errors": []
+    }
+   },
+   "inject": {
+    "mixed": {
+     "kind": "long",
+     "rep": 14,
+     "steps": [
+      [
+       117.6657,
+       [
+        1,
+        1,
+        1
+       ],
+       1
+      ]
+     ],
+     "replays": 0,
+     "existing_ms": 117.6657,
+     "new_ms": 117.6657,
+     "correct": true
+    },
+    "whole": {
+     "kind": "long",
+     "rep": 14,
+     "steps": [
+      [
+       112.5414,
+       [
+        1,
+        1,
+        1
+       ],
+       1
+      ]
+     ],
+     "replays": 1,
+     "existing_ms": 112.5414,
+     "new_ms": 112.5414,
+     "correct": true
+    },
+    "chunked": {
+     "kind": "long",
+     "rep": 14,
+     "steps": [
+      [
+       54.5144,
+       [
+        1,
+        1,
+        1
+       ],
+       0
+      ],
+      [
+       113.1058,
+       [
+        2,
+        2,
+        2
+       ],
+       1
+      ]
+     ],
+     "replays": 2,
+     "existing_ms": 54.5144,
+     "new_ms": 113.1058,
+     "correct": true
+    }
+   }
+  },
+  {
+   "rep": 15,
+   "single": {
+    "chunked": {
+     "shape": "long1",
+     "rep": 15,
+     "add_ms": 0.0038,
+     "first_ms": 108.628,
+     "decode_ms": 82.8673,
+     "steps": 10,
+     "initial": [
+      1
+     ],
+     "prefills": 1,
+     "replays": 10,
+     "errors": []
+    },
+    "mixed": {
+     "shape": "long1",
+     "rep": 15,
+     "add_ms": 0.0027,
+     "first_ms": 111.0113,
+     "decode_ms": 81.1125,
+     "steps": 10,
+     "initial": [
+      1
+     ],
+     "prefills": 1,
+     "replays": 10,
+     "errors": []
+    }
+   },
+   "inject": {
+    "mixed": {
+     "kind": "long",
+     "rep": 15,
+     "steps": [
+      [
+       112.923,
+       [
+        1,
+        1,
+        1
+       ],
+       1
+      ]
+     ],
+     "replays": 0,
+     "existing_ms": 112.923,
+     "new_ms": 112.923,
+     "correct": true
+    },
+    "whole": {
+     "kind": "long",
+     "rep": 15,
+     "steps": [
+      [
+       107.2575,
+       [
+        1,
+        1,
+        1
+       ],
+       1
+      ]
+     ],
+     "replays": 1,
+     "existing_ms": 107.2575,
+     "new_ms": 107.2575,
+     "correct": true
+    },
+    "chunked": {
+     "kind": "long",
+     "rep": 15,
+     "steps": [
+      [
+       54.6468,
+       [
+        1,
+        1,
+        1
+       ],
+       0
+      ],
+      [
+       112.03,
+       [
+        2,
+        2,
+        2
+       ],
+       1
+      ]
+     ],
+     "replays": 2,
+     "existing_ms": 54.6468,
+     "new_ms": 112.03,
+     "correct": true
+    }
+   }
+  },
+  {
+   "rep": 16,
+   "single": {
+    "chunked": {
+     "shape": "long1",
+     "rep": 16,
+     "add_ms": 0.0023,
+     "first_ms": 104.5021,
+     "decode_ms": 81.471,
+     "steps": 10,
+     "initial": [
+      1
+     ],
+     "prefills": 1,
+     "replays": 10,
+     "errors": []
+    },
+    "mixed": {
+     "shape": "long1",
+     "rep": 16,
+     "add_ms": 0.0035,
+     "first_ms": 114.3462,
+     "decode_ms": 79.0764,
+     "steps": 10,
+     "initial": [
+      1
+     ],
+     "prefills": 1,
+     "replays": 10,
+     "errors": []
+    }
+   },
+   "inject": {
+    "whole": {
+     "kind": "long",
+     "rep": 16,
+     "steps": [
+      [
+       106.7561,
+       [
+        1,
+        1,
+        1
+       ],
+       1
+      ]
+     ],
+     "replays": 1,
+     "existing_ms": 106.7561,
+     "new_ms": 106.7561,
+     "correct": true
+    },
+    "mixed": {
+     "kind": "long",
+     "rep": 16,
+     "steps": [
+      [
+       115.6418,
+       [
+        1,
+        1,
+        1
+       ],
+       1
+      ]
+     ],
+     "replays": 0,
+     "existing_ms": 115.6418,
+     "new_ms": 115.6418,
+     "correct": true
+    },
+    "chunked": {
+     "kind": "long",
+     "rep": 16,
+     "steps": [
+      [
+       55.7472,
+       [
+        1,
+        1,
+        1
+       ],
+       0
+      ],
+      [
+       114.7658,
+       [
+        2,
+        2,
+        2
+       ],
+       1
+      ]
+     ],
+     "replays": 2,
+     "existing_ms": 55.7472,
+     "new_ms": 114.7658,
+     "correct": true
+    }
+   }
+  },
+  {
+   "rep": 17,
+   "single": {
+    "mixed": {
+     "shape": "long1",
+     "rep": 17,
+     "add_ms": 0.0076,
+     "first_ms": 119.2553,
+     "decode_ms": 85.4771,
+     "steps": 10,
+     "initial": [
+      1
+     ],
+     "prefills": 1,
+     "replays": 10,
+     "errors": []
+    },
+    "chunked": {
+     "shape": "long1",
+     "rep": 17,
+     "add_ms": 0.003,
+     "first_ms": 111.3682,
+     "decode_ms": 86.5184,
+     "steps": 10,
+     "initial": [
+      1
+     ],
+     "prefills": 1,
+     "replays": 10,
+     "errors": []
+    }
+   },
+   "inject": {
+    "whole": {
+     "kind": "long",
+     "rep": 17,
+     "steps": [
+      [
+       112.4367,
+       [
+        1,
+        1,
+        1
+       ],
+       1
+      ]
+     ],
+     "replays": 1,
+     "existing_ms": 112.4367,
+     "new_ms": 112.4367,
+     "correct": true
+    },
+    "mixed": {
+     "kind": "long",
+     "rep": 17,
+     "steps": [
+      [
+       117.7054,
+       [
+        1,
+        1,
+        1
+       ],
+       1
+      ]
+     ],
+     "replays": 0,
+     "existing_ms": 117.7054,
+     "new_ms": 117.7054,
+     "correct": true
+    },
+    "chunked": {
+     "kind": "long",
+     "rep": 17,
+     "steps": [
+      [
+       57.5095,
+       [
+        1,
+        1,
+        1
+       ],
+       0
+      ],
+      [
+       115.9191,
+       [
+        2,
+        2,
+        2
+       ],
+       1
+      ]
+     ],
+     "replays": 2,
+     "existing_ms": 57.5095,
+     "new_ms": 115.9191,
+     "correct": true
+    }
+   }
+  },
+  {
+   "rep": 18,
+   "single": {
+    "chunked": {
+     "shape": "long1",
+     "rep": 18,
+     "add_ms": 0.0017,
+     "first_ms": 112.6669,
+     "decode_ms": 85.8049,
+     "steps": 10,
+     "initial": [
+      1
+     ],
+     "prefills": 1,
+     "replays": 10,
+     "errors": []
+    },
+    "mixed": {
+     "shape": "long1",
+     "rep": 18,
+     "add_ms": 0.0049,
+     "first_ms": 117.0689,
+     "decode_ms": 84.1568,
+     "steps": 10,
+     "initial": [
+      1
+     ],
+     "prefills": 1,
+     "replays": 10,
+     "errors": []
+    }
+   },
+   "inject": {
+    "mixed": {
+     "kind": "long",
+     "rep": 18,
+     "steps": [
+      [
+       116.6682,
+       [
+        1,
+        1,
+        1
+       ],
+       1
+      ]
+     ],
+     "replays": 0,
+     "existing_ms": 116.6682,
+     "new_ms": 116.6682,
+     "correct": true
+    },
+    "chunked": {
+     "kind": "long",
+     "rep": 18,
+     "steps": [
+      [
+       58.8836,
+       [
+        1,
+        1,
+        1
+       ],
+       0
+      ],
+      [
+       117.6196,
+       [
+        2,
+        2,
+        2
+       ],
+       1
+      ]
+     ],
+     "replays": 2,
+     "existing_ms": 58.8836,
+     "new_ms": 117.6196,
+     "correct": true
+    },
+    "whole": {
+     "kind": "long",
+     "rep": 18,
+     "steps": [
+      [
+       111.4515,
+       [
+        1,
+        1,
+        1
+       ],
+       1
+      ]
+     ],
+     "replays": 1,
+     "existing_ms": 111.4515,
+     "new_ms": 111.4515,
+     "correct": true
+    }
+   }
+  },
+  {
+   "rep": 19,
+   "single": {
+    "mixed": {
+     "shape": "long1",
+     "rep": 19,
+     "add_ms": 0.0048,
+     "first_ms": 116.9157,
+     "decode_ms": 84.8053,
+     "steps": 10,
+     "initial": [
+      1
+     ],
+     "prefills": 1,
+     "replays": 10,
+     "errors": []
+    },
+    "chunked": {
+     "shape": "long1",
+     "rep": 19,
+     "add_ms": 0.0026,
+     "first_ms": 111.3735,
+     "decode_ms": 82.9161,
+     "steps": 10,
+     "initial": [
+      1
+     ],
+     "prefills": 1,
+     "replays": 10,
+     "errors": []
+    }
+   },
+   "inject": {
+    "chunked": {
+     "kind": "long",
+     "rep": 19,
+     "steps": [
+      [
+       58.5486,
+       [
+        1,
+        1,
+        1
+       ],
+       0
+      ],
+      [
+       116.0732,
+       [
+        2,
+        2,
+        2
+       ],
+       1
+      ]
+     ],
+     "replays": 2,
+     "existing_ms": 58.5486,
+     "new_ms": 116.0732,
+     "correct": true
+    },
+    "mixed": {
+     "kind": "long",
+     "rep": 19,
+     "steps": [
+      [
+       115.7913,
+       [
+        1,
+        1,
+        1
+       ],
+       1
+      ]
+     ],
+     "replays": 0,
+     "existing_ms": 115.7913,
+     "new_ms": 115.7913,
+     "correct": true
+    },
+    "whole": {
+     "kind": "long",
+     "rep": 19,
+     "steps": [
+      [
+       113.8233,
+       [
+        1,
+        1,
+        1
+       ],
+       1
+      ]
+     ],
+     "replays": 1,
+     "existing_ms": 113.8233,
+     "new_ms": 113.8233,
+     "correct": true
+    }
+   }
+  }
+ ],
+ "probe": {
+  "R07": [
+   4913,
+   1192,
+   8955,
+   3252,
+   22021,
+   7868,
+   472,
+   5936,
+   3561,
+   2198,
+   6511,
+   23472
+  ],
+  "T01": [
+   4913,
+   5631,
+   3252,
+   37,
+   1348,
+   1143,
+   30,
+   2198,
+   9148,
+   596,
+   19195,
+   788
+  ]
+ }
+}

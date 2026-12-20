@@ -1,5 +1,7 @@
 # Paged GQA decode in Triton
 
+[Chunked prefill and shared graph memory](chunked/) · [Long inputs and memory](chunked/results/measurements.csv) · [Offline report](chunked/index.html)
+
 [Mixed scheduling and dynamic prefill](mixed/) · [Three-engine benchmark](mixed/results/http.csv) · [Offline report](mixed/index.html)
 
 [Same-environment vLLM comparison](versus/) · [HTTP data](versus/results/http.csv) · [Controlled request arrivals](versus/results/diagnostics.json)

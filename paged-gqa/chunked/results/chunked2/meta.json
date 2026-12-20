@@ -1,0 +1,142 @@
+{
+ "engine": "chunked",
+ "run": 2,
+ "env": {
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.14",
+  "gpu": "NVIDIA GeForce RTX 5070",
+  "cuda": "13.0",
+  "driver": "621.24",
+  "packages": {
+   "torch": "2.11.0+cu130",
+   "triton-windows": "3.6.0.post26",
+   "transformers": "5.7.0",
+   "vllm": "0.22.1+cu132"
+  },
+  "trace": "b72d4084c6db80cd3eb189b559d4a28aceb4538a51124c1ab808beb44b265be9",
+  "sources": {
+   "online/transport.py": "784ce9c53b7639656dc7d5c0fba52b8db7c450173d4f55f41c5aff91b3ec392b",
+   "online/engine.py": "b3092d7e283737f517cabfd3dc6097ef60fdecfefdd24df651359fd5e5293d72",
+   "online/compare.py": "da811465bbe68e9d93605628c710a288704dd8dbed0b911efc9a75e5286d4107",
+   "serving/pages.py": "52794f4c6fdb8794aea8cdee287934c76570abac332bf8ea6d52d7e47b334060",
+   "serving/runtime.py": "1bb190cd9ef5bcabed159a26e969268cec78acb847e35aadc92b75e8a9705ae5",
+   "paged-gqa/paged_gqa.py": "91a87024b5c8d457a71a0f3b8565c5dd476176a265fa2176e84aebb3b305cc32",
+   "paged-gqa/streaming/backend.py": "1c8dc8f91808525cc439d3872a6a931d0cfa88d9e0efda0bd56927ab007e21e8",
+   "paged-gqa/streaming/packed.py": "94e70ee2b28d45d710540b859f9dfa8f9733a6f08422599b185f49883b173493",
+   "paged-gqa/streaming/workload.py": "648d85c9c66dddc5055df8d9e1e442b4ca357f35abe09534fc414070c677ee43",
+   "paged-gqa/versus/design.py": "7db123c1bb48aa01e57f735ae5bcacd3bef5227399ba5773608800872bac136a",
+   "paged-gqa/versus/runner.py": "a4da9f1d6d617d994e620f1cace947948aeddd125df45a1144b8c63091fbe69f"
+  },
+  "weights": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+  "tokenizer": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+  "template": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583"
+ },
+ "sources": {
+  "attention.py": "32a41e6df6b6332c54a2ed0e660dd3c6fc0081d4aaca1027dea50c1c057f47e8",
+  "layout.py": "97f72bf6202b378af5f0b860c88e8768fadeb63e7eba47ff1214a7f440e08c56",
+  "engine.py": "aa982292e99325220e584f4e916ff8d7d51dfd223e6562e1d22a10351ba8af84",
+  "bench.py": "cc1aa4823bac9440cdd7648eb657199fb228bc0951f7c95fa5c04cefced43c6d"
+ },
+ "controls": {
+  "versus/diagnose.py": "414a9b2d5ba75d960918228ed9be39cc9b5b5635fdc07db81acc5067c9d940f6",
+  "mixed/bench.py": "1edc49d8949b03d1debfa736955032e7c88e3520c02ef1b2ce217a226f605f2f",
+  "mixed/attention.py": "df2eea3b38a9642116b16a0f2b693fa6c87026129298c3c9904c732257eb6a53",
+  "mixed/layout.py": "5c5b65623c94836124d6a01bd7886770f0101be4ea5f34a2227291aa6a754f20",
+  "mixed/engine.py": "05c0562565dfd90117f0ffcd916597c2de82e3f183588210a91e96efec8e6027"
+ },
+ "config": {
+  "method": "chunked",
+  "pages": 512,
+  "kv_bytes": 234881024,
+  "captures": [
+   [
+    1,
+    256
+   ],
+   [
+    2,
+    256
+   ],
+   [
+    3,
+    256
+   ],
+   [
+    4,
+    256
+   ],
+   [
+    1,
+    512
+   ],
+   [
+    2,
+    512
+   ],
+   [
+    3,
+    512
+   ],
+   [
+    4,
+    512
+   ],
+   [
+    1,
+    1792
+   ],
+   [
+    2,
+    1792
+   ],
+   [
+    3,
+    1792
+   ],
+   [
+    4,
+    1792
+   ]
+  ],
+  "prompt_caps": [
+   64,
+   96,
+   128,
+   160,
+   192,
+   224,
+   256,
+   288,
+   320,
+   384,
+   448,
+   512,
+   576,
+   640,
+   704,
+   768,
+   832,
+   896,
+   960,
+   1024,
+   1088,
+   1280,
+   1472,
+   1600,
+   1728,
+   1792,
+   1920,
+   2048
+  ],
+  "budget": 896
+ },
+ "setup_s": 16.48662469998817,
+ "allocated": 3469694464,
+ "reserved": 4110417920,
+ "graph_pools": 1,
+ "warm_replays": 99,
+ "peak_http": 3469697024,
+ "reserved_http": 4110417920,
+ "peak_reserved": 4110417920,
+ "peak_allocated": 3469697024
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>长输入与显存复测 · RTX 5070</title>
+<style>
+*{box-sizing:border-box}body{background:#fafaf7;color:#1b3138;margin:0;font:16px/1.74 "Times New Roman","Microsoft YaHei",sans-serif}
+main{margin:auto;max-width:998px;padding:34px 30px 60px}
+header{border-top:3px solid #154f53;padding-top:16px}h1,h2,strong,b{color:#0f5455}
+h1{letter-spacing:.02em;font-size:clamp(24px,4vw,34px);line-height:1.36;margin:12px 0}
+h2{font-size:20px;margin:28px 0 8px}.meta,footer,small{color:#53666a;font-size:14px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:12px 0 0}
+.facts div{border-left:2px solid #75aba5;padding:0 16px}
+b{font-size:29px;line-height:1.24;display:block;font-weight:normal}
+p{margin:10px 0}.scroll{overflow:auto;margin:12px 0}table{width:100%;white-space:nowrap;border-collapse:collapse;border-block:1.5pt solid #243d42;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:6px 9px}th{font:600 14px "Microsoft YaHei",sans-serif;padding-block:10px;border-bottom:.75pt solid #53666a}
+td:first-child,th:first-child{text-align:left}.main tr:nth-child(3n) td{color:#005956;font-weight:bold}
+.main tr:nth-child(4) td{padding-top:14px}summary{cursor:pointer;color:#125c60;font-weight:600;margin-top:20px}
+footer{margin-top:30px;border-top:1px solid #9baeb0;padding-top:14px}
+@media(max-width:640px){main{padding:18px 14px}.facts{grid-template-columns:1fr;gap:7px}.facts div{display:flex;gap:12px;align-items:baseline}b{font-size:21px}}
+@media print{@page{size:A4;margin:13mm}body{font-size:10pt;background:white}main{padding:0}h1{font-size:21pt}h2{font-size:14pt;margin:13px 0 7px}th,td{padding:4px 6px;font-size:10pt}.scroll{overflow:visible}section{break-inside:avoid}.page{break-before:page}.meta,small,footer{font-size:9pt}}
+</style></head>
+<body><main>
+<header><div class="meta">INSTRUMENT LLM LAB　/　长输入复测　·　Qwen2.5-1.5B-Instruct　·　RTX 5070</div>
+<h1>长请求插入时，谁还在等待？</h1>
+<p>三条流各生成两个词元，随后加入一份 1,720 词元的手册。新版每步先让已有流各前进一个词元，再把剩余预算用于处理手册。独占服务的长请求仍可一次完成预填充。</p>
+<div class="facts"><div><b>-49.35%</b><small>已有流下一词等待变化</small></div><div><b>+1.72%</b><small>新长请求首词时间变化</small></div><div><b>1,080 MiB</b><small>预留峰值节省</small></div></div>
+<p class="meta">以上均与本轮重跑的 GitHub 版本 8fca114 比较。负值表示时间缩短。所有延迟单位为毫秒。</p></header>
+<section class="main"><h2>01　单条长输入、插入长请求与混合批次</h2>
+<div class="scroll"><table><thead><tr><th>引擎</th><th>单长首词</th><th>已有流等待</th><th>新长请求首词</th><th>混合全部首词</th><th>混合全部完成</th></tr></thead><tbody><tr><td>已发布版</td><td>115.87</td><td>116.22</td><td>116.22</td><td>166.22</td><td>263.26</td></tr><tr><td>vLLM</td><td>109.35</td><td>110.22</td><td>110.22</td><td>153.25</td><td>244.39</td></tr><tr><td>分块共享版</td><td>117.18</td><td>58.87</td><td>118.22</td><td>173.07</td><td>268.08</td></tr></tbody></table></div>
+<p class="meta">单长首词单独测量。中间两列来自 24 次插入试验。最后两列为一长三短同时进入时，所有请求均见首词、所有请求均完成 11 个输出所需的时间。固定形状各 14 次，均取中位数。</p></section>
+<section class="main"><h2>02　显存用在哪里？</h2>
+<div class="scroll"><table><thead><tr><th>引擎</th><th>预填充图池数</th><th>预热后分配</th><th>HTTP 分配峰值</th><th>预热后预留</th><th>预留峰值</th></tr></thead><tbody><tr><td>已发布版</td><td>21</td><td>3,317.9</td><td>3,460.1</td><td>5,000.0</td><td>5,000.0</td></tr><tr><td>vLLM</td><td>0</td><td>3,323.9</td><td>3,465.0</td><td>3,600.0</td><td>3,600.0</td></tr><tr><td>分块共享版</td><td>1</td><td>3,309.0</td><td>3,309.0</td><td>3,920.0</td><td>3,920.0</td></tr></tbody></table></div>
+<p>单位为 MiB。预留包含分配器保留的空闲块，预留峰值覆盖预热后 HTTP 和固定批次。分配峰值仅取 HTTP 区间。表中取两轮较大值，均为 PyTorch 统计，未计入驱动及其他进程占用。</p>
+<p>额外对照保持新版 28 张预填充图不变。每张图独占一个池时预热后预留 5,730 MiB，共用一个池时为 3,920 MiB，相差 <strong>1,810 MiB</strong>。该对照单独运行，未混入吞吐统计。</p></section>
+<section class="main"><h2>03　长手册请求的客户端延迟</h2>
+<div class="scroll"><table><thead><tr><th>到达</th><th>引擎</th><th>首词 P50</th><th>首词 P95</th><th>排队 P50</th><th>接纳后耗时 P50</th><th>完成 P95</th></tr></thead><tbody><tr><td>错峰</td><td>已发布版</td><td>124.61</td><td>138.22</td><td>3.40</td><td>120.54</td><td>289.42</td></tr><tr><td>错峰</td><td>vLLM</td><td>115.11</td><td>127.31</td><td>3.62</td><td>110.29</td><td>306.88</td></tr><tr><td>错峰</td><td>分块共享版</td><td>142.60</td><td>176.73</td><td>2.61</td><td>141.02</td><td>302.77</td></tr><tr><td>突发</td><td>已发布版</td><td>173.41</td><td>320.41</td><td>20.45</td><td>128.41</td><td>394.08</td></tr><tr><td>突发</td><td>vLLM</td><td>172.12</td><td>314.38</td><td>31.34</td><td>129.26</td><td>422.14</td></tr><tr><td>突发</td><td>分块共享版</td><td>172.63</td><td>304.18</td><td>17.76</td><td>143.22</td><td>377.04</td></tr></tbody></table></div>
+<p class="meta">每行仅取 20 条长手册。首词从实际发出时计时，包含排队。接纳后耗时按每条首词减去其排队时间后再求中位数。突发时 6 个请求争用 4 个槽位，接纳顺序会影响尾部延迟。</p></section>
+<section class="main page"><h2>04　全部请求的吞吐与尾延迟</h2>
+<div class="scroll"><table><thead><tr><th>到达</th><th>引擎</th><th>输出 tok/s</th><th>首词 P95</th><th>间隔 P95</th><th>间隔 P99</th><th>完成 P95</th><th>慢步数</th></tr></thead><tbody><tr><td>错峰</td><td>已发布版</td><td>153.19</td><td>129.24</td><td>24.53</td><td>117.20</td><td>279.50</td><td>20</td></tr><tr><td>错峰</td><td>vLLM</td><td>145.79</td><td>119.02</td><td>36.54</td><td>103.69</td><td>305.06</td><td>20</td></tr><tr><td>错峰</td><td>分块共享版</td><td>154.91</td><td>164.80</td><td>27.44</td><td>60.25</td><td>276.80</td><td>0</td></tr><tr><td>突发</td><td>已发布版</td><td>166.69</td><td>319.61</td><td>23.29</td><td>123.23</td><td>418.59</td><td>20</td></tr><tr><td>突发</td><td>vLLM</td><td>161.81</td><td>325.78</td><td>35.80</td><td>120.82</td><td>430.66</td><td>20</td></tr><tr><td>突发</td><td>分块共享版</td><td>170.45</td><td>310.90</td><td>46.09</td><td>61.77</td><td>411.13</td><td>6</td></tr></tbody></table></div>
+<p class="meta">每行 20 组，每组 5 短 1 长。错峰按 16 请求/秒加入时间抖动，突发为同时发出。吞吐取 20 组中位数。间隔为相邻输出之间的时间。慢步数统计超过 90 ms 的模型调度步。</p></section>
+<section><h2>05　配对吞吐变化</h2>
+<div class="scroll"><table><thead><tr><th>到达</th><th>对照</th><th>配对增幅</th><th>胜出组数</th><th>第一轮</th><th>第二轮</th></tr></thead><tbody><tr><td>错峰</td><td>已发布版</td><td>+0.66%</td><td>7 / 10</td><td>+3.17%</td><td>-1.85%</td></tr><tr><td>错峰</td><td>vLLM</td><td>+4.24%</td><td>10 / 10</td><td>+3.13%</td><td>+4.40%</td></tr><tr><td>突发</td><td>已发布版</td><td>+1.98%</td><td>6 / 10</td><td>+1.00%</td><td>+0.02%</td></tr><tr><td>突发</td><td>vLLM</td><td>+5.85%</td><td>9 / 10</td><td>+3.43%</td><td>+6.10%</td></tr></tbody></table></div>
+<p>同一随机种子使用相同的输入和计划到达时间。先将每种实现同一组两轮速率取平均，计算新版相对对照的增幅，再取 10 组中位数。每轮列单独计算。不同的统计顺序会使配对结果与直接相除的表格中位数略有不同。</p>
+<details><summary>展开两轮原始结果</summary><div class="scroll"><table><thead><tr><th>引擎</th><th>轮次</th><th>单长首词</th><th>已有流等待</th><th>新长请求首词</th><th>错峰 tok/s</th><th>突发 tok/s</th></tr></thead><tbody><tr><td>已发布版</td><td>1</td><td>108.02</td><td>114.62</td><td>114.62</td><td>151.99</td><td>166.69</td></tr><tr><td>已发布版</td><td>2</td><td>122.98</td><td>117.28</td><td>117.28</td><td>155.99</td><td>167.82</td></tr><tr><td>vLLM</td><td>1</td><td>110.66</td><td>111.31</td><td>111.31</td><td>154.25</td><td>169.40</td></tr><tr><td>vLLM</td><td>2</td><td>107.68</td><td>109.34</td><td>109.34</td><td>140.13</td><td>160.18</td></tr><tr><td>分块共享版</td><td>1</td><td>117.59</td><td>58.53</td><td>116.80</td><td>157.39</td><td>172.16</td></tr><tr><td>分块共享版</td><td>2</td><td>116.14</td><td>59.39</td><td>119.03</td><td>151.91</td><td>167.32</td></tr></tbody></table></div></details></section>
+<section><h2>06　补充复核　共用同一份模型，交替执行</h2>
+<div class="scroll"><table><thead><tr><th>测试</th><th>已发布版</th><th>新版整段</th><th>新版默认</th><th>逐对差值</th><th>快于已发布版</th></tr></thead><tbody><tr><td>单长首词</td><td>117.89</td><td>—</td><td>113.58</td><td>-5.17</td><td>20 / 20</td></tr><tr><td>已有流等待</td><td>119.15</td><td>115.67</td><td>58.65</td><td>-61.85</td><td>20 / 20</td></tr><tr><td>插入长请求首词</td><td>119.15</td><td>115.67</td><td>117.07</td><td>-1.30</td><td>14 / 20</td></tr></tbody></table></div>
+<p>两套服务使用同一进程和模型权重，分别维护各自的缓存与图。单长输入交替先后顺序，插入试验随机排列。前 3 列耗时各取 20 次中位数，逐对差值为新版默认减已发布版的配对中位数。这组结果单列，未并入上面的吞吐与显存数据。</p>
+<p>在新版内将总预算从 2,048 改为 896，长请求由整段变为两步。已有流等待变化 <strong>-57.76 ms</strong>，新长请求首词变化 <strong>+2.18 ms</strong>。单独输入时默认整段处理。</p></section>
+<footer>三组共 720 条 HTTP 响应，8,076 个输出词元，全部匹配参考。另验 19 条原始问题、4 条较长生成、取消重试、碎片页表及 84 次图切换。相对 FP32 参考的最大绝对误差为 0.001034。<br>
+Windows 11 · FP16 · 并发 4 · 上下文 2,048 · KV 224 MiB · 无前缀复用 · vLLM 0.22.1+cu132 Windows 社区版，同步引擎，仅解码回放。每组单独进程，首轮旧版、vLLM、新版，次轮逆序。短输出贪心解码至 EOS 或 12 个词元。结果限于本机、该负载和该软件配置。</footer></main></body></html>

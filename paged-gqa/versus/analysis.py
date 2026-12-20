@@ -16,7 +16,7 @@ def read(path):
     return json.loads(path.read_text(encoding="utf8"))
 
 
-def validate(folder, name, run, first, *, validate_config=None):
+def validate(folder, name, run, first, *, validate_config=None, validate_block=None):
     meta = read(folder / "meta.json")
     env, cfg = meta["env"], meta["config"]
     require((meta["engine"], meta["run"]) == (name, run), "wrong metadata")
@@ -96,7 +96,9 @@ def validate(folder, name, run, first, *, validate_config=None):
                 and r["first_ms"] > 0,
                 "diagnostic error",
             )
-            if name != "limited":
+            if validate_block is not None:
+                validate_block(r)
+            elif name != "limited":
                 require(
                     r["initial"] == [1] * len(BATCHES[r["shape"]])
                     and r["steps"] == r["replays"] == 10,
